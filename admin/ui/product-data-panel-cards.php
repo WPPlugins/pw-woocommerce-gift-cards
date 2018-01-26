@@ -1,0 +1,69 @@
+<?php
+
+/*
+Copyright (C) 2016-2017 Pimwick, LLC
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+*/
+
+defined( 'ABSPATH' ) or exit;
+
+global $pw_gift_cards;
+global $product_object;
+
+$variations = array_map( 'wc_get_product', $product_object->get_children() );
+
+?>
+<div id='<?php echo PWGC_PRODUCT_TYPE_SLUG; ?>_cards' class='panel woocommerce_options_panel'>
+    <div class='options_group show_if_<?php echo PWGC_PRODUCT_TYPE_SLUG; ?>'>
+        <?php
+            woocommerce_wp_text_input( array(
+                'id'                => 'pwgc_new_amount',
+                'value'             => '',
+                'label'             => __( 'Gift card amounts', 'pimwick' ) . ' (' . get_woocommerce_currency_symbol() . ')',
+                'data_type'         => 'price',
+                'class'             => 'pwgc-short-text-field',
+                'desc_tip'          => 'true',
+                'description'       => sprintf( __( 'The available denominations that can be purchased. For example: %1$s25.00, %1$s50.00, %1$s100.00', 'pimwick' ), get_woocommerce_currency_symbol() ),
+            ) );
+
+        ?>
+        <div id="pwgc-amounts-container" class="pwbf-form-text">
+            <div id="pwgc-amount-container-template" class="pwgc-amount-container pwgc-hidden"><span class="pwgc-remove-amount-button" role="presentation" aria-hidden="true">×</span> <span class="pwgc-amount"></span></div>
+            <?php
+                foreach ( $variations as $variation ) {
+                    if ( $variation->get_price() > 0 ) {
+                        ?>
+                        <div class="pwgc-amount-container" data-variation_id="<?php echo $variation->get_id(); ?>"><span class="pwgc-remove-amount-button" role="presentation" aria-hidden="true">×</span> <span class="pwgc-amount"><?php echo $pw_gift_cards->pretty_price( $variation->get_price() ); ?></span></div>
+                        <?php
+                    }
+                }
+            ?>
+        </div>
+    </div>
+    <div class='options_group show_if_<?php echo PWGC_PRODUCT_TYPE_SLUG; ?>'>
+        <div style="padding: 32px;">
+            <a href="https://www.pimwick.com/gift-cards/" target="_blank" style="font-weight: 600; font-size: 125%;"><?php _e( 'PW WooCommerce Gift Cards Pro', 'pimwick' ); ?></a><?php _e( ' includes these great additional features:', 'pimwick' ); ?>
+            <ul style="padding: 8px 32px;">
+                <li><strong><?php _e( 'Custom Amounts', 'pimwick' ); ?></strong> - <?php _e( 'Allow customers to specify the amount. You can set a minimum and a maximum amount.', 'pimwick' ); ?></li>
+                <li><strong><?php _e( 'Default Amount', 'pimwick' ); ?></strong> - <?php _e( 'choose an amount that will be pre-selected when purchasing a gift card.', 'pimwick' ); ?></li>
+                <li><strong><?php _e( 'Balances', 'pimwick' ); ?></strong> - <?php _e( 'A shortcode to let customers check their gift card balances.', 'pimwick' ); ?></li>
+                <li><strong><?php _e( 'Expiration Dates', 'pimwick' ); ?></strong> - <?php _e( 'Automatically set an expiration date based on the purchase date.', 'pimwick' ); ?></li>
+                <li><strong><?php _e( 'Balance Adjustments', 'pimwick' ); ?></strong> - <?php _e( 'Perform balance adjustments in the admin area.', 'pimwick' ); ?></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<?php

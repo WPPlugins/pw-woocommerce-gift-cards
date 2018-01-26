@@ -1,0 +1,50 @@
+=== PW WooCommerce Gift Cards ===
+Contributors: pimwick
+Donate link: https://paypal.me/pimwick
+Tags: woocommerce, gift cards, gift certificates, pimwick
+Requires at least: 4.5
+Tested up to: 4.9.2
+Requires PHP: 5.6
+Stable tag: 1.0
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+Sell gift cards to your WooCommerce store, in just a few minutes!
+
+== Description ==
+
+Gift Cards are convenient and increase sales organically. Your WooCommerce store should offer gift cards!
+
+Compatible with WooCommerce 3.0 and higher.
+
+> **The <a href="https://www.pimwick.com/gift-cards/">Pro version</a> includes even more great features:**
+>
+> * **Custom Amounts** - Allow customers to specify the amount. You can set a minimum and a maximum amount.
+> * **Default Amount** - Choose an amount that will be pre-selected when purchasing a gift card.
+> * **Balances** - A shortcode to let customers check their gift card balances.
+> * **Expiration Dates** - Automatically set an expiration date based on the purchase date.
+> * **Balance Adjustments** - Perform balance adjustments in the admin area.
+
+== Installation ==
+
+1. Upload the plugin files to the `/wp-content/plugins/pw-gift-cards` directory, or install the plugin through the WordPress plugins screen directly.
+2. Activate the plugin through the 'Plugins' screen in WordPress.
+3. Navigate to Pimwick Plugins -> PW Gift Cards
+
+== Screenshots ==
+
+1. **Purchasing** Similar to Amazon.com gift cards, the customer can specify the amount, recipient, and message when purchasing.
+2. **Receiving** WooCommerce email template system for beautiful emails. Click the link directly in the email to add the gift card to the cart automatically!
+3. **Redeeming** Integrates into your theme to make redeeming a gift card easy for the customer. Applies the balance after tax, just like cash. New balance shown on the cart and checkout pages.
+4. **Setup is easy!** One-click creation of the Gift Card product. Easily customized to suit your needs.
+5. **Gift Card Admin** See your gift card liability at a glance. View details about individual cards.
+
+== Changelog ==
+
+= 1.0 =
+* Initial version.
+
+== Upgrade Notice ==
+
+= 1.0 =
+* Initial version.

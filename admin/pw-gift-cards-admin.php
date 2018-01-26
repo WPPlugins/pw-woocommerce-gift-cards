@@ -1,0 +1,340 @@
+<?php
+
+/*
+Copyright (C) 2016-2017 Pimwick, LLC
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+*/
+
+defined( 'ABSPATH' ) or exit;
+
+if ( ! class_exists( 'PW_Gift_Cards_Admin' ) ) :
+
+final class PW_Gift_Cards_Admin {
+
+    function __construct() {
+        global $pw_gift_cards;
+
+        add_action( 'admin_menu', array( $this, 'admin_menu') );
+        add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
+        add_filter( 'woocommerce_product_data_tabs', array( $this, 'woocommerce_product_data_tabs' ) );
+        add_action( 'woocommerce_product_data_panels', array( $this, 'woocommerce_product_data_panels' ) );
+        add_filter( 'woocommerce_product_filters', array( $this, 'woocommerce_product_filters' ) );
+        add_action( 'woocommerce_process_product_meta_' . PWGC_PRODUCT_TYPE_SLUG, array( $this, 'process_pw_gift_card_product_meta_data' ) );
+        add_action( 'woocommerce_admin_order_totals_after_tax', array( $this, 'woocommerce_admin_order_totals_after_tax' ) );
+
+        add_action( 'wp_ajax_pw-gift-cards-add_gift_card_amount', array( $this, 'ajax_add_gift_card_amount' ) );
+        add_action( 'wp_ajax_pw-gift-cards-remove_gift_card_amount', array( $this, 'ajax_remove_gift_card_amount' ) );
+        add_action( 'wp_ajax_pw-gift-cards-view_activity', array( $this, 'ajax_view_activity' ) );
+        add_action( 'wp_ajax_pw-gift-cards-create_product', array( $this, 'ajax_create_product' ) );
+        add_action( 'wp_ajax_pw-gift-cards-adjustment', array( $this, 'ajax_adjustment' ) );
+    }
+
+    function admin_menu() {
+        global $pw_gift_cards;
+
+        if ( empty ( $GLOBALS['admin_page_hooks']['pimwick'] ) ) {
+            add_menu_page(
+                __( 'PW Gift Cards', 'pimwick' ),
+                __( 'Pimwick Plugins', 'pimwick' ),
+                PWGC_REQUIRES_PRIVILEGE,
+                'pimwick',
+                array( $this, 'index' ),
+                $pw_gift_cards->relative_url( '/admin/assets/images/pimwick-icon-120x120.png' ),
+                6
+            );
+
+            add_submenu_page(
+                'pimwick',
+                __( 'PW Gift Cards', 'pimwick' ),
+                __( 'Pimwick Plugins', 'pimwick' ),
+                PWGC_REQUIRES_PRIVILEGE,
+                'pimwick',
+                array( $this, 'index' )
+            );
+
+            remove_submenu_page( 'pimwick', 'pimwick' );
+        }
+
+        add_submenu_page(
+            'pimwick',
+            __( 'PW Gift Cards', 'pimwick' ),
+            __( 'PW Gift Cards', 'pimwick' ),
+            PWGC_REQUIRES_PRIVILEGE,
+            'pw-gift-cards',
+            array( $this, 'index' )
+        );
+
+        add_submenu_page(
+            'woocommerce',
+            __( 'PW Gift Cards', 'pimwick' ),
+            __( 'PW Gift Cards', 'pimwick' ),
+            'manage_woocommerce',
+            'wc-pw-gift-cards',
+            array( $this, 'index' )
+        );
+    }
+
+    function index() {
+        require( 'ui/index.php' );
+    }
+
+    function admin_enqueue_scripts( $hook ) {
+        global $wp_scripts;
+        global $pw_gift_cards;
+
+        wp_register_style( 'pw-gift-cards-icon', $pw_gift_cards->relative_url( '/admin/assets/css/icon-style.css' ), array( 'admin-menu' ), PWGC_VERSION );
+        wp_enqueue_style( 'pw-gift-cards-icon' );
+
+        if ( $hook == 'pimwick-plugins_page_pw-gift-cards' || $hook == 'woocommerce_page_wc-pw-gift-cards' ) {
+            wp_register_style( 'pw-gift-cards-admin', $pw_gift_cards->relative_url( '/admin/assets/css/pw-gift-cards-admin.css' ), array(), PWGC_VERSION );
+            wp_enqueue_style( 'pw-gift-cards-admin' );
+
+            wp_enqueue_script( 'pw-gift-cards-admin', $pw_gift_cards->relative_url( '/admin/assets/js/pw-gift-cards-admin.js' ), array( 'jquery' ), PWGC_VERSION );
+            wp_localize_script( 'pw-gift-cards-admin', 'pwgc', array(
+                'i18n' => array(
+                    'adjustment_amount_prompt'  => __( 'Adjustment amount? Can be positive or negative.', 'pimwick' ),
+                    'adjustment_note_prompt'    => __( 'Note', 'pimwick' ),
+                ),
+                'nonces' => array(
+                    'view_activity' => wp_create_nonce( 'pw-gift-cards-view-activity' ),
+                    'create_product' => wp_create_nonce( 'pw-gift-cards-create-product' )
+                )
+            ) );
+
+            wp_register_script( 'fontawesome-all', $pw_gift_cards->relative_url( '/assets/js/fontawesome-all.min.js' ), array(), PWGC_FONT_AWESOME_VERSION );
+            wp_enqueue_script( 'fontawesome-all' );
+        }
+
+        if ( $screen = get_current_screen() ) {
+            if ( $screen->id == 'product' ) {
+                wp_register_style( 'pw-gift-cards-product-data-panels', $pw_gift_cards->relative_url( '/admin/assets/css/product-data-panels.css' ), array(), PWGC_VERSION );
+                wp_enqueue_style( 'pw-gift-cards-product-data-panels' );
+
+                wp_enqueue_script( 'pw-gift-cards-product-data-panels', $pw_gift_cards->relative_url( '/admin/assets/js/product-data-panels.js' ), array(), PWGC_VERSION );
+
+                wp_localize_script( 'pw-gift-cards-product-data-panels', 'pwgc', array(
+                    'i18n' => array(
+                        'wait'                      => __( 'Wait', 'pimwick' ),
+                        'add'                       => __( 'Add', 'pimwick' ),
+                        'remove'                    => __( 'Remove', 'pimwick' ),
+                        'error'                     => __( 'Error', 'pimwick' ),
+                    ),
+                    'nonces' => array(
+                        'add_gift_card_amount'      => wp_create_nonce( 'pw-gift-cards-add-gift-card-amount' ),
+                        'remove_gift_card_amount'   => wp_create_nonce( 'pw-gift-cards-remove-gift-card-amount' ),
+                        'view_activity'             => wp_create_nonce( 'pw-gift-cards-view-activity' ),
+                    )
+                ) );
+            }
+        }
+    }
+
+    function woocommerce_product_data_tabs( $tabs ) {
+
+        $tabs['shipping']['class'][] = 'hide_if_' . PWGC_PRODUCT_TYPE_SLUG;
+        $tabs['attribute']['class'][] = 'hide_if_' . PWGC_PRODUCT_TYPE_SLUG;
+
+        $tabs[ PWGC_PRODUCT_TYPE_SLUG . '_cards' ] = array(
+            'label'     => __( 'Gift Card', 'pimwick' ),
+            'target'    => PWGC_PRODUCT_TYPE_SLUG . '_cards',
+            'class'     => array( 'show_if_' . PWGC_PRODUCT_TYPE_SLUG ),
+            'priority'  => 25
+        );
+
+        return $tabs;
+    }
+
+    function woocommerce_product_data_panels() {
+        require( 'ui/product-data-panel-cards.php' );
+    }
+
+    function woocommerce_product_filters( $output ) {
+        return str_replace( 'Pw-gift-card</option>', PWGC_PRODUCT_TYPE_NAME . '</option>', $output );
+    }
+
+    function process_pw_gift_card_product_meta_data( $post_id ) {
+        global $pw_gift_cards;
+
+        $product = new WC_Product_PW_Gift_Card( $post_id );
+
+        $new_amount = wc_clean( $_POST['pwgc_new_amount'] );
+        if ( !empty( $new_amount ) ) {
+            $result = $product->add_amount( $new_amount );
+            if ( !is_numeric( $result ) ) {
+                wp_die( $result );
+            }
+        }
+
+        $product->set_tax_status( PWGC_PURCHASE_TAX_STATUS );
+
+        $product->save();
+    }
+
+    function woocommerce_admin_order_totals_after_tax( $order_id ) {
+        $order = wc_get_order( $order_id );
+        require( 'ui/order-gift-card-total.php' );
+    }
+
+    function ajax_add_gift_card_amount() {
+        global $pw_gift_cards;
+
+        check_ajax_referer( 'pw-gift-cards-add-gift-card-amount', 'security' );
+
+        if ( ! current_user_can( 'edit_products' ) ) {
+            wp_die( -1 );
+        }
+
+        $product_id = absint( $_POST['product_id'] );
+        $new_amount = wc_clean( $_POST['amount'] );
+
+        if ( $product = new WC_Product_PW_Gift_Card( $product_id ) ) {
+            $result = $product->add_amount( $new_amount );
+
+            if ( is_numeric( $result ) ) {
+                wp_send_json_success( array( 'amount' => $pw_gift_cards->pretty_price( $new_amount ), 'variation_id' => $result ) );
+            } else {
+                wp_send_json_error( array( 'message' => $result ) );
+            }
+        } else {
+            wp_send_json_error( array( 'message' => __( 'Could not locate product id ', 'pimwick' ) . $product_id ) );
+        }
+    }
+
+    function ajax_remove_gift_card_amount() {
+        check_ajax_referer( 'pw-gift-cards-remove-gift-card-amount', 'security' );
+
+        if ( ! current_user_can( 'edit_products' ) ) {
+            wp_die( -1 );
+        }
+
+        $product_id = absint( $_POST['product_id'] );
+        $variation_id = absint( $_POST['variation_id'] );
+
+        if ( $product = new WC_Product_PW_Gift_Card( $product_id ) ) {
+
+            $result = $product->delete_amount( $variation_id );
+            if ( $result === true ) {
+                wp_send_json_success();
+            } else {
+                wp_send_json_error( array( 'message' => $result ) );
+            }
+
+        } else {
+            wp_send_json_error( array( 'message' => __( 'Could not locate product using product_id ', 'pimwick' ) . $variation->get_parent_id() ) );
+        }
+    }
+
+    function ajax_view_activity() {
+        check_ajax_referer( 'pw-gift-cards-view-activity', 'security' );
+
+        $number = wc_clean( $_POST['card_number'] );
+
+        $gift_card = new PW_Gift_Card( $number );
+        if ( $gift_card->get_id() ) {
+
+            if ( $gift_card->get_active() ) {
+                $gift_card_balance = $gift_card->get_balance();
+                if ( $gift_card_balance !== null ) {
+                    $gift_card_balance = __( 'Balance', 'pimwick' ) . '<div id="pwgc-balance-amount-value">' . wc_price( $gift_card_balance ) . '</div>';
+
+                    $expiration_date = $gift_card->get_expiration_date();
+                    if ( !empty( $expiration_date ) ) {
+                        $expiration_date = date( wc_date_format(), strtotime( $gift_card->get_expiration_date() ) );
+                    } else {
+                        $expiration_date = __( 'None', 'pimwick' );
+                    }
+                    $expiration_date = __( 'Expiration date', 'pimwick' ) . '<div id="pwgc-balance-expiration-date-value">' . $expiration_date . '</div>';
+
+                    ob_start();
+                    require( 'ui/activity-records.php' );
+                    $activity = ob_get_clean();
+
+                    wp_send_json_success( array( 'balance' => $gift_card_balance, 'expiration_date' => $expiration_date, 'activity' => $activity ) );
+                }
+            } else {
+                wp_send_json_error( array( 'message' => __( 'Card is inactive.', 'pimwick' ) ) );
+            }
+        }
+
+        wp_send_json_error( array( 'message' => $gift_card->get_error_message() ) );
+    }
+
+    function ajax_create_product() {
+        global $pw_gift_cards;
+
+        check_ajax_referer( 'pw-gift-cards-create-product', 'security' );
+
+        $gift_card_product = $pw_gift_cards->get_gift_card_product();
+        if ( empty( $gift_card_product ) ) {
+            $gift_card_product = new WC_Product_PW_Gift_Card();
+            $gift_card_product->set_name( __( 'Gift Card', 'pimwick' ) );
+            $gift_card_product->set_tax_status( PWGC_PURCHASE_TAX_STATUS );
+            $gift_card_product->save();
+
+            $gift_card_product->add_amount( '10' );
+            $gift_card_product->add_amount( '25' );
+            $gift_card_product->add_amount( '50' );
+            $gift_card_product->add_amount( '100' );
+
+            $this->attach_default_image( $gift_card_product->get_id() );
+        }
+
+        wp_send_json_success();
+    }
+
+    function attach_default_image( $product_id ) {
+
+        // Get the uploads directory, we'll need it in a bit.
+        $wp_upload_dir = wp_upload_dir();
+
+        // Copy our generic gift card image from the plugin directory to the uploads directory.
+        $source_file = trailingslashit( PWGC_PLUGIN_ROOT ) . 'assets/images/pw-gift-card.png';
+        $upload_file = trailingslashit( $wp_upload_dir['path'] ) . basename( 'pw-gift-card.png' );
+
+        if ( !file_exists( $upload_file ) ) {
+            copy( $source_file, $upload_file );
+        }
+
+        // Check the type of file. We'll use this as the 'post_mime_type'.
+        $filetype = wp_check_filetype( basename( $upload_file ), null );
+
+        // Prepare an array of post data for the attachment.
+        $attachment = array(
+            'guid'           => $wp_upload_dir['url'] . '/' . basename( $upload_file ),
+            'post_mime_type' => $filetype['type'],
+            'post_title'     => preg_replace( '/\.[^.]+$/', '', basename( $upload_file ) ),
+            'post_content'   => '',
+            'post_status'    => 'inherit'
+        );
+
+        // Insert the attachment.
+        $attach_id = wp_insert_attachment( $attachment, $upload_file, $product_id );
+
+        // Make sure that this file is included, as wp_generate_attachment_metadata() depends on it.
+        require_once( ABSPATH . 'wp-admin/includes/image.php' );
+
+        // Generate the metadata for the attachment, and update the database record.
+        $attach_data = wp_generate_attachment_metadata( $attach_id, $upload_file );
+        wp_update_attachment_metadata( $attach_id, $attach_data );
+
+        set_post_thumbnail( $product_id, $attach_id );
+    }
+}
+
+global $pw_gift_cards_admin;
+$pw_gift_cards_admin = new PW_Gift_Cards_Admin();
+
+endif;

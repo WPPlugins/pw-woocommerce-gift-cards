@@ -1,0 +1,222 @@
+.pwgc-heading {
+    font-size: 200%;
+    font-weight: 600;
+    margin-bottom: 1.0em;
+}
+
+.pwgc-bordered-container {
+    min-width: 600px;
+    display: inline-block;
+    border-color: #0087B4;
+    border-width: 14px;
+    border-style: solid;
+    border-radius: 28px;
+    background-color: #FFFFFF;
+    padding: 32px;
+}
+
+.pwgc-header {
+    line-height: initial;
+    margin-bottom: 32px;
+}
+
+.pwgc-title-container {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.pwgc-title {
+    margin-top: 10px;
+    margin-bottom: 3px;
+    font-weight: bold;
+    font-size: 200%;
+}
+
+.pwgc-credits {
+    opacity: 0.75;
+}
+
+.pwgc-version {
+    font-size: 80%;
+    opacity: 0.25;
+}
+
+.pwgc-main-content {
+    line-height: initial;
+    padding-right: 20px;
+}
+
+.pwgc-link {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pwgc-link:hover {
+    color: #0073aa;
+}
+
+.pwgc-footer {
+    margin-top: 150px;
+    color: #CCCCCC;
+    background-color: #22282D;
+    padding: 12px;
+    line-height: 1.4;
+}
+
+.pwgc-footer-site-logo {
+    display: inline-block;
+    text-align: center;
+    vertical-align: top;
+}
+
+.pwgc-footer-site-title {
+    font-family: 'Roboto', Helvetica, Arial, sans-serif;
+    color: #65686a;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.pwgc-rating {
+    display: inline-block;
+    margin-left: 24px;
+    line-height: 1.8;
+}
+
+.pwgc-rating-highlight {
+    font-weight: 600;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.pwgc-summary-container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 32px 0;
+    text-align: center;
+}
+
+.pwgc-summary-item {
+    padding: 8px 32px;
+}
+
+.pwgc-summary-item-header {
+    font-weight: 600;
+    font-size: 350%;
+}
+
+#pwgc-setup-container {
+    display: inline-block;
+    background-color: #FFFFFF;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #333333;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 32px;
+}
+
+#pwgc-setup-error {
+    color: red;
+    font-weight: 600;
+}
+
+.pwgc-setup-section {
+    margin: 32px;
+}
+
+.pwgc-setup-header {
+    color: #23282d;
+    font-size: 150%;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+#pwgc-setup-create-product-success {
+    display: none;
+}
+
+#pwgc-balance-error {
+    color: red;
+    font-weight: 600;
+}
+
+#pwgc-balance-amount, #pwgc-balance-expiration-date {
+    display: inline-block;
+}
+
+#pwgc-balance-amount-value {
+    font-size: 200%;
+    font-weight: 600;
+    color: #329926;
+}
+
+#pwgc-balance-expiration-date {
+    margin-left: 32px;
+}
+
+#pwgc-balance-expiration-date-value {
+    font-size: 200%;
+    font-weight: 600;
+    color: #333333;
+}
+
+#pwgc-balance-number {
+    width: 300px;
+    margin-bottom: 10px;
+}
+
+#pwgc-results-container {
+    margin: 16px 0;
+    display: none;
+}
+
+#pwgc-balance-activity-table {
+    font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    margin-top: 8px;
+    white-space: nowrap;
+}
+
+#pwgc-balance-activity-table td, #pwgc-balance-activity-table th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+#pwgc-balance-activity-table tr:nth-child(even){background-color: #FFFEE0;}
+#pwgc-balance-activity-table tr:nth-child(odd){background-color: #FFFFFF;}
+
+#pwgc-balance-activity-table tr:hover {background-color: #ddd;}
+
+#pwgc-balance-activity-table th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #4CAF50;
+    color: white;
+}
+
+.pwgc-balance-activity {
+    font-weight: 600;
+}
+
+.pwgc-balance-activity-negative {
+    color: red;
+}
+
+/*
+ Make sure these are always the last entry
+ in the .css file so it doesn't get overruled by
+ a later rule.
+*/
+
+.pwgc-hidden {
+    display: none;
+}
+
+.pwgc-pull-right {
+    float: right;
+}
+
+.pwgc-pull-left {
+    float: left;
+}
