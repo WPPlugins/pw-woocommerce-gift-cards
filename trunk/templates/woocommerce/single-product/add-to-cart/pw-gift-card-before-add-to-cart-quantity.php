@@ -84,8 +84,8 @@ $selected = isset( $_REQUEST[ 'attribute_' . PWGC_DENOMINATION_ATTRIBUTE_SLUG ] 
     </div>
 
     <div class="pwgc-field-container">
-        <label for="pwgc-message" class="pwgc-label"><?php echo PWGC_MESSAGE_META_DISPLAY_NAME; ?></label>
-        <textarea id="pwgc-message" name="<?php echo PWGC_MESSAGE_META_KEY; ?>" placeholder="<?php _e( 'Add a message (optional)', 'pimwick' ); ?>"><?php echo $pwgc_message; ?></textarea>
+        <label for="pwgc-message" class="pwgc-label"><?php echo PWGC_MESSAGE_META_DISPLAY_NAME; ?> <?php _e( '(optional)', 'pimwick' ); ?></label>
+        <textarea id="pwgc-message" name="<?php echo PWGC_MESSAGE_META_KEY; ?>" placeholder="<?php _e( 'Add a message', 'pimwick' ); ?>"><?php echo $pwgc_message; ?></textarea>
         <div class="pwgc-subtitle"><span id="pwgc-message-characters-remaining"><?php echo PWGC_MAX_MESSAGE_CHARACTERS; ?></span> <?php _e( 'characters remaining', 'pimwick' ); ?></div>
     </div>
 

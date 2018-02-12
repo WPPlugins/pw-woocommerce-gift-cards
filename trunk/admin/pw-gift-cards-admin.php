@@ -34,6 +34,8 @@ final class PW_Gift_Cards_Admin {
         add_filter( 'woocommerce_product_filters', array( $this, 'woocommerce_product_filters' ) );
         add_action( 'woocommerce_process_product_meta_' . PWGC_PRODUCT_TYPE_SLUG, array( $this, 'process_pw_gift_card_product_meta_data' ) );
         add_action( 'woocommerce_admin_order_totals_after_tax', array( $this, 'woocommerce_admin_order_totals_after_tax' ) );
+        add_filter( 'woocommerce_get_sections_products', array( $this, 'woocommerce_get_sections_products' ) );
+        add_filter( 'woocommerce_get_settings_products', array( $this, 'woocommerce_get_settings_products' ), 10, 2 );
 
         add_action( 'wp_ajax_pw-gift-cards-add_gift_card_amount', array( $this, 'ajax_add_gift_card_amount' ) );
         add_action( 'wp_ajax_pw-gift-cards-remove_gift_card_amount', array( $this, 'ajax_remove_gift_card_amount' ) );
@@ -186,6 +188,42 @@ final class PW_Gift_Cards_Admin {
     function woocommerce_admin_order_totals_after_tax( $order_id ) {
         $order = wc_get_order( $order_id );
         require( 'ui/order-gift-card-total.php' );
+    }
+
+    function woocommerce_get_sections_products( $sections ) {
+        $sections['pw_gift_cards'] = __( 'PW Gift Cards', 'pimwick' );
+
+        return $sections;
+    }
+
+    function woocommerce_get_settings_products( $settings, $current_section ) {
+        if ( 'pw_gift_cards' === $current_section ) {
+            $settings = array(
+
+                array(
+                    'title' => __( 'PW Gift Cards', 'pimwick' ),
+                    'type'  => 'title',
+                    'desc'  => '',
+                    'id'    => 'pw_gift_cards_options',
+                ),
+
+                array(
+                    'title'   => __( 'Auto Complete Orders', 'pimwick' ),
+                    'desc'    => __( 'When an order only contains gift cards, automatically mark the order as Complete to send the gift cards immediately.', 'pimwick' ),
+                    'id'      => 'pwgc_autocomplete_gift_card_orders',
+                    'default' => 'yes',
+                    'type'    => 'checkbox',
+                ),
+
+                array(
+                    'type'  => 'sectionend',
+                    'id'    => 'pw_gift_cards_options',
+                ),
+
+            );
+        }
+
+        return $settings;
     }
 
     function ajax_add_gift_card_amount() {

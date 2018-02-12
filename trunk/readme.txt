@@ -3,9 +3,9 @@ Contributors: pimwick
 Donate link: https://paypal.me/pimwick
 Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
-Tested up to: 4.9.2
+Tested up to: 5.0
 Requires PHP: 5.6
-Stable tag: 1.0
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,9 +13,20 @@ Sell gift cards to your WooCommerce store, in just a few minutes!
 
 == Description ==
 
-Gift Cards are convenient and increase sales organically. Your WooCommerce store should offer gift cards!
+**Your WooCommerce store should offer gift cards!**
 
-Compatible with WooCommerce 3.0 and higher.
+Gift Cards are convenient and increase sales organically. the WooCommerce Gift Cards plugin makes it easy to sell gift cards to your store. So easy to get started, you can be selling gift cards for your WooCommerce store in 5 minutes!
+
+**Purchasing** Similar to Amazon.com gift cards, the customer can specify the amount, recipient, and message when purchasing.
+
+**Receiving** WooCommerce email template system for beautiful emails. Click the link directly in the email to add the gift card to the cart automatically!
+
+**Redeeming** Integrates into your theme to make redeeming a gift card easy for the customer. Applies the balance after tax, just like cash. New balance shown on the cart and checkout pages.
+
+**Setup is easy!** One-click creation of the Gift Card product. Easily customized to suit your needs.
+
+**Gift Card Admin** See your gift card liability at a glance. View details about individual cards.
+
 
 > **The <a href="https://www.pimwick.com/gift-cards/">Pro version</a> includes even more great features:**
 >
@@ -24,6 +35,8 @@ Compatible with WooCommerce 3.0 and higher.
 > * **Balances** - A shortcode to let customers check their gift card balances.
 > * **Expiration Dates** - Automatically set an expiration date based on the purchase date.
 > * **Balance Adjustments** - Perform balance adjustments in the admin area.
+
+Compatible with WooCommerce 3.0 and higher.
 
 == Installation ==
 
@@ -41,10 +54,16 @@ Compatible with WooCommerce 3.0 and higher.
 
 == Changelog ==
 
+= 1.1 =
+* Added PW Gift Cards under WooCommerce -> Settings -> Products. New option to disable the feature that auto-completes gift card only orders. Moved the (optional) flag to the title instead of the placeholder for the Message field.
+
 = 1.0 =
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.1 =
+* Added PW Gift Cards under WooCommerce -> Settings -> Products. New option to disable the feature that auto-completes gift card only orders. Moved the (optional) flag to the title instead of the placeholder for the Message field.
 
 = 1.0 =
 * Initial version.
