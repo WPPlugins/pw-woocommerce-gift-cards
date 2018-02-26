@@ -3,11 +3,11 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.1
+ * Version: 1.2
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
- * WC requires at least: 3.0.0
- * WC tested up to: 3.2.5
+ * WC requires at least: 3.2.0
+ * WC tested up to: 3.3.3
 */
 
 /*
@@ -27,7 +27,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.1' );
+define( 'PWGC_VERSION', '1.2' );
 
 defined( 'ABSPATH' ) or exit;
 
@@ -44,7 +44,7 @@ pimwick_define( 'PWGC_PRODUCT_TYPE_NAME', 'PW Gift Card' );
 pimwick_define( 'PWGC_SESSION_KEY', 'pw-gift-card-data' );
 pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_NAME', __( 'Gift Card Amount', 'pimwick' ) );
 pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_SLUG', sanitize_title( PWGC_DENOMINATION_ATTRIBUTE_NAME ) );
-pimwick_define( 'PWGC_WC_VERSION_MINIMUM', '3.0' );
+pimwick_define( 'PWGC_WC_VERSION_MINIMUM', '3.2.0' );
 pimwick_define( 'PWGC_FONT_AWESOME_VERSION', '5.0.4' );
 pimwick_define( 'PWGC_PURCHASE_TAX_STATUS', 'none' ); // No tax when purchasing a gift card. Taxed when used.
 pimwick_define( 'PWGC_MAX_MESSAGE_CHARACTERS', 500 );

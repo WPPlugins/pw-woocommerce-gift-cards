@@ -168,8 +168,6 @@ final class PW_Gift_Cards_Admin {
     }
 
     function process_pw_gift_card_product_meta_data( $post_id ) {
-        global $pw_gift_cards;
-
         $product = new WC_Product_PW_Gift_Card( $post_id );
 
         $new_amount = wc_clean( $_POST['pwgc_new_amount'] );

@@ -128,22 +128,24 @@ class WC_Email_PW_Gift_Card extends WC_Email {
     public static function create_object( $order_item_id, $gift_card_number ) {
         global $pw_gift_cards;
 
-        $item_object = new stdClass();
+        $item_data = new stdClass();
 
         $order_item = new WC_Order_Item_Product( $order_item_id );
 
-        $item_object->gift_card_number = $gift_card_number;
-        $item_object->amount = ( $order_item->get_subtotal() / $order_item->get_quantity() );
-        $item_object->from = wc_get_order_item_meta( $order_item_id, PWGC_FROM_META_KEY );
-        $item_object->message = wc_get_order_item_meta( $order_item_id, PWGC_MESSAGE_META_KEY );
+        $item_data->gift_card_number = $gift_card_number;
+        $item_data->amount = ( $order_item->get_subtotal() / $order_item->get_quantity() );
+        $item_data->from = wc_get_order_item_meta( $order_item_id, PWGC_FROM_META_KEY );
+        $item_data->message = wc_get_order_item_meta( $order_item_id, PWGC_MESSAGE_META_KEY );
 
         $shop_url = get_permalink( wc_get_page_id( 'shop' ) );
         if ( empty( $shop_url ) ) {
             $shop_url = site_url();
         }
-        $item_object->redeem_url = add_query_arg( 'pw_gift_card_number', urlencode( $item_object->gift_card_number ), $shop_url );
+        $redeem_url = add_query_arg( 'pw_gift_card_number', urlencode( $item_data->gift_card_number ), $shop_url );
 
-        return $item_object;
+        $item_data->redeem_url = apply_filters( 'pwgc_redeem_url', $redeem_url, $item_data );
+
+        return $item_data;
     }
 
     function get_content_html() {

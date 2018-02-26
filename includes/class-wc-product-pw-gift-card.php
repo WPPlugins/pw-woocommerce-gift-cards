@@ -133,7 +133,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
         return $variation->get_id();
     }
 
-    protected function sync_gift_card_amount_attributes() {
+    public function sync_gift_card_amount_attributes() {
         global $pw_gift_cards;
         global $wpdb;
 
@@ -172,6 +172,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
         $attributes[ PWGC_DENOMINATION_ATTRIBUTE_SLUG ] = $attribute;
 
         $this->set_attributes( $attributes );
+        $this->save();
     }
 }
 
@@ -206,5 +207,11 @@ function pwgc_woocommerce_data_stores( $stores ) {
     return $stores;
 }
 add_filter( 'woocommerce_data_stores', 'pwgc_woocommerce_data_stores' );
+
+function pwgc_process_pw_gift_card_product_meta_data( $post_id ) {
+    $product = new WC_Product_PW_Gift_Card( $post_id );
+    $product->sync_gift_card_amount_attributes();
+}
+add_action( 'woocommerce_process_product_meta_' . PWGC_PRODUCT_TYPE_SLUG, 'pwgc_process_pw_gift_card_product_meta_data' );
 
 endif;

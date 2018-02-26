@@ -5,7 +5,7 @@ Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
 Tested up to: 5.0
 Requires PHP: 5.6
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,9 @@ Compatible with WooCommerce 3.0 and higher.
 
 == Changelog ==
 
+= 1.2 =
+* Fixed issue with removing all default amounts and re-adding.
+
 = 1.1 =
 * Added PW Gift Cards under WooCommerce -> Settings -> Products. New option to disable the feature that auto-completes gift card only orders. Moved the (optional) flag to the title instead of the placeholder for the Message field.
 
@@ -61,6 +64,9 @@ Compatible with WooCommerce 3.0 and higher.
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.2 =
+* Fixed issue with removing all default amounts and re-adding.
 
 = 1.1 =
 * Added PW Gift Cards under WooCommerce -> Settings -> Products. New option to disable the feature that auto-completes gift card only orders. Moved the (optional) flag to the title instead of the placeholder for the Message field.

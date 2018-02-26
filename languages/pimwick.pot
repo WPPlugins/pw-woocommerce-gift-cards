@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the PW WooCommerce Gift Cards package.
 msgid ""
 msgstr ""
-"Project-Id-Version: PW WooCommerce Gift Cards 1.0\n"
+"Project-Id-Version: PW WooCommerce Gift Cards 1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-01-24 03:08:05+00:00\n"
+"POT-Creation-Date: 2018-02-26 19:41:07+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,66 +12,77 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
-#: admin/pw-gift-cards-admin.php:50 admin/pw-gift-cards-admin.php:61
-#: admin/pw-gift-cards-admin.php:73 admin/pw-gift-cards-admin.php:74
-#: admin/pw-gift-cards-admin.php:82 admin/pw-gift-cards-admin.php:83
+#: admin/pw-gift-cards-admin.php:52 admin/pw-gift-cards-admin.php:63
+#: admin/pw-gift-cards-admin.php:75 admin/pw-gift-cards-admin.php:76
+#: admin/pw-gift-cards-admin.php:84 admin/pw-gift-cards-admin.php:85
+#: admin/pw-gift-cards-admin.php:192 admin/pw-gift-cards-admin.php:202
 msgid "PW Gift Cards"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:51 admin/pw-gift-cards-admin.php:62
+#: admin/pw-gift-cards-admin.php:53 admin/pw-gift-cards-admin.php:64
 msgid "Pimwick Plugins"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:108
+#: admin/pw-gift-cards-admin.php:110
 msgid "Adjustment amount? Can be positive or negative."
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:109 admin/ui/activity-records.php:29
+#: admin/pw-gift-cards-admin.php:111 admin/ui/activity-records.php:29
 msgid "Note"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:130
+#: admin/pw-gift-cards-admin.php:132
 msgid "Wait"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:131
+#: admin/pw-gift-cards-admin.php:133
 msgid "Add"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:132
+#: admin/pw-gift-cards-admin.php:134
 msgid "Remove"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:133
+#: admin/pw-gift-cards-admin.php:135
 msgid "Error"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:151 admin/pw-gift-cards-admin.php:283
+#: admin/pw-gift-cards-admin.php:153 admin/pw-gift-cards-admin.php:319
 #: pw-gift-cards.php:58 templates/woocommerce/cart/cart-pw-gift-card.php:44
 msgid "Gift Card"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:212
+#: admin/pw-gift-cards-admin.php:209
+msgid "Auto Complete Orders"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:210
+msgid ""
+"When an order only contains gift cards, automatically mark the order as "
+"Complete to send the gift cards immediately."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:248
 msgid "Could not locate product id "
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:236
+#: admin/pw-gift-cards-admin.php:272
 msgid "Could not locate product using product_id "
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:251 admin/ui/activity-records.php:31
+#: admin/pw-gift-cards-admin.php:287 admin/ui/activity-records.php:31
 msgid "Balance"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:257
+#: admin/pw-gift-cards-admin.php:293
 msgid "None"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:259
+#: admin/pw-gift-cards-admin.php:295
 msgid "Expiration date"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:268 includes/pw-gift-cards-redeeming.php:291
+#: admin/pw-gift-cards-admin.php:304 includes/pw-gift-cards-redeeming.php:291
 msgid "Card is inactive."
 msgstr ""
 
@@ -285,54 +296,54 @@ msgstr ""
 msgid "{sender} sent you a gift card"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:195
+#: includes/emails/class-wc-email-pw-gift-card.php:197
 msgid "Invalid Email Notification"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:197
+#: includes/emails/class-wc-email-pw-gift-card.php:199
 msgid ""
 "Enter the email address (or addresses, comma separated) that should get the "
 "gift card email notification when there is a problem sending to the "
 "recipient."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:201
+#: includes/emails/class-wc-email-pw-gift-card.php:203
 msgid "Subject"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:203
+#: includes/emails/class-wc-email-pw-gift-card.php:205
 msgid ""
 "This controls the email subject line. Leave blank to use the default "
 "subject: <code>%s</code>."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:208
+#: includes/emails/class-wc-email-pw-gift-card.php:210
 msgid "Email Heading"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:210
+#: includes/emails/class-wc-email-pw-gift-card.php:212
 msgid ""
 "This controls the main heading contained within the email notification. "
 "Leave blank to use the default heading: <code>%s</code>."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:215
+#: includes/emails/class-wc-email-pw-gift-card.php:217
 msgid "Email type"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:217
+#: includes/emails/class-wc-email-pw-gift-card.php:219
 msgid "Choose which format of email to send."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:221
+#: includes/emails/class-wc-email-pw-gift-card.php:223
 msgid "Plain text"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:222
+#: includes/emails/class-wc-email-pw-gift-card.php:224
 msgid "HTML"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:223
+#: includes/emails/class-wc-email-pw-gift-card.php:225
 msgid "Multipart"
 msgstr ""
 
@@ -398,7 +409,7 @@ msgstr ""
 msgid "Maximum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:236
+#: pw-gift-cards.php:235
 msgid "%s requires WooCommerce version %s or later."
 msgstr ""
 
@@ -472,8 +483,12 @@ msgstr ""
 msgid "Your name"
 msgstr ""
 
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:87
+msgid "(optional)"
+msgstr ""
+
 #: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:88
-msgid "Add a message (optional)"
+msgid "Add a message"
 msgstr ""
 
 #: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:89
