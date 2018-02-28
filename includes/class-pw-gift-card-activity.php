@@ -22,8 +22,6 @@ defined( 'ABSPATH' ) or exit;
 
 if ( ! class_exists( 'PW_Gift_Card_Activity' ) ) :
 
-defined( 'PW_GIFT_CARD_ACTIVITY_ACTIONS' ) or define( 'PW_GIFT_CARD_ACTIVITY_ACTIONS', array( 'create', 'transaction', 'deactivate', 'reactivate', 'note' ) );
-
 class PW_Gift_Card_Activity {
 
     /*
@@ -100,7 +98,7 @@ class PW_Gift_Card_Activity {
     public static function record( $gift_card_id, $action, $amount = null, $note = null, $reference_activity_id = null ) {
         global $wpdb;
 
-        if ( !in_array( $action, PW_GIFT_CARD_ACTIVITY_ACTIONS ) ) {
+        if ( !in_array( $action, array( 'create', 'transaction', 'deactivate', 'reactivate', 'note' ) ) ) {
             wp_die( __( 'Invalid action value: ', 'pimwick' ) . $action );
         }
 
