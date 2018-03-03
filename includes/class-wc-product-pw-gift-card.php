@@ -172,7 +172,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
         $attributes[ PWGC_DENOMINATION_ATTRIBUTE_SLUG ] = $attribute;
 
         $this->set_attributes( $attributes );
-        $this->save();
+        // $this->save();
     }
 }
 
