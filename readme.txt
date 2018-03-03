@@ -5,7 +5,7 @@ Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
 Tested up to: 5.0
 Requires PHP: 5.6
-Stable tag: 1.3
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,9 @@ Compatible with WooCommerce 3.0 and higher.
 
 == Changelog ==
 
+= 1.4 =
+* Improved compatibility for older browsers such as IE11.
+
 = 1.3 =
 * Fixed issue when using older versions of PHP.
 
@@ -67,6 +70,9 @@ Compatible with WooCommerce 3.0 and higher.
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.4 =
+* Improved compatibility for older browsers such as IE11.
 
 = 1.3 =
 * Fixed issue when using older versions of PHP.

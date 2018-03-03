@@ -22,7 +22,13 @@ jQuery(function() {
         var recipients = jQuery(this).val();
         if (recipients) {
             // For clarity, ensure we do a comma followed by a space.
-            jQuery(this).val(recipients.trim().split(/[ ,]+/).map(item=>item.trim()).join(', '));
+            // Babel translation of this line:
+            // jQuery(this).val(recipients.trim().split(/[ ,]+/).map(item=>item.trim()).join(', '));
+
+            // This is compatible with IE11
+            jQuery(this).val(recipients.trim().split(/[ ,]+/).map(function (item) {
+                return item.trim();
+            }).join(', '));
         }
 
         pwgc_toggle_quantity();
