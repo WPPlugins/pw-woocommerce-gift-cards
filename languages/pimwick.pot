@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the PW WooCommerce Gift Cards package.
 msgid ""
 msgstr ""
-"Project-Id-Version: PW WooCommerce Gift Cards 1.5\n"
+"Project-Id-Version: PW WooCommerce Gift Cards 1.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-03-03 19:40:20+00:00\n"
+"POT-Creation-Date: 2018-03-19 16:17:14+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -48,7 +48,7 @@ msgid "Error"
 msgstr ""
 
 #: admin/pw-gift-cards-admin.php:153 admin/pw-gift-cards-admin.php:319
-#: pw-gift-cards.php:58 templates/woocommerce/cart/cart-pw-gift-card.php:44
+#: pw-gift-cards.php:59 templates/woocommerce/cart/cart-pw-gift-card.php:44
 msgid "Gift Card"
 msgstr ""
 
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Expiration date"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:304 includes/pw-gift-cards-redeeming.php:291
+#: admin/pw-gift-cards-admin.php:304 includes/pw-gift-cards-redeeming.php:301
 msgid "Card is inactive."
 msgstr ""
 
@@ -359,73 +359,76 @@ msgstr ""
 msgid " (inactive)"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:181
+#: includes/pw-gift-cards-redeeming.php:191
 msgid "Gift card:"
 msgid_plural "Gift cards:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/pw-gift-cards-redeeming.php:232
+#: includes/pw-gift-cards-redeeming.php:242
 msgid "Shipping via %s"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:249 pw-gift-cards.php:131
+#: includes/pw-gift-cards-redeeming.php:259 pw-gift-cards.php:132
 msgid "Gift card applied."
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:264
+#: includes/pw-gift-cards-redeeming.php:274
 msgid "Gift card removed."
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:288
+#: includes/pw-gift-cards-redeeming.php:298
 msgid "This gift card has a zero balance."
 msgstr ""
 
-#: pw-gift-cards.php:45
+#: pw-gift-cards.php:46
 msgid "Gift Card Amount"
 msgstr ""
 
-#: pw-gift-cards.php:60
+#: pw-gift-cards.php:61
 msgid "To"
 msgstr ""
 
-#: pw-gift-cards.php:62
+#: pw-gift-cards.php:63
 msgid "From"
 msgstr ""
 
-#: pw-gift-cards.php:64
+#: pw-gift-cards.php:65
 msgid "Message"
 msgstr ""
 
-#: pw-gift-cards.php:148
+#: pw-gift-cards.php:149
 msgid "Required"
 msgstr ""
 
-#: pw-gift-cards.php:149
+#: pw-gift-cards.php:150
 msgid "Minimum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:150
+#: pw-gift-cards.php:151
 msgid "Maximum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:235
+#: pw-gift-cards.php:236
 msgid "%s requires WooCommerce version %s or later."
 msgstr ""
 
-#: templates/woocommerce/cart/apply-gift-card.php:48
+#: templates/woocommerce/cart/apply-gift-card.php:43
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:7
 msgid "Have a gift card?"
 msgstr ""
 
-#: templates/woocommerce/cart/apply-gift-card.php:50
+#: templates/woocommerce/cart/apply-gift-card.php:45
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:9
 msgid "Gift card number"
 msgstr ""
 
-#: templates/woocommerce/cart/apply-gift-card.php:51
+#: templates/woocommerce/cart/apply-gift-card.php:46
 msgid "Apply"
 msgstr ""
 
-#: templates/woocommerce/cart/apply-gift-card.php:51
+#: templates/woocommerce/cart/apply-gift-card.php:46
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:10
 msgid "Please wait..."
 msgstr ""
 
@@ -440,6 +443,10 @@ msgstr ""
 
 #: templates/woocommerce/cart/cart-pw-gift-card.php:52
 msgid "[Remove]"
+msgstr ""
+
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:10
+msgid "Apply Gift Card"
 msgstr ""
 
 #: templates/woocommerce/checkout/pw-gift-cards.php:43

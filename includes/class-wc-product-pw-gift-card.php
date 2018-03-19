@@ -134,6 +134,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
     }
 
     public function sync_gift_card_amount_attributes() {
+        global $post;
         global $pw_gift_cards;
         global $wpdb;
 
@@ -172,7 +173,10 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
         $attributes[ PWGC_DENOMINATION_ATTRIBUTE_SLUG ] = $attribute;
 
         $this->set_attributes( $attributes );
-        // $this->save();
+
+        if ( !empty( $post ) && $post->post_type == 'product' ) {
+            $this->save();
+        }
     }
 }
 

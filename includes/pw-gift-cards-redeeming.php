@@ -25,8 +25,10 @@ if ( ! class_exists( 'PW_Gift_Cards_Redeeming' ) ) :
 final class PW_Gift_Cards_Redeeming {
 
     function __construct() {
+        add_action( 'woocommerce_before_checkout_form', array( $this, 'woocommerce_before_checkout_form' ) );
         add_action( 'woocommerce_cart_totals_before_order_total', array( $this, 'woocommerce_cart_totals_before_order_total' ) );
         add_action( 'woocommerce_review_order_before_order_total', array( $this, 'woocommerce_review_order_before_order_total' ) );
+        add_action( 'woocommerce_review_order_before_submit', array( $this, 'woocommerce_review_order_before_submit' ) );
         add_action( 'woocommerce_after_calculate_totals', array( $this, 'woocommerce_after_calculate_totals' ) );
         add_action( 'woocommerce_update_order', array( $this, 'woocommerce_update_order' ) );
         add_filter( 'woocommerce_order_status_processing', array( $this, 'woocommerce_order_status_processing' ), 10, 2 );
@@ -45,12 +47,20 @@ final class PW_Gift_Cards_Redeeming {
         add_action( 'wp_ajax_pw-gift-cards-remove', array( $this, 'ajax_remove' ) );
     }
 
+    function woocommerce_before_checkout_form() {
+        wp_enqueue_script( 'pw-gift-cards' );
+    }
+
     function woocommerce_cart_totals_before_order_total() {
         wc_get_template( 'cart/cart-pw-gift-card.php', '', '', PWGC_PLUGIN_ROOT . 'templates/woocommerce/' );
     }
 
     function woocommerce_review_order_before_order_total() {
         wc_get_template( 'checkout/pw-gift-cards.php', '', '', PWGC_PLUGIN_ROOT . 'templates/woocommerce/' );
+    }
+
+    function woocommerce_review_order_before_submit() {
+        wc_get_template( 'checkout/payment-method-pw-gift-card.php', '', '', PWGC_PLUGIN_ROOT . 'templates/woocommerce/' );
     }
 
     function woocommerce_after_calculate_totals( $cart ) {

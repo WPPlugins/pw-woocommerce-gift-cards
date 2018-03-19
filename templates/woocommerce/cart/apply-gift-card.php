@@ -34,11 +34,6 @@ defined( 'ABSPATH' ) or exit;
         display: inline-block;
     }
 
-    #pwgc-redeem-wait {
-        color: blue;
-        display: none;
-    }
-
     #pwgc-redeem-error {
         color: red;
     }
@@ -47,7 +42,7 @@ defined( 'ABSPATH' ) or exit;
     <div id="pwgc-redeem-gift-card-container">
         <label for="pwgc-redeem-gift-card-number"><?php _e( 'Have a gift card?', 'pimwick' ); ?></label><br>
         <div id="pwgc-redeem-error"></div>
-        <input type="text" id="pwgc-redeem-gift-card-number" name="card_number" placeholder="<?php esc_html_e( 'Gift card number', 'pimwick' ); ?>">
+        <input type="text" id="pwgc-redeem-gift-card-number" name="card_number" autocomplete="off" placeholder="<?php esc_html_e( 'Gift card number', 'pimwick' ); ?>">
         <input type="submit" id="pwgc-redeem-button" class="button" name="redeem_gift_card" value="<?php esc_html_e( 'Apply', 'woocommerce' ); ?>" data-wait-text="<?php esc_html_e( 'Please wait...', 'pimwick' ); ?>">
     </div>
 </form>
