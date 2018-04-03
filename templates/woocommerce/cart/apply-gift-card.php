@@ -40,9 +40,9 @@ defined( 'ABSPATH' ) or exit;
 </style>
 <form id="pwgc-redeem-gift-card-form">
     <div id="pwgc-redeem-gift-card-container">
-        <label for="pwgc-redeem-gift-card-number"><?php _e( 'Have a gift card?', 'pimwick' ); ?></label><br>
+        <label for="pwgc-redeem-gift-card-number"><?php _e( 'Have a gift card?', 'pw-gift-cards' ); ?></label><br>
         <div id="pwgc-redeem-error"></div>
-        <input type="text" id="pwgc-redeem-gift-card-number" name="card_number" autocomplete="off" placeholder="<?php esc_html_e( 'Gift card number', 'pimwick' ); ?>">
-        <input type="submit" id="pwgc-redeem-button" class="button" name="redeem_gift_card" value="<?php esc_html_e( 'Apply', 'woocommerce' ); ?>" data-wait-text="<?php esc_html_e( 'Please wait...', 'pimwick' ); ?>">
+        <input type="text" id="pwgc-redeem-gift-card-number" name="card_number" autocomplete="off" placeholder="<?php esc_html_e( 'Gift card number', 'pw-gift-cards' ); ?>">
+        <input type="submit" id="pwgc-redeem-button" class="button" name="redeem_gift_card" value="<?php esc_html_e( 'Apply', 'pw-gift-cards' ); ?>" data-wait-text="<?php esc_html_e( 'Please wait...', 'pw-gift-cards' ); ?>">
     </div>
 </form>

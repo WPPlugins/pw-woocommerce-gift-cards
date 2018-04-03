@@ -3,10 +3,10 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.7
+ * Version: 1.8
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
- * Text Domain: pimwick
+ * Text Domain: pw-gift-cards
  * WC requires at least: 3.2.0
  * WC tested up to: 3.3.3
 */
@@ -28,7 +28,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.7' );
+define( 'PWGC_VERSION', '1.8' );
 
 defined( 'ABSPATH' ) or exit;
 
@@ -43,7 +43,7 @@ pimwick_define( 'PWGC_PRODUCT_NAME', 'PW WooCommerce Gift Cards' );
 pimwick_define( 'PWGC_PRODUCT_TYPE_SLUG', 'pw-gift-card' );
 pimwick_define( 'PWGC_PRODUCT_TYPE_NAME', 'PW Gift Card' );
 pimwick_define( 'PWGC_SESSION_KEY', 'pw-gift-card-data' );
-pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_NAME', __( 'Gift Card Amount', 'pimwick' ) );
+pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_NAME', __( 'Gift Card Amount', 'pw-gift-cards' ) );
 pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_SLUG', sanitize_title( PWGC_DENOMINATION_ATTRIBUTE_NAME ) );
 pimwick_define( 'PWGC_WC_VERSION_MINIMUM', '3.2.0' );
 pimwick_define( 'PWGC_FONT_AWESOME_VERSION', '5.0.4' );
@@ -56,13 +56,13 @@ pimwick_define( 'PWGC_RANDOM_CARD_NUMBER_SECTIONS', '4' );
 pimwick_define( 'PWGC_RANDOM_CARD_NUMBER_SECTION_LENGTH', '4' );
 pimwick_define( 'PWGC_RANDOM_CARD_NUMBER_CHARSET', 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789' );
 pimwick_define( 'PWGC_GIFT_CARD_NUMBER_META_KEY', 'pw_gift_card_number' );
-pimwick_define( 'PWGC_GIFT_CARD_NUMBER_META_DISPLAY_NAME', __( 'Gift Card', 'pimwick' ) );
+pimwick_define( 'PWGC_GIFT_CARD_NUMBER_META_DISPLAY_NAME', __( 'Gift Card', 'pw-gift-cards' ) );
 pimwick_define( 'PWGC_TO_META_KEY', 'pw_gift_card_to' );
-pimwick_define( 'PWGC_TO_META_DISPLAY_NAME', __( 'To', 'pimwick' ) );
+pimwick_define( 'PWGC_TO_META_DISPLAY_NAME', __( 'To', 'pw-gift-cards' ) );
 pimwick_define( 'PWGC_FROM_META_KEY', 'pw_gift_card_from' );
-pimwick_define( 'PWGC_FROM_META_DISPLAY_NAME', __( 'From', 'pimwick' ) );
+pimwick_define( 'PWGC_FROM_META_DISPLAY_NAME', __( 'From', 'pw-gift-cards' ) );
 pimwick_define( 'PWGC_MESSAGE_META_KEY', 'pw_gift_card_message' );
-pimwick_define( 'PWGC_MESSAGE_META_DISPLAY_NAME', __( 'Message', 'pimwick' ) );
+pimwick_define( 'PWGC_MESSAGE_META_DISPLAY_NAME', __( 'Message', 'pw-gift-cards' ) );
 pimwick_define( 'PWGC_GIFT_CARD_NOTIFICATIONS_META_KEY', '_pw_gift_cards_notifications' );
 
 if ( ! class_exists( 'PW_Gift_Cards' ) ) :
@@ -94,7 +94,7 @@ final class PW_Gift_Cards {
     }
 
     function plugins_loaded() {
-        load_plugin_textdomain( 'pimwick', false, basename( dirname( __FILE__ ) ) . '/languages' );
+        load_plugin_textdomain( 'pw-gift-cards', false, basename( dirname( __FILE__ ) ) . '/languages' );
     }
 
     function woocommerce_init() {
@@ -129,7 +129,7 @@ final class PW_Gift_Cards {
             $result = $pw_gift_cards_redeeming->add_gift_card_to_session( $card_number );
 
             if ( $result === true ) {
-                wc_add_notice( __( 'Gift card applied.', 'pimwick' ) );
+                wc_add_notice( __( 'Gift card applied.', 'pw-gift-cards' ) );
             } else {
                 wc_add_notice( $result, 'error' );
             }
@@ -146,9 +146,9 @@ final class PW_Gift_Cards {
             'decimal_places'                => wc_get_price_decimals(),
             'max_message_characters'        => PWGC_MAX_MESSAGE_CHARACTERS,
             'i18n'                          => array(
-                'custom_amount_required_error' => __( 'Required', 'pimwick' ),
-                'min_amount_error'          => sprintf( __( 'Minimum amount is %s', 'pimwick' ), get_woocommerce_currency_symbol() ),
-                'max_amount_error'          => sprintf( __( 'Maximum amount is %s', 'pimwick' ), get_woocommerce_currency_symbol() ),
+                'custom_amount_required_error' => __( 'Required', 'pw-gift-cards' ),
+                'min_amount_error'          => sprintf( __( 'Minimum amount is %s', 'pw-gift-cards' ), get_woocommerce_currency_symbol() ),
+                'max_amount_error'          => sprintf( __( 'Maximum amount is %s', 'pw-gift-cards' ), get_woocommerce_currency_symbol() ),
             ),
             'nonces' => array(
                 'check_balance'             => wp_create_nonce( 'pw-gift-cards-check-balance' ),
@@ -233,7 +233,7 @@ final class PW_Gift_Cards {
     function woocommerce_version_error() {
         ?>
         <div class="error notice">
-            <p><?php printf( __( '%s requires WooCommerce version %s or later.', 'pimwick' ), PWGC_PRODUCT_NAME, PWGC_WC_VERSION_MINIMUM ); ?></p>
+            <p><?php printf( __( '%s requires WooCommerce version %s or later.', 'pw-gift-cards' ), PWGC_PRODUCT_NAME, PWGC_WC_VERSION_MINIMUM ); ?></p>
         </div>
         <?php
     }

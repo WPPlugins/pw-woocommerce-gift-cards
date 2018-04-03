@@ -109,7 +109,6 @@ final class PW_Gift_Cards_Redeeming {
         if ( $order ) {
 
             $cart_total = 0;
-            $fee_total = 0;
             $gift_card_total = 0;
 
             foreach( $order->get_items( 'pw_gift_card' ) as $line ) {
@@ -121,7 +120,7 @@ final class PW_Gift_Cards_Redeeming {
                     $cart_total += $item->get_total();
                 }
 
-                $new_total = round( $cart_total + $fee_total + $order->get_shipping_total() + $order->get_cart_tax() + $order->get_shipping_tax() - $gift_card_total, wc_get_price_decimals() );
+                $new_total = round( $cart_total + $order->get_shipping_total() + $order->get_cart_tax() + $order->get_shipping_tax() - $gift_card_total, wc_get_price_decimals() );
 
                 if ( $order->get_total() != $new_total ) {
                     $order->set_total( max( 0, $new_total ) );
@@ -188,7 +187,7 @@ final class PW_Gift_Cards_Redeeming {
 
             if ( !empty( $gift_card_total ) ) {
                 $gift_card_row = array(
-                    'label'  => _n( 'Gift card:', 'Gift cards:', $gift_card_count, 'pimwick' ),
+                    'label'  => _n( 'Gift card:', 'Gift cards:', $gift_card_count, 'pw-gift-cards' ),
                     'value'  => wc_price( $gift_card_total * -1 ),
                 );
 
@@ -256,7 +255,7 @@ final class PW_Gift_Cards_Redeeming {
         $result = $this->add_gift_card_to_session( $card_number );
 
         if ( $result === true ) {
-            wc_add_notice( __( 'Gift card applied.', 'pimwick' ) );
+            wc_add_notice( __( 'Gift card applied.', 'pw-gift-cards' ) );
 
             wp_send_json_success();
         } else {
@@ -271,7 +270,7 @@ final class PW_Gift_Cards_Redeeming {
 
         $this->remove_gift_card_from_session( $card_number );
 
-        wc_add_notice( __( 'Gift card removed.', 'pimwick' ) );
+        wc_add_notice( __( 'Gift card removed.', 'pw-gift-cards' ) );
 
         wp_send_json_success();
     }
@@ -295,10 +294,10 @@ final class PW_Gift_Cards_Redeeming {
                     return true;
 
                 } else {
-                    $error_message = __( 'This gift card has a zero balance.', 'pimwick' );
+                    $error_message = __( 'This gift card has a zero balance.', 'pw-gift-cards' );
                 }
             } else {
-                $error_message = __( 'Card is inactive.', 'pimwick' );
+                $error_message = __( 'Card is inactive.', 'pw-gift-cards' );
             }
         } else {
             $error_message = $gift_card->get_error_message();

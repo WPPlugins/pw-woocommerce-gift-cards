@@ -31,7 +31,7 @@ foreach( $order->get_items( 'pw_gift_card' ) as $line ) {
     ?>
     <tr>
         <td class="label">
-            <?php _e( 'PW Gift Card', 'woocommerce' ); ?> <a href="<?php echo $check_balance_url; ?>"><?php echo $line->get_card_number(); ?></a>:
+            <?php _e( 'PW Gift Card', 'pw-gift-cards' ); ?> <a href="<?php echo $check_balance_url; ?>"><?php echo $line->get_card_number(); ?></a>:
         </td>
         <td width="1%"></td>
         <td class="total">

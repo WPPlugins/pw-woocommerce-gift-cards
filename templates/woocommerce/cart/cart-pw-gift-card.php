@@ -41,15 +41,15 @@ if ( isset( $session_data['gift_cards'] ) ) {
             ?>
             <tr class="pwgc-total">
                 <th>
-                    <?php _e( 'Gift Card', 'pimwick' ); ?>
+                    <?php _e( 'Gift Card', 'pw-gift-cards' ); ?>
                     <div class="pwgc-cart-subtitle">
                         <?php echo $pw_gift_card->get_number(); ?><br />
-                        <?php echo sprintf( __( 'Remaining balance is %s', 'pimwick' ), $balance ); ?>
+                        <?php echo sprintf( __( 'Remaining balance is %s', 'pw-gift-cards' ), $balance ); ?>
                     </div>
                 </th>
-                <td data-title="<?php esc_attr_e( 'Gift Card Total', 'pimwick' ); ?>">
+                <td data-title="<?php esc_attr_e( 'Gift Card Total', 'pw-gift-cards' ); ?>">
                     <?php echo wc_price( $amount * -1 ); ?>
-                    <a href="#" class="pwgc-remove-card" data-card-number="<?php esc_attr_e( $card_number ); ?>"><?php _e( '[Remove]', 'woocommerce' ); ?></a>
+                    <a href="#" class="pwgc-remove-card" data-card-number="<?php esc_attr_e( $card_number ); ?>"><?php _e( '[Remove]', 'pw-gift-cards' ); ?></a>
                 </td>
             </tr>
             <?php

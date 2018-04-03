@@ -28,13 +28,13 @@ class WC_Email_PW_Gift_Card extends WC_Email {
 
         $this->id = 'pwgc_email';
         $this->customer_email = true;
-        $this->title = __( 'PW Gift Card Email', 'pimwick' );
-        $this->description = __( 'This email is sent to the recipients of a gift card.', 'pimwick' );
+        $this->title = __( 'PW Gift Card Email', 'pw-gift-cards' );
+        $this->description = __( 'This email is sent to the recipients of a gift card.', 'pw-gift-cards' );
 
-        $this->default_subject = __( 'You were given a gift card', 'pimwick' );
+        $this->default_subject = __( 'You were given a gift card', 'pw-gift-cards' );
         $this->subject = $this->default_subject;
 
-        $this->default_heading = __( '{sender} sent you a gift card', 'pimwick' );
+        $this->default_heading = __( '{sender} sent you a gift card', 'pw-gift-cards' );
         $this->heading = $this->default_heading;
 
         $this->template_html = 'emails/customer-pw-gift-card.php';
@@ -194,35 +194,35 @@ class WC_Email_PW_Gift_Card extends WC_Email {
     function init_form_fields() {
         $this->form_fields = array(
             'recipient' => array(
-                'title'         => __( 'Invalid Email Notification', 'pimwick' ),
+                'title'         => __( 'Invalid Email Notification', 'pw-gift-cards' ),
                 'type'          => 'text',
-                'description'   => __( 'Enter the email address (or addresses, comma separated) that should get the gift card email notification when there is a problem sending to the recipient.', 'pimwick' ),
+                'description'   => __( 'Enter the email address (or addresses, comma separated) that should get the gift card email notification when there is a problem sending to the recipient.', 'pw-gift-cards' ),
                 'default'       => get_option( 'admin_email' )
             ),
             'subject' => array(
-                'title'         => __( 'Subject', 'pimwick' ),
+                'title'         => __( 'Subject', 'pw-gift-cards' ),
                 'type'          => 'text',
-                'description'   => sprintf( __( 'This controls the email subject line. Leave blank to use the default subject: <code>%s</code>.', 'pimwick' ), $this->subject ),
+                'description'   => sprintf( __( 'This controls the email subject line. Leave blank to use the default subject: <code>%s</code>.', 'pw-gift-cards' ), $this->subject ),
                 'placeholder'   => '',
                 'default'       => $this->default_subject
             ),
             'heading' => array(
-                'title'         => __( 'Email Heading', 'pimwick' ),
+                'title'         => __( 'Email Heading', 'pw-gift-cards' ),
                 'type'          => 'text',
-                'description'   => sprintf( __( 'This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'pimwick' ), $this->heading ),
+                'description'   => sprintf( __( 'This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'pw-gift-cards' ), $this->heading ),
                 'placeholder'   => '',
                 'default'       => $this->default_heading
             ),
             'email_type' => array(
-                'title'         => __( 'Email type', 'pimwick' ),
+                'title'         => __( 'Email type', 'pw-gift-cards' ),
                 'type'          => 'select',
-                'description'   => __( 'Choose which format of email to send.', 'pimwick' ),
+                'description'   => __( 'Choose which format of email to send.', 'pw-gift-cards' ),
                 'default'       => 'html',
                 'class'         => 'email_type',
                 'options'       => array(
-                    'plain'         => __( 'Plain text', 'pimwick' ),
-                    'html'          => __( 'HTML', 'pimwick' ),
-                    'multipart'     => __( 'Multipart', 'pimwick' ),
+                    'plain'         => __( 'Plain text', 'pw-gift-cards' ),
+                    'html'          => __( 'HTML', 'pw-gift-cards' ),
+                    'multipart'     => __( 'Multipart', 'pw-gift-cards' ),
                 )
             )
         );

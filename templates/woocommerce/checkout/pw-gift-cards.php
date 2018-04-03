@@ -40,10 +40,10 @@ if ( isset( $session_data['gift_cards'] ) ) {
             ?>
             <tr class="cart-discount coupon-<?php echo esc_attr( sanitize_title( $card_number ) ); ?>">
                 <th>
-                    <?php _e( 'Gift card', 'pimwick' ); ?>
+                    <?php _e( 'Gift card', 'pw-gift-cards' ); ?>
                     <div class="pwgc-checkout-subtitle">
                         <?php echo $pw_gift_card->get_number(); ?><br />
-                        <?php echo sprintf( __( 'Remaining balance is %s', 'pimwick' ), $balance ); ?>
+                        <?php echo sprintf( __( 'Remaining balance is %s', 'pw-gift-cards' ), $balance ); ?>
                     </div>
                 </th>
                 <td><?php echo wc_price( $discount_amount * -1 ); ?></td>

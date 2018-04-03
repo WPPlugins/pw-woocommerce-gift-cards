@@ -74,24 +74,24 @@ $selected = isset( $_REQUEST[ 'attribute_' . PWGC_DENOMINATION_ATTRIBUTE_SLUG ] 
 <div id="pwgc-purchase-container" style="<?php echo $selected ? '' : 'display: none;'; ?>">
     <div class="pwgc-field-container">
         <label for="pwgc-to" class="pwgc-label"><?php echo PWGC_TO_META_DISPLAY_NAME; ?></label>
-        <input type="text" id="pwgc-to" name="<?php echo PWGC_TO_META_KEY; ?>" class="pwgc-input-text" placeholder="<?php _e( 'Enter an email address for each recipient', 'pimwick' ); ?>" value="<?php echo $pwgc_to; ?>" required>
-        <div class="pwgc-subtitle"><?php _e( 'Separate multiple email addresses with a comma.', 'pimwick' ); ?></div>
+        <input type="text" id="pwgc-to" name="<?php echo PWGC_TO_META_KEY; ?>" class="pwgc-input-text" placeholder="<?php _e( 'Enter an email address for each recipient', 'pw-gift-cards' ); ?>" value="<?php echo $pwgc_to; ?>" required>
+        <div class="pwgc-subtitle"><?php _e( 'Separate multiple email addresses with a comma.', 'pw-gift-cards' ); ?></div>
     </div>
 
     <div class="pwgc-field-container">
         <label for="pwgc-from" class="pwgc-label"><?php echo PWGC_FROM_META_DISPLAY_NAME; ?></label>
-        <input type="text" id="pwgc-from" name="<?php echo PWGC_FROM_META_KEY; ?>" class="pwgc-input-text" placeholder="<?php _e( 'Your name', 'pimwick' ); ?>" value="<?php echo $pwgc_from; ?>" required>
+        <input type="text" id="pwgc-from" name="<?php echo PWGC_FROM_META_KEY; ?>" class="pwgc-input-text" placeholder="<?php _e( 'Your name', 'pw-gift-cards' ); ?>" value="<?php echo $pwgc_from; ?>" required>
     </div>
 
     <div class="pwgc-field-container">
-        <label for="pwgc-message" class="pwgc-label"><?php echo PWGC_MESSAGE_META_DISPLAY_NAME; ?> <?php _e( '(optional)', 'pimwick' ); ?></label>
-        <textarea id="pwgc-message" name="<?php echo PWGC_MESSAGE_META_KEY; ?>" placeholder="<?php _e( 'Add a message', 'pimwick' ); ?>"><?php echo $pwgc_message; ?></textarea>
-        <div class="pwgc-subtitle"><span id="pwgc-message-characters-remaining"><?php echo PWGC_MAX_MESSAGE_CHARACTERS; ?></span> <?php _e( 'characters remaining', 'pimwick' ); ?></div>
+        <label for="pwgc-message" class="pwgc-label"><?php echo PWGC_MESSAGE_META_DISPLAY_NAME; ?> <?php _e( '(optional)', 'pw-gift-cards' ); ?></label>
+        <textarea id="pwgc-message" name="<?php echo PWGC_MESSAGE_META_KEY; ?>" placeholder="<?php _e( 'Add a message', 'pw-gift-cards' ); ?>"><?php echo $pwgc_message; ?></textarea>
+        <div class="pwgc-subtitle"><span id="pwgc-message-characters-remaining"><?php echo PWGC_MAX_MESSAGE_CHARACTERS; ?></span> <?php _e( 'characters remaining', 'pw-gift-cards' ); ?></div>
     </div>
 
     <div id="pwgc-quantity-one-per-recipient" class="pwgc-field-container">
-        <div class="pwgc-label"><?php _e( 'Quantity', 'pimwick' ); ?>: <span id="pwgc-recipient-count">1</span></div>
-        <div class="pwgc-subtitle"><?php _e( '1 to each recipient', 'pimwick' ); ?></div>
+        <div class="pwgc-label"><?php _e( 'Quantity', 'pw-gift-cards' ); ?>: <span id="pwgc-recipient-count">1</span></div>
+        <div class="pwgc-subtitle"><?php _e( '1 to each recipient', 'pw-gift-cards' ); ?></div>
     </div>
 </div>
 <?php

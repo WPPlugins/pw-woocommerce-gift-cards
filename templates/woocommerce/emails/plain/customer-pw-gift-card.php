@@ -22,14 +22,14 @@ global $pw_gift_cards;
 
 echo $email_heading . "\n\n";
 
-echo sprintf( __( '%s Gift Card', 'pimwick' ), get_option( 'blogname' ) ) . "\n";
-echo sprintf( __( 'Amount: %s', 'pimwick' ), $pw_gift_cards->pretty_price( $item_data->amount ) ) . "\n";
-echo sprintf( __( 'Gift card number: %s', 'pimwick' ), $item_data->gift_card_number ) . "\n";
-echo sprintf( __( 'Link: %s', 'pimwick' ), $item_data->redeem_url ) . "\n";
+echo sprintf( __( '%s Gift Card', 'pw-gift-cards' ), get_option( 'blogname' ) ) . "\n";
+echo sprintf( __( 'Amount: %s', 'pw-gift-cards' ), $pw_gift_cards->pretty_price( $item_data->amount ) ) . "\n";
+echo sprintf( __( 'Gift card number: %s', 'pw-gift-cards' ), $item_data->gift_card_number ) . "\n";
+echo sprintf( __( 'Link: %s', 'pw-gift-cards' ), $item_data->redeem_url ) . "\n";
 
 if ( !empty( $item_data->message ) ) {
     echo "\n";
-    echo __( 'Message:', 'pimwick' ) . "\n";
+    echo __( 'Message:', 'pw-gift-cards' ) . "\n";
     echo $item_data->message . "\n";
     echo "\n";
 }

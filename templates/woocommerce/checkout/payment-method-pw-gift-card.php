@@ -4,10 +4,10 @@ defined( 'ABSPATH' ) or exit;
 
 ?>
 <form id="pwgc-redeem-gift-card-form">
-    <label for="pwgc-redeem-gift-card-number"><?php _e( 'Have a gift card?', 'pimwick' ); ?></label>
+    <label for="pwgc-redeem-gift-card-number"><?php _e( 'Have a gift card?', 'pw-gift-cards' ); ?></label>
     <div id="pwgc-redeem-error" style="color: red;"></div>
-    <input type="text" id="pwgc-redeem-gift-card-number" name="card_number" autocomplete="off" placeholder="<?php esc_html_e( 'Gift card number', 'pimwick' ); ?>">
-    <input type="submit" id="pwgc-redeem-button" data-wait-text="<?php esc_html_e( 'Please wait...', 'pimwick' ); ?>" style="display: block; margin-bottom: 24px; margin-top: 4px;" value="<?php esc_html_e( 'Apply Gift Card', 'woocommerce' ); ?>">
+    <input type="text" id="pwgc-redeem-gift-card-number" name="card_number" autocomplete="off" placeholder="<?php esc_html_e( 'Gift card number', 'pw-gift-cards' ); ?>">
+    <input type="submit" id="pwgc-redeem-button" data-wait-text="<?php esc_html_e( 'Please wait...', 'pw-gift-cards' ); ?>" style="display: block; margin-bottom: 24px; margin-top: 4px;" value="<?php esc_html_e( 'Apply Gift Card', 'pw-gift-cards' ); ?>">
 </form>
 <script>
     jQuery(function() {

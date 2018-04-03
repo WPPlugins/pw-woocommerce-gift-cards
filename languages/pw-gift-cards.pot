@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PW WooCommerce Gift Cards 1.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-03-19 16:17:14+00:00\n"
+"POT-Creation-Date: 2018-04-03 19:07:10+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Expiration date"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:304 includes/pw-gift-cards-redeeming.php:301
+#: admin/pw-gift-cards-admin.php:304 includes/pw-gift-cards-redeeming.php:300
 msgid "Card is inactive."
 msgstr ""
 
@@ -359,25 +359,25 @@ msgstr ""
 msgid " (inactive)"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:191
+#: includes/pw-gift-cards-redeeming.php:190
 msgid "Gift card:"
 msgid_plural "Gift cards:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/pw-gift-cards-redeeming.php:242
+#: includes/pw-gift-cards-redeeming.php:241
 msgid "Shipping via %s"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:259 pw-gift-cards.php:132
+#: includes/pw-gift-cards-redeeming.php:258 pw-gift-cards.php:132
 msgid "Gift card applied."
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:274
+#: includes/pw-gift-cards-redeeming.php:273
 msgid "Gift card removed."
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:298
+#: includes/pw-gift-cards-redeeming.php:297
 msgid "This gift card has a zero balance."
 msgstr ""
 
