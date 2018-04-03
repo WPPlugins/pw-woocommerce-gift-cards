@@ -40,7 +40,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
      *
      */
     public function add_to_cart_text() {
-        return apply_filters( 'woocommerce_product_add_to_cart_text', $this->is_purchasable() ? __( 'Select amount', 'pw-gift-cards' ) : __( 'Read more', 'pw-gift-cards' ), $this );
+        return apply_filters( 'woocommerce_product_add_to_cart_text', $this->is_purchasable() ? __( 'Select amount', 'pw-woocommerce-gift-cards' ) : __( 'Read more', 'pw-woocommerce-gift-cards' ), $this );
     }
 
     public function get_price_html( $price = '' ) {
@@ -53,7 +53,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
         $amount = $pw_gift_cards->pretty_price( $amount );
 
         if ( $pw_gift_cards->numeric_price( $amount ) <= 0 ) {
-            return __( 'Amount must be greater than zero.', 'pw-gift-cards' );
+            return __( 'Amount must be greater than zero.', 'pw-woocommerce-gift-cards' );
         }
 
         $variations = array_map( 'wc_get_product', $this->get_children() );
@@ -66,7 +66,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
                 $variation_option = $variation_attributes[ PWGC_DENOMINATION_ATTRIBUTE_SLUG ];
 
                 if ( $pw_gift_cards->equal_prices( $variation_option, $amount ) ) {
-                    return __( 'Amount already exists: ', 'pw-gift-cards' ) . $amount;
+                    return __( 'Amount already exists: ', 'pw-woocommerce-gift-cards' ) . $amount;
                 }
             }
         }
@@ -79,7 +79,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
 
             return $variation_id;
         } else {
-            return __( 'Could not create variation.', 'pw-gift-cards' );
+            return __( 'Could not create variation.', 'pw-woocommerce-gift-cards' );
         }
     }
 
@@ -100,7 +100,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
 
             return true;
         } else {
-            return __( 'Could not locate variation using variation_id ', 'pw-gift-cards' ) . $variation_id;
+            return __( 'Could not locate variation using variation_id ', 'pw-woocommerce-gift-cards' ) . $variation_id;
         }
     }
 

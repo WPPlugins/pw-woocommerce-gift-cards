@@ -187,7 +187,7 @@ final class PW_Gift_Cards_Redeeming {
 
             if ( !empty( $gift_card_total ) ) {
                 $gift_card_row = array(
-                    'label'  => _n( 'Gift card:', 'Gift cards:', $gift_card_count, 'pw-gift-cards' ),
+                    'label'  => _n( 'Gift card:', 'Gift cards:', $gift_card_count, 'pw-woocommerce-gift-cards' ),
                     'value'  => wc_price( $gift_card_total * -1 ),
                 );
 
@@ -255,7 +255,7 @@ final class PW_Gift_Cards_Redeeming {
         $result = $this->add_gift_card_to_session( $card_number );
 
         if ( $result === true ) {
-            wc_add_notice( __( 'Gift card applied.', 'pw-gift-cards' ) );
+            wc_add_notice( __( 'Gift card applied.', 'pw-woocommerce-gift-cards' ) );
 
             wp_send_json_success();
         } else {
@@ -270,7 +270,7 @@ final class PW_Gift_Cards_Redeeming {
 
         $this->remove_gift_card_from_session( $card_number );
 
-        wc_add_notice( __( 'Gift card removed.', 'pw-gift-cards' ) );
+        wc_add_notice( __( 'Gift card removed.', 'pw-woocommerce-gift-cards' ) );
 
         wp_send_json_success();
     }
@@ -294,10 +294,10 @@ final class PW_Gift_Cards_Redeeming {
                     return true;
 
                 } else {
-                    $error_message = __( 'This gift card has a zero balance.', 'pw-gift-cards' );
+                    $error_message = __( 'This gift card has a zero balance.', 'pw-woocommerce-gift-cards' );
                 }
             } else {
-                $error_message = __( 'Card is inactive.', 'pw-gift-cards' );
+                $error_message = __( 'Card is inactive.', 'pw-woocommerce-gift-cards' );
             }
         } else {
             $error_message = $gift_card->get_error_message();

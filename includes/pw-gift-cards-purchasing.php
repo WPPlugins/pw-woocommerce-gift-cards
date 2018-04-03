@@ -58,7 +58,7 @@ final class PW_Gift_Cards_Purchasing {
 
     function woocommerce_dropdown_variation_attribute_options_args( $args ) {
         if ( $args['product'] && is_a( $args['product'], 'WC_Product_PW_Gift_Card' ) ) {
-            $args['show_option_none'] = __( 'Choose an amount', 'pw-gift-cards' );
+            $args['show_option_none'] = __( 'Choose an amount', 'pw-woocommerce-gift-cards' );
         }
 
         return $args;
@@ -196,7 +196,7 @@ final class PW_Gift_Cards_Purchasing {
             // Grab the Variation, otherwise there will be trouble.
             $variation_id = absint( $order_item['variation_id'] );
             if ( !( $variation = wc_get_product( $variation_id ) ) ) {
-                wp_die( __( 'Unable to retrieve variation ', 'pw-gift-cards' ) . $variation_id );
+                wp_die( __( 'Unable to retrieve variation ', 'pw-woocommerce-gift-cards' ) . $variation_id );
             }
 
             $credit_amount = ( $order_item->get_subtotal() / $order_item->get_quantity() );
@@ -261,7 +261,7 @@ final class PW_Gift_Cards_Purchasing {
 
                 $gift_card = new PW_Gift_Card( $meta_data->value );
                 if ( !$gift_card->get_active() ) {
-                    $display_key .= __( ' (inactive)', 'pw-gift-cards' );
+                    $display_key .= __( ' (inactive)', 'pw-woocommerce-gift-cards' );
                 }
             break;
         }

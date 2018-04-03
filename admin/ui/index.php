@@ -58,11 +58,11 @@ if ( null !== $results ) {
             <div id="pwgc-setup-error"></div>
             <div class="pwgc-setup-section">
                 <div class="pwgc-setup-header">
-                    <?php printf( __( 'Step 1: Create a "%s" product to start selling Gift Cards.', 'pw-gift-cards' ), PWGC_PRODUCT_TYPE_NAME ); ?>
+                    <?php printf( __( 'Step 1: Create a "%s" product to start selling Gift Cards.', 'pw-woocommerce-gift-cards' ), PWGC_PRODUCT_TYPE_NAME ); ?>
                 </div>
                 <?php
                     if ( empty( $gift_card_product ) ) {
-                        $create_product_button_text = __( 'Create the Gift Card product', 'pw-gift-cards' );
+                        $create_product_button_text = __( 'Create the Gift Card product', 'pw-woocommerce-gift-cards' );
 
                         ?>
                         <a href="#" id="pwgc-setup-create-product" class="button button-secondary" data-text="<?php echo esc_attr( $create_product_button_text ); ?>"><?php echo esc_attr( $create_product_button_text ); ?></a>
@@ -70,15 +70,15 @@ if ( null !== $results ) {
                     }
                 ?>
                 <div id="pwgc-setup-create-product-success" style="<?php echo empty( $gift_card_product ) ? '' : 'display: block;'; ?>">
-                    <div class="pwgc-setup-header" style="color: green;"><i class="fas fa-check-circle"></i> <?php _e( 'Success!', 'pw-gift-cards' ); ?></div>
-                    <?php _e( 'The Gift Card product has been created. Click on the Products menu in the left to edit it.', 'pw-gift-cards' ); ?>
+                    <div class="pwgc-setup-header" style="color: green;"><i class="fas fa-check-circle"></i> <?php _e( 'Success!', 'pw-woocommerce-gift-cards' ); ?></div>
+                    <?php _e( 'The Gift Card product has been created. Click on the Products menu in the left to edit it.', 'pw-woocommerce-gift-cards' ); ?>
                 </div>
             </div>
             <div class="pwgc-setup-section">
                 <div class="pwgc-setup-header">
-                    <?php _e( 'Step 2: Let your customers check their gift card balances.', 'pw-gift-cards' ); ?>
+                    <?php _e( 'Step 2: Let your customers check their gift card balances.', 'pw-woocommerce-gift-cards' ); ?>
                 </div>
-                <?php printf( __( 'Upgrade to <a href="%s" target="_blank">PW WooCommerce Gift Cards Pro</a> to create a Check Balance page for your customers.', 'pw-gift-cards' ), 'https://www.pimwick.com/gift-cards/' ); ?></a>
+                <?php printf( __( 'Upgrade to <a href="%s" target="_blank">PW WooCommerce Gift Cards Pro</a> to create a Check Balance page for your customers.', 'pw-woocommerce-gift-cards' ), 'https://www.pimwick.com/gift-cards/' ); ?></a>
             </div>
         </div>
         <?php
@@ -87,19 +87,19 @@ if ( null !== $results ) {
     <div class="pwgc-summary-container">
         <div class="pwgc-summary-item">
             <div class="pwgc-summary-item-header"><?php echo number_format( $active_count ); ?></div>
-            <div><?php _e( 'Active gift cards', 'pw-gift-cards' ); ?></div>
+            <div><?php _e( 'Active gift cards', 'pw-woocommerce-gift-cards' ); ?></div>
         </div>
         <div class="pwgc-summary-item">
             <div class="pwgc-summary-item-header"><?php echo wc_price( $outstanding_balance ); ?></div>
-            <div><?php _e( 'Outstanding balances', 'pw-gift-cards' ); ?></div>
+            <div><?php _e( 'Outstanding balances', 'pw-woocommerce-gift-cards' ); ?></div>
         </div>
     </div>
 
     <form id="pwgc-balance-form">
         <div id="pwgc-balance-container">
             <div id="pwgc-balance-number-container">
-                <input type="text" id="pwgc-balance-number" name="card_number" autocomplete="off" placeholder="<?php _e( 'Gift Card Number', 'pw-gift-cards' ); ?>" value="<?php echo isset( $_GET['card_number'] ) ? esc_html( $_GET['card_number'] ) : ''; ?>" required>
-                <input type="submit" class="button button-primary" value="<?php _e( 'View Gift Card Activity', 'pw-gift-cards' ); ?>">
+                <input type="text" id="pwgc-balance-number" name="card_number" autocomplete="off" placeholder="<?php _e( 'Gift Card Number', 'pw-woocommerce-gift-cards' ); ?>" value="<?php echo isset( $_GET['card_number'] ) ? esc_html( $_GET['card_number'] ) : ''; ?>" required>
+                <input type="submit" class="button button-primary" value="<?php _e( 'View Gift Card Activity', 'pw-woocommerce-gift-cards' ); ?>">
             </div>
 
             <div id="pwgc-balance-error"></div>

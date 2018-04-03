@@ -87,7 +87,7 @@ class PW_Gift_Card_Activity {
             }
 
         } else {
-            wp_die( sprintf( __( 'Could not find activity record %d.', 'pw-gift-cards' ), $id ) );
+            wp_die( sprintf( __( 'Could not find activity record %d.', 'pw-woocommerce-gift-cards' ), $id ) );
         }
 
         $wpdb->get_results( $wpdb->prepare( "SELECT * FROM `{$wpdb->pimwick_gift_card_activity}` WHERE pimwick_gift_card_activity_id = %d", $id ) );
@@ -99,7 +99,7 @@ class PW_Gift_Card_Activity {
         global $wpdb;
 
         if ( !in_array( $action, array( 'create', 'transaction', 'deactivate', 'reactivate', 'note' ) ) ) {
-            wp_die( __( 'Invalid action value: ', 'pw-gift-cards' ) . $action );
+            wp_die( __( 'Invalid action value: ', 'pw-woocommerce-gift-cards' ) . $action );
         }
 
         $result = $wpdb->insert( $wpdb->pimwick_gift_card_activity, array(

@@ -28,13 +28,13 @@ class WC_Email_PW_Gift_Card extends WC_Email {
 
         $this->id = 'pwgc_email';
         $this->customer_email = true;
-        $this->title = __( 'PW Gift Card Email', 'pw-gift-cards' );
-        $this->description = __( 'This email is sent to the recipients of a gift card.', 'pw-gift-cards' );
+        $this->title = __( 'PW Gift Card Email', 'pw-woocommerce-gift-cards' );
+        $this->description = __( 'This email is sent to the recipients of a gift card.', 'pw-woocommerce-gift-cards' );
 
-        $this->default_subject = __( 'You were given a gift card', 'pw-gift-cards' );
+        $this->default_subject = __( 'You were given a gift card', 'pw-woocommerce-gift-cards' );
         $this->subject = $this->default_subject;
 
-        $this->default_heading = __( '{sender} sent you a gift card', 'pw-gift-cards' );
+        $this->default_heading = __( '{sender} sent you a gift card', 'pw-woocommerce-gift-cards' );
         $this->heading = $this->default_heading;
 
         $this->template_html = 'emails/customer-pw-gift-card.php';
@@ -194,35 +194,35 @@ class WC_Email_PW_Gift_Card extends WC_Email {
     function init_form_fields() {
         $this->form_fields = array(
             'recipient' => array(
-                'title'         => __( 'Invalid Email Notification', 'pw-gift-cards' ),
+                'title'         => __( 'Invalid Email Notification', 'pw-woocommerce-gift-cards' ),
                 'type'          => 'text',
-                'description'   => __( 'Enter the email address (or addresses, comma separated) that should get the gift card email notification when there is a problem sending to the recipient.', 'pw-gift-cards' ),
+                'description'   => __( 'Enter the email address (or addresses, comma separated) that should get the gift card email notification when there is a problem sending to the recipient.', 'pw-woocommerce-gift-cards' ),
                 'default'       => get_option( 'admin_email' )
             ),
             'subject' => array(
-                'title'         => __( 'Subject', 'pw-gift-cards' ),
+                'title'         => __( 'Subject', 'pw-woocommerce-gift-cards' ),
                 'type'          => 'text',
-                'description'   => sprintf( __( 'This controls the email subject line. Leave blank to use the default subject: <code>%s</code>.', 'pw-gift-cards' ), $this->subject ),
+                'description'   => sprintf( __( 'This controls the email subject line. Leave blank to use the default subject: <code>%s</code>.', 'pw-woocommerce-gift-cards' ), $this->subject ),
                 'placeholder'   => '',
                 'default'       => $this->default_subject
             ),
             'heading' => array(
-                'title'         => __( 'Email Heading', 'pw-gift-cards' ),
+                'title'         => __( 'Email Heading', 'pw-woocommerce-gift-cards' ),
                 'type'          => 'text',
-                'description'   => sprintf( __( 'This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'pw-gift-cards' ), $this->heading ),
+                'description'   => sprintf( __( 'This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'pw-woocommerce-gift-cards' ), $this->heading ),
                 'placeholder'   => '',
                 'default'       => $this->default_heading
             ),
             'email_type' => array(
-                'title'         => __( 'Email type', 'pw-gift-cards' ),
+                'title'         => __( 'Email type', 'pw-woocommerce-gift-cards' ),
                 'type'          => 'select',
-                'description'   => __( 'Choose which format of email to send.', 'pw-gift-cards' ),
+                'description'   => __( 'Choose which format of email to send.', 'pw-woocommerce-gift-cards' ),
                 'default'       => 'html',
                 'class'         => 'email_type',
                 'options'       => array(
-                    'plain'         => __( 'Plain text', 'pw-gift-cards' ),
-                    'html'          => __( 'HTML', 'pw-gift-cards' ),
-                    'multipart'     => __( 'Multipart', 'pw-gift-cards' ),
+                    'plain'         => __( 'Plain text', 'pw-woocommerce-gift-cards' ),
+                    'html'          => __( 'HTML', 'pw-woocommerce-gift-cards' ),
+                    'multipart'     => __( 'Multipart', 'pw-woocommerce-gift-cards' ),
                 )
             )
         );

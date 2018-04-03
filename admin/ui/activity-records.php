@@ -23,12 +23,12 @@ defined( 'ABSPATH' ) or exit;
 ?>
 <table id="pwgc-balance-activity-table" data-card-number="<?php echo esc_attr( $gift_card->get_number() ); ?>">
     <tr>
-        <th><?php _e( 'Date', 'pw-gift-cards' ); ?></th>
-        <th><?php _e( 'Action', 'pw-gift-cards' ); ?></th>
-        <th><?php _e( 'User', 'pw-gift-cards' ); ?></th>
-        <th><?php _e( 'Note', 'pw-gift-cards' ); ?></th>
-        <th><?php _e( 'Amount', 'pw-gift-cards' ); ?></th>
-        <th><?php _e( 'Balance', 'pw-gift-cards' ); ?></th>
+        <th><?php _e( 'Date', 'pw-woocommerce-gift-cards' ); ?></th>
+        <th><?php _e( 'Action', 'pw-woocommerce-gift-cards' ); ?></th>
+        <th><?php _e( 'User', 'pw-woocommerce-gift-cards' ); ?></th>
+        <th><?php _e( 'Note', 'pw-woocommerce-gift-cards' ); ?></th>
+        <th><?php _e( 'Amount', 'pw-woocommerce-gift-cards' ); ?></th>
+        <th><?php _e( 'Balance', 'pw-woocommerce-gift-cards' ); ?></th>
     </tr>
     <?php
         $running_balance = $gift_card->get_balance();

@@ -32,11 +32,11 @@ $variations = array_map( 'wc_get_product', $product_object->get_children() );
             woocommerce_wp_text_input( array(
                 'id'                => 'pwgc_new_amount',
                 'value'             => '',
-                'label'             => __( 'Gift card amounts', 'pw-gift-cards' ) . ' (' . get_woocommerce_currency_symbol() . ')',
+                'label'             => __( 'Gift card amounts', 'pw-woocommerce-gift-cards' ) . ' (' . get_woocommerce_currency_symbol() . ')',
                 'data_type'         => 'price',
                 'class'             => 'pwgc-short-text-field',
                 'desc_tip'          => 'true',
-                'description'       => sprintf( __( 'The available denominations that can be purchased. For example: %1$s25.00, %1$s50.00, %1$s100.00', 'pw-gift-cards' ), get_woocommerce_currency_symbol() ),
+                'description'       => sprintf( __( 'The available denominations that can be purchased. For example: %1$s25.00, %1$s50.00, %1$s100.00', 'pw-woocommerce-gift-cards' ), get_woocommerce_currency_symbol() ),
             ) );
 
         ?>
@@ -55,13 +55,13 @@ $variations = array_map( 'wc_get_product', $product_object->get_children() );
     </div>
     <div class='options_group show_if_<?php echo PWGC_PRODUCT_TYPE_SLUG; ?>'>
         <div style="padding: 32px;">
-            <a href="https://www.pimwick.com/gift-cards/" target="_blank" style="font-weight: 600; font-size: 125%;"><?php _e( 'PW WooCommerce Gift Cards Pro', 'pw-gift-cards' ); ?></a><?php _e( ' includes these great additional features:', 'pw-gift-cards' ); ?>
+            <a href="https://www.pimwick.com/gift-cards/" target="_blank" style="font-weight: 600; font-size: 125%;"><?php _e( 'PW WooCommerce Gift Cards Pro', 'pw-woocommerce-gift-cards' ); ?></a><?php _e( ' includes these great additional features:', 'pw-woocommerce-gift-cards' ); ?>
             <ul style="padding: 8px 32px;">
-                <li><strong><?php _e( 'Custom Amounts', 'pw-gift-cards' ); ?></strong> - <?php _e( 'Allow customers to specify the amount. You can set a minimum and a maximum amount.', 'pw-gift-cards' ); ?></li>
-                <li><strong><?php _e( 'Default Amount', 'pw-gift-cards' ); ?></strong> - <?php _e( 'choose an amount that will be pre-selected when purchasing a gift card.', 'pw-gift-cards' ); ?></li>
-                <li><strong><?php _e( 'Balances', 'pw-gift-cards' ); ?></strong> - <?php _e( 'A shortcode to let customers check their gift card balances.', 'pw-gift-cards' ); ?></li>
-                <li><strong><?php _e( 'Expiration Dates', 'pw-gift-cards' ); ?></strong> - <?php _e( 'Automatically set an expiration date based on the purchase date.', 'pw-gift-cards' ); ?></li>
-                <li><strong><?php _e( 'Balance Adjustments', 'pw-gift-cards' ); ?></strong> - <?php _e( 'Perform balance adjustments in the admin area.', 'pw-gift-cards' ); ?></li>
+                <li><strong><?php _e( 'Custom Amounts', 'pw-woocommerce-gift-cards' ); ?></strong> - <?php _e( 'Allow customers to specify the amount. You can set a minimum and a maximum amount.', 'pw-woocommerce-gift-cards' ); ?></li>
+                <li><strong><?php _e( 'Default Amount', 'pw-woocommerce-gift-cards' ); ?></strong> - <?php _e( 'choose an amount that will be pre-selected when purchasing a gift card.', 'pw-woocommerce-gift-cards' ); ?></li>
+                <li><strong><?php _e( 'Balances', 'pw-woocommerce-gift-cards' ); ?></strong> - <?php _e( 'A shortcode to let customers check their gift card balances.', 'pw-woocommerce-gift-cards' ); ?></li>
+                <li><strong><?php _e( 'Expiration Dates', 'pw-woocommerce-gift-cards' ); ?></strong> - <?php _e( 'Automatically set an expiration date based on the purchase date.', 'pw-woocommerce-gift-cards' ); ?></li>
+                <li><strong><?php _e( 'Balance Adjustments', 'pw-woocommerce-gift-cards' ); ?></strong> - <?php _e( 'Perform balance adjustments in the admin area.', 'pw-woocommerce-gift-cards' ); ?></li>
             </ul>
         </div>
     </div>

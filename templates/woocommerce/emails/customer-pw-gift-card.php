@@ -103,21 +103,21 @@ do_action( 'woocommerce_email_header', $email_heading );
 ?>
 <div class="pwgc-gift-card-container">
     <div class="pwgc-section pwgc-header">
-        <?php printf( __( '%s Gift Card', 'pw-gift-cards' ), get_option( 'blogname' ) ); ?>
+        <?php printf( __( '%s Gift Card', 'pw-woocommerce-gift-cards' ), get_option( 'blogname' ) ); ?>
     </div>
 
     <div class="pwgc-section">
-        <div class="pwgc-label"><?php _e( 'Amount', 'pw-gift-cards' ); ?></div>
+        <div class="pwgc-label"><?php _e( 'Amount', 'pw-woocommerce-gift-cards' ); ?></div>
         <div class="pwgc-amount"><?php echo wc_price( $item_data->amount ); ?></div>
     </div>
 
     <div class="pwgc-section">
-        <div class="pwgc-label"><?php _e( 'Gift Card Number', 'pw-gift-cards' ); ?></div>
+        <div class="pwgc-label"><?php _e( 'Gift Card Number', 'pw-woocommerce-gift-cards' ); ?></div>
         <div class="pwgc-card-number"><?php echo $item_data->gift_card_number; ?></div>
     </div>
 
     <div class="pwgc-section">
-        <a href="<?php echo $item_data->redeem_url; ?>" class="pwgc-redeem-button"><?php _e( 'Redeem', 'pw-gift-cards' ); ?></a>
+        <a href="<?php echo $item_data->redeem_url; ?>" class="pwgc-redeem-button"><?php _e( 'Redeem', 'pw-woocommerce-gift-cards' ); ?></a>
     </div>
 </div>
 

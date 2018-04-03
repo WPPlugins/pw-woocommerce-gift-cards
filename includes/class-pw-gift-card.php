@@ -63,10 +63,10 @@ class PW_Gift_Card {
                 $this->create_date              = $result->create_date;
                 $this->expiration_date          = $result->expiration_date;
             } else {
-                $this->error_message = __( 'Card number does not exist.', 'pw-gift-cards' );
+                $this->error_message = __( 'Card number does not exist.', 'pw-woocommerce-gift-cards' );
             }
         } else {
-            $this->error_message = __( 'Enter a card number.', 'pw-gift-cards' );
+            $this->error_message = __( 'Enter a card number.', 'pw-woocommerce-gift-cards' );
         }
     }
 
@@ -119,7 +119,7 @@ class PW_Gift_Card {
     public function credit( $amount, $note = '' ) {
         $amount = floatval( $amount );
         if ( $amount <= 0 ) {
-            wp_die( __( 'Amount added should be greater than zero.', 'pw-gift-cards' ) );
+            wp_die( __( 'Amount added should be greater than zero.', 'pw-woocommerce-gift-cards' ) );
         }
         $this->adjust_balance( $amount, $note );
     }
@@ -127,7 +127,7 @@ class PW_Gift_Card {
     public function debit( $amount, $note = '' ) {
         $amount = floatval( $amount );
         if ( $amount >= 0 ) {
-            wp_die( __( 'Amount deducted should be less than zero.', 'pw-gift-cards' ) );
+            wp_die( __( 'Amount deducted should be less than zero.', 'pw-woocommerce-gift-cards' ) );
         }
         $this->adjust_balance( $amount, $note );
     }
@@ -136,11 +136,11 @@ class PW_Gift_Card {
         $amount = floatval( $amount );
 
         if ( !$this->active ) {
-            wp_die( __( 'Unable to adjust balance, card is not active.', 'pw-gift-cards' ) );
+            wp_die( __( 'Unable to adjust balance, card is not active.', 'pw-woocommerce-gift-cards' ) );
         }
 
         if ( ( $this->get_balance() + $amount ) < 0 ) {
-            wp_die( sprintf( __( 'Balance is currently %1$s, unable to adjust by %1$s', 'pw-gift-cards' ), $amount ) );
+            wp_die( sprintf( __( 'Balance is currently %1$s, unable to adjust by %1$s', 'pw-woocommerce-gift-cards' ), $amount ) );
         }
 
         $this->log_activity( 'transaction', $amount, $note );
@@ -198,7 +198,7 @@ class PW_Gift_Card {
         $number = wc_clean( $number );
 
         if ( empty( $number ) ) {
-            return __( 'Card Number cannot be empty.', 'pw-gift-cards' );
+            return __( 'Card Number cannot be empty.', 'pw-woocommerce-gift-cards' );
         }
 
         $result = $wpdb->insert( $wpdb->pimwick_gift_card, array ( 'number' => $number ) );
@@ -230,7 +230,7 @@ class PW_Gift_Card {
         if ( $gift_card instanceof self ) {
             return $gift_card;
         } else {
-            wp_die( sprintf( __( 'Failed to generate a unique random card number after %d attempts. %s', 'pw-gift-cards' ), $attempts, $gift_card ) );
+            wp_die( sprintf( __( 'Failed to generate a unique random card number after %d attempts. %s', 'pw-woocommerce-gift-cards' ), $attempts, $gift_card ) );
         }
     }
 
@@ -282,7 +282,7 @@ class PW_Gift_Card {
             }
 
         } else {
-            wp_die( sprintf( __( 'Property %s does not exist on %s', 'pw-gift-cards' ), $property, get_class() ) );
+            wp_die( sprintf( __( 'Property %s does not exist on %s', 'pw-woocommerce-gift-cards' ), $property, get_class() ) );
         }
     }
 
