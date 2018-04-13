@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the PW WooCommerce Gift Cards package.
 msgid ""
 msgstr ""
-"Project-Id-Version: PW WooCommerce Gift Cards 1.9\n"
+"Project-Id-Version: PW WooCommerce Gift Cards 1.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-04-03 20:54:22+00:00\n"
+"POT-Creation-Date: 2018-04-13 18:00:27+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -48,7 +48,7 @@ msgid "Error"
 msgstr ""
 
 #: admin/pw-gift-cards-admin.php:153 admin/pw-gift-cards-admin.php:319
-#: pw-gift-cards.php:59 templates/woocommerce/cart/cart-pw-gift-card.php:44
+#: pw-gift-cards.php:60 templates/woocommerce/cart/cart-pw-gift-card.php:44
 msgid "Gift Card"
 msgstr ""
 
@@ -369,7 +369,7 @@ msgstr[1] ""
 msgid "Shipping via %s"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:258 pw-gift-cards.php:132
+#: includes/pw-gift-cards-redeeming.php:258 pw-gift-cards.php:133
 msgid "Gift card applied."
 msgstr ""
 
@@ -381,35 +381,35 @@ msgstr ""
 msgid "This gift card has a zero balance."
 msgstr ""
 
-#: pw-gift-cards.php:46
+#: pw-gift-cards.php:47
 msgid "Gift Card Amount"
 msgstr ""
 
-#: pw-gift-cards.php:61
+#: pw-gift-cards.php:62
 msgid "To"
 msgstr ""
 
-#: pw-gift-cards.php:63
+#: pw-gift-cards.php:64
 msgid "From"
 msgstr ""
 
-#: pw-gift-cards.php:65
+#: pw-gift-cards.php:66
 msgid "Message"
 msgstr ""
 
-#: pw-gift-cards.php:149
+#: pw-gift-cards.php:150
 msgid "Required"
 msgstr ""
 
-#: pw-gift-cards.php:150
+#: pw-gift-cards.php:151
 msgid "Minimum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:151
+#: pw-gift-cards.php:152
 msgid "Maximum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:236
+#: pw-gift-cards.php:237
 msgid "%s requires WooCommerce version %s or later."
 msgstr ""
 

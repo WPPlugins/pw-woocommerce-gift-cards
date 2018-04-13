@@ -29,7 +29,7 @@ final class PW_Gift_Cards_Redeeming {
         add_action( 'woocommerce_cart_totals_before_order_total', array( $this, 'woocommerce_cart_totals_before_order_total' ) );
         add_action( 'woocommerce_review_order_before_order_total', array( $this, 'woocommerce_review_order_before_order_total' ) );
         add_action( 'woocommerce_review_order_before_submit', array( $this, 'woocommerce_review_order_before_submit' ) );
-        add_action( 'woocommerce_after_calculate_totals', array( $this, 'woocommerce_after_calculate_totals' ) );
+        add_action( 'woocommerce_after_calculate_totals', array( $this, 'woocommerce_after_calculate_totals' ), 40 );
         add_action( 'woocommerce_update_order', array( $this, 'woocommerce_update_order' ) );
         add_filter( 'woocommerce_order_status_processing', array( $this, 'woocommerce_order_status_processing' ), 10, 2 );
         add_filter( 'woocommerce_order_status_completed', array( $this, 'woocommerce_order_status_completed' ), 10, 2 );
@@ -238,7 +238,7 @@ final class PW_Gift_Cards_Redeeming {
 
             // Instead, we'll remove shipping_1 and then add a new item for Shipping.
             unset( $args['shipping_1'] );
-            $args['item_name_1'] = sprintf( __( 'Shipping via %s', 'woocommerce' ), $order->get_shipping_method() );
+            $args['item_name_1'] = sprintf( __( 'Shipping via %s', 'pw-woocommerce-gift-cards' ), $order->get_shipping_method() );
             $args['quantity_1'] = 1;
             $args['amount_1'] = $order->get_total();
             $args['item_number_1'] = '';

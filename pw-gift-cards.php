@@ -3,12 +3,13 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.9
+ * Version: 1.10
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
  * Text Domain: pw-woocommerce-gift-cards
+ * Domain Path: /languages
  * WC requires at least: 3.2.0
- * WC tested up to: 3.3.3
+ * WC tested up to: 3.3.5
 */
 
 /*
@@ -28,7 +29,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.9' );
+define( 'PWGC_VERSION', '1.10' );
 
 defined( 'ABSPATH' ) or exit;
 
@@ -99,8 +100,8 @@ final class PW_Gift_Cards {
 
     function woocommerce_init() {
         // Show an alert on the backend if we don't have the minimum required version.
-        if ( !$this->wc_min_version( PWGC_WC_VERSION_MINIMUM ) ) {
-            add_action( 'admin_notices', array( $this, 'requirements_error' ) );
+        if ( is_admin() && !$this->wc_min_version( PWGC_WC_VERSION_MINIMUM ) ) {
+            add_action( 'admin_notices', array( $this, 'woocommerce_version_error' ) );
             return;
         }
 
