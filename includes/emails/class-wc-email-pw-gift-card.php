@@ -77,7 +77,11 @@ class WC_Email_PW_Gift_Card extends WC_Email {
 
                         $notifications[ $gift_card_number ] = $recipient;
 
-                        wp_schedule_single_event( time(), 'pw_gift_cards_recipient_email', array( $order_item_id, $gift_card_number, $recipient ) );
+                        if ( 'yes' === get_option( 'pwgc_use_wc_transactional_emails', 'yes' ) ) {
+                            wp_schedule_single_event( time(), 'pw_gift_cards_recipient_email', array( $order_item_id, $gift_card_number, $recipient ) );
+                        } else {
+                            $this->trigger( $order_item_id, $gift_card_number, $recipient );
+                        }
                     }
                 }
 

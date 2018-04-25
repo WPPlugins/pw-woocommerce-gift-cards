@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the PW WooCommerce Gift Cards package.
 msgid ""
 msgstr ""
-"Project-Id-Version: PW WooCommerce Gift Cards 1.10\n"
+"Project-Id-Version: PW WooCommerce Gift Cards 1.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-04-13 18:00:27+00:00\n"
+"POT-Creation-Date: 2018-04-25 18:50:32+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -47,7 +47,7 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:153 admin/pw-gift-cards-admin.php:319
+#: admin/pw-gift-cards-admin.php:153 admin/pw-gift-cards-admin.php:327
 #: pw-gift-cards.php:60 templates/woocommerce/cart/cart-pw-gift-card.php:44
 msgid "Gift Card"
 msgstr ""
@@ -62,27 +62,37 @@ msgid ""
 "Complete to send the gift cards immediately."
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:248
+#: admin/pw-gift-cards-admin.php:217
+msgid "Use the WooCommerce Transactional Email System"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:218
+msgid ""
+"Enabled by default. If you are not receiving your gift card emails, try "
+"disabling this setting."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:256
 msgid "Could not locate product id "
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:272
+#: admin/pw-gift-cards-admin.php:280
 msgid "Could not locate product using product_id "
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:287 admin/ui/activity-records.php:31
+#: admin/pw-gift-cards-admin.php:295 admin/ui/activity-records.php:31
 msgid "Balance"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:293
+#: admin/pw-gift-cards-admin.php:301
 msgid "None"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:295
+#: admin/pw-gift-cards-admin.php:303
 msgid "Expiration date"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:304 includes/pw-gift-cards-redeeming.php:300
+#: admin/pw-gift-cards-admin.php:312 includes/pw-gift-cards-redeeming.php:300
 msgid "Card is inactive."
 msgstr ""
 
@@ -296,54 +306,54 @@ msgstr ""
 msgid "{sender} sent you a gift card"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:197
+#: includes/emails/class-wc-email-pw-gift-card.php:201
 msgid "Invalid Email Notification"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:199
+#: includes/emails/class-wc-email-pw-gift-card.php:203
 msgid ""
 "Enter the email address (or addresses, comma separated) that should get the "
 "gift card email notification when there is a problem sending to the "
 "recipient."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:203
+#: includes/emails/class-wc-email-pw-gift-card.php:207
 msgid "Subject"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:205
+#: includes/emails/class-wc-email-pw-gift-card.php:209
 msgid ""
 "This controls the email subject line. Leave blank to use the default "
 "subject: <code>%s</code>."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:210
+#: includes/emails/class-wc-email-pw-gift-card.php:214
 msgid "Email Heading"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:212
+#: includes/emails/class-wc-email-pw-gift-card.php:216
 msgid ""
 "This controls the main heading contained within the email notification. "
 "Leave blank to use the default heading: <code>%s</code>."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:217
+#: includes/emails/class-wc-email-pw-gift-card.php:221
 msgid "Email type"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:219
+#: includes/emails/class-wc-email-pw-gift-card.php:223
 msgid "Choose which format of email to send."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:223
+#: includes/emails/class-wc-email-pw-gift-card.php:227
 msgid "Plain text"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:224
+#: includes/emails/class-wc-email-pw-gift-card.php:228
 msgid "HTML"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:225
+#: includes/emails/class-wc-email-pw-gift-card.php:229
 msgid "Multipart"
 msgstr ""
 
@@ -369,7 +379,7 @@ msgstr[1] ""
 msgid "Shipping via %s"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:258 pw-gift-cards.php:133
+#: includes/pw-gift-cards-redeeming.php:258 pw-gift-cards.php:134
 msgid "Gift card applied."
 msgstr ""
 
@@ -397,19 +407,19 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
-#: pw-gift-cards.php:150
+#: pw-gift-cards.php:151
 msgid "Required"
 msgstr ""
 
-#: pw-gift-cards.php:151
+#: pw-gift-cards.php:152
 msgid "Minimum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:152
+#: pw-gift-cards.php:153
 msgid "Maximum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:237
+#: pw-gift-cards.php:238
 msgid "%s requires WooCommerce version %s or later."
 msgstr ""
 

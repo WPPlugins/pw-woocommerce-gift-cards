@@ -214,6 +214,14 @@ final class PW_Gift_Cards_Admin {
                 ),
 
                 array(
+                    'title'   => __( 'Use the WooCommerce Transactional Email System', 'pw-woocommerce-gift-cards' ),
+                    'desc'    => __( 'Enabled by default. If you are not receiving your gift card emails, try disabling this setting.', 'pw-woocommerce-gift-cards' ),
+                    'id'      => 'pwgc_use_wc_transactional_emails',
+                    'default' => 'yes',
+                    'type'    => 'checkbox',
+                ),
+
+                array(
                     'type'  => 'sectionend',
                     'id'    => 'pw_gift_cards_options',
                 ),
