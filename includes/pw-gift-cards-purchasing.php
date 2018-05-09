@@ -119,6 +119,13 @@ final class PW_Gift_Cards_Purchasing {
     function woocommerce_get_item_data( $item_data, $cart_item ) {
         global $pw_gift_cards;
 
+        if ( isset( $cart_item[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ] ) ) {
+            $item_data[] = array(
+                'key' => PWGC_AMOUNT_META_DISPLAY_NAME,
+                'value' => $cart_item[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ]
+            );
+        }
+
         foreach ( $pw_gift_cards->gift_card_meta as $key => $display ) {
             if ( isset( $cart_item[ $key ] ) ) {
                 $value = $cart_item[ $key ];
@@ -151,9 +158,18 @@ final class PW_Gift_Cards_Purchasing {
     function woocommerce_checkout_create_order_line_item( $order_item, $cart_item_key, $cart_item, $order ) {
         global $pw_gift_cards;
 
-        foreach ( $pw_gift_cards->gift_card_meta as $key => $display ) {
-            if ( isset( $cart_item[ $key ] ) ) {
-                $order_item->add_meta_data( $key, $cart_item[ $key ] );
+        $product = wc_get_product( $order_item->get_product_id() );
+        if ( is_a( $product, 'WC_Product_PW_Gift_Card' ) ) {
+            foreach ( $pw_gift_cards->gift_card_meta as $key => $display ) {
+                if ( $key == PWGC_AMOUNT_META_KEY ) {
+                    if ( isset( $cart_item[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ] ) ) {
+                        $order_item->add_meta_data( $key, $cart_item[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ] );
+                    } else {
+                        $order_item->add_meta_data( $key, $cart_item['data']->get_regular_price() );
+                    }
+                } else if ( isset( $cart_item[ $key ] ) ) {
+                    $order_item->add_meta_data( $key, $cart_item[ $key ] );
+                }
             }
         }
     }
@@ -199,7 +215,16 @@ final class PW_Gift_Cards_Purchasing {
                 wp_die( __( 'Unable to retrieve variation ', 'pw-woocommerce-gift-cards' ) . $variation_id );
             }
 
-            $credit_amount = ( $order_item->get_subtotal() / $order_item->get_quantity() );
+            $credit_amount = wc_get_order_item_meta( $order_item->get_id(), PWGC_AMOUNT_META_KEY );
+            if ( !is_numeric( $credit_amount ) || empty( $credit_amount ) ) {
+
+                // Previously we didn't store the PWGC_AMOUNT_META_KEY so we need to calculate based on purchase price.
+                $credit_amount = ( $order_item->get_subtotal() / $order_item->get_quantity() );
+                if ( !is_numeric( $credit_amount ) || empty( $credit_amount ) ) {
+                    continue;
+                }
+            }
+
             $item_note = $note . ", order_item_id: $order_item_id";
 
             // Create a gift card for each quantity ordered.

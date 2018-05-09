@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the PW WooCommerce Gift Cards package.
 msgid ""
 msgstr ""
-"Project-Id-Version: PW WooCommerce Gift Cards 1.11\n"
+"Project-Id-Version: PW WooCommerce Gift Cards 1.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-04-25 18:50:32+00:00\n"
+"POT-Creation-Date: 2018-05-09 15:08:25+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -108,7 +108,7 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: admin/ui/activity-records.php:30
+#: admin/ui/activity-records.php:30 pw-gift-cards.php:62
 #: templates/woocommerce/emails/customer-pw-gift-card.php:110
 msgid "Amount"
 msgstr ""
@@ -361,11 +361,11 @@ msgstr ""
 msgid "Choose an amount"
 msgstr ""
 
-#: includes/pw-gift-cards-purchasing.php:199
+#: includes/pw-gift-cards-purchasing.php:215
 msgid "Unable to retrieve variation "
 msgstr ""
 
-#: includes/pw-gift-cards-purchasing.php:264
+#: includes/pw-gift-cards-purchasing.php:289
 msgid " (inactive)"
 msgstr ""
 
@@ -379,7 +379,7 @@ msgstr[1] ""
 msgid "Shipping via %s"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:258 pw-gift-cards.php:134
+#: includes/pw-gift-cards-redeeming.php:258 pw-gift-cards.php:137
 msgid "Gift card applied."
 msgstr ""
 
@@ -395,31 +395,31 @@ msgstr ""
 msgid "Gift Card Amount"
 msgstr ""
 
-#: pw-gift-cards.php:62
+#: pw-gift-cards.php:64
 msgid "To"
 msgstr ""
 
-#: pw-gift-cards.php:64
+#: pw-gift-cards.php:66
 msgid "From"
 msgstr ""
 
-#: pw-gift-cards.php:66
+#: pw-gift-cards.php:68
 msgid "Message"
 msgstr ""
 
-#: pw-gift-cards.php:151
+#: pw-gift-cards.php:154
 msgid "Required"
 msgstr ""
 
-#: pw-gift-cards.php:152
+#: pw-gift-cards.php:155
 msgid "Minimum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:153
+#: pw-gift-cards.php:156
 msgid "Maximum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:238
+#: pw-gift-cards.php:245
 msgid "%s requires WooCommerce version %s or later."
 msgstr ""
 
