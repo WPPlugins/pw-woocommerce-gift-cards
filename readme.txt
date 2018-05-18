@@ -5,7 +5,7 @@ Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.12
+Stable tag: 1.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,9 @@ Compatible with WooCommerce 3.0 and higher.
 
 == Changelog ==
 
+= 1.13 =
+* Added the ability to search for gift cards and view all cards.
+
 = 1.12 =
 * Fixed an issue where pw_gift_card_amount meta value was added to non-gift card order line items.
 
@@ -91,6 +94,9 @@ Compatible with WooCommerce 3.0 and higher.
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.13 =
+* Added the ability to search for gift cards and view all cards.
 
 = 1.12 =
 * Fixed an issue where pw_gift_card_amount meta value was added to non-gift card order line items.

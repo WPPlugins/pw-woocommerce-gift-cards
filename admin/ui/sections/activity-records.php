@@ -20,8 +20,17 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 defined( 'ABSPATH' ) or exit;
 
+if ( !$gift_card->get_active() ) {
+    ?>
+    <div class="pwgc-balance-error"><?php _e( 'Card is inactive.', 'pw-woocommerce-gift-cards' ); ?></div>
+    <?php
+}
+
 ?>
-<table id="pwgc-balance-activity-table" data-card-number="<?php echo esc_attr( $gift_card->get_number() ); ?>">
+<div class="pwgc-hide-button">
+    [<a href="#" class="pwgc-balance-activity-hide-button" title="<?php _e( 'Hide', 'pw-woocommerce-gift-cards' ); ?>">Hide</a>]
+</div>
+<table class="pwgc-balance-activity-table">
     <tr>
         <th><?php _e( 'Date', 'pw-woocommerce-gift-cards' ); ?></th>
         <th><?php _e( 'Action', 'pw-woocommerce-gift-cards' ); ?></th>
@@ -49,6 +58,8 @@ defined( 'ABSPATH' ) or exit;
                             <br />
                             <a href="mailto: <?php echo esc_attr( $activity->user_email ); ?>"><?php echo esc_attr( $activity->user_email ); ?></a>
                             <?php
+                        } else {
+                            _e( 'Guest', 'pw-woocommerce-gift-cards' );
                         }
                     ?>
                 </td>
@@ -56,7 +67,11 @@ defined( 'ABSPATH' ) or exit;
                     <?php echo esc_html( $activity->note ); ?>
                 </td>
                 <td class="pwgc-balance-activity <?php echo ( $activity->amount < 0 ) ? 'pwgc-balance-activity-negative' : ''; ?>">
-                    <?php echo wc_price( $activity->amount ); ?>
+                    <?php
+                        if ( $activity->amount != 0 ) {
+                            echo wc_price( $activity->amount );
+                        }
+                    ?>
                 </td>
                 <td class="pwgc-balance-activity">
                     <?php echo wc_price( $running_balance ); ?>

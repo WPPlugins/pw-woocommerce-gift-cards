@@ -27,8 +27,8 @@ defined( 'ABSPATH' ) or exit;
         <a href="https://pimwick.com" target="_blank" class="pwgc-footer-site-title">Pimwick, LLC</a>
     </div>
     <div class="pwgc-rating">
-        Please consider <a href="https://wordpress.org/support/plugin/pw-woocommerce-gift-cards/reviews/#new-post" target="_blank" class="pwgc-rating-highlight">leaving a review on WordPress.org</a>. This really helps us out!
+        <?php printf( __( 'Need help? Email %s', 'pw-woocommerce-gift-cards' ), '<a href="mailto:us@pimwick.com" class="pwgc-link">us@pimwick.com</a>' ); ?>
         <br>
-        Need help? Email <a href="mailto:us@pimwick.com" class="pwgc-link">us@pimwick.com</a>
+        <?php printf( __( 'Please consider <%s>leaving a review on WordPress.org</a>. This really helps us out!', 'pw-woocommerce-gift-cards' ), 'a href="https://wordpress.org/support/plugin/pw-woocommerce-gift-cards/reviews/#new-post" target="_blank" class="pwgc-link"' ); ?>
     </div>
 </div>

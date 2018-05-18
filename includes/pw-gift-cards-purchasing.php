@@ -119,13 +119,6 @@ final class PW_Gift_Cards_Purchasing {
     function woocommerce_get_item_data( $item_data, $cart_item ) {
         global $pw_gift_cards;
 
-        if ( isset( $cart_item[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ] ) ) {
-            $item_data[] = array(
-                'key' => PWGC_AMOUNT_META_DISPLAY_NAME,
-                'value' => $cart_item[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ]
-            );
-        }
-
         foreach ( $pw_gift_cards->gift_card_meta as $key => $display ) {
             if ( isset( $cart_item[ $key ] ) ) {
                 $value = $cart_item[ $key ];
@@ -162,11 +155,7 @@ final class PW_Gift_Cards_Purchasing {
         if ( is_a( $product, 'WC_Product_PW_Gift_Card' ) ) {
             foreach ( $pw_gift_cards->gift_card_meta as $key => $display ) {
                 if ( $key == PWGC_AMOUNT_META_KEY ) {
-                    if ( isset( $cart_item[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ] ) ) {
-                        $order_item->add_meta_data( $key, $cart_item[ PWGC_GIFT_CARD_CUSTOM_AMOUNT_META_KEY ] );
-                    } else {
-                        $order_item->add_meta_data( $key, $cart_item['data']->get_regular_price() );
-                    }
+                    $order_item->add_meta_data( $key, $cart_item['data']->get_regular_price() );
                 } else if ( isset( $cart_item[ $key ] ) ) {
                     $order_item->add_meta_data( $key, $cart_item[ $key ] );
                 }
@@ -191,6 +180,9 @@ final class PW_Gift_Cards_Purchasing {
     }
 
     function add_gift_cards_to_order( $order_id, $order, $note ) {
+
+        $create_note = sprintf( __( 'Order %s purchased by %s %s', 'pw-woocommerce-gift-cards' ), $order->get_id(), $order->get_billing_first_name(), $order->get_billing_last_name() );
+
         foreach ( $order->get_items( 'line_item' ) as $order_item_id => $order_item ) {
 
             // Make sure we have a quantity (should always be true, right? Oh well, prevents a divide-by-zero error just in case).
@@ -219,7 +211,7 @@ final class PW_Gift_Cards_Purchasing {
             if ( !is_numeric( $credit_amount ) || empty( $credit_amount ) ) {
 
                 // Previously we didn't store the PWGC_AMOUNT_META_KEY so we need to calculate based on purchase price.
-                $credit_amount = ( $order_item->get_subtotal() / $order_item->get_quantity() );
+                $credit_amount = round( $order_item->get_subtotal() / $order_item->get_quantity(), wc_get_price_decimals() );
                 if ( !is_numeric( $credit_amount ) || empty( $credit_amount ) ) {
                     continue;
                 }
@@ -239,7 +231,7 @@ final class PW_Gift_Cards_Purchasing {
             // Create any new/missing gift cards.
             for ( $x = count( $gift_card_numbers ); $x < $order_item['quantity']; $x++ ) {
 
-                $gift_card = PW_Gift_Card::create_card();
+                $gift_card = PW_Gift_Card::create_card( $create_note );
                 $gift_card->credit( $credit_amount, $item_note );
 
                 wc_add_order_item_meta( $order_item_id, PWGC_GIFT_CARD_NUMBER_META_KEY, $gift_card->get_number() );

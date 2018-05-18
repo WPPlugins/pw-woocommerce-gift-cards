@@ -33,11 +33,10 @@ defined( 'ABSPATH' ) or exit;
 $session_data = (array) WC()->session->get( PWGC_SESSION_KEY );
 if ( isset( $session_data['gift_cards'] ) ) {
 
-    foreach ( $session_data['gift_cards'] as $card_number => $amount ) {
-
+    foreach ( $session_data['gift_cards'] as $card_number => $discount_amount ) {
         $pw_gift_card = new PW_Gift_Card( $card_number );
         if ( $pw_gift_card->get_id() ) {
-            $balance = wc_price( $pw_gift_card->get_balance() - $amount );
+            $balance = wc_price( $pw_gift_card->get_balance() - $discount_amount );
             ?>
             <tr class="pwgc-total">
                 <th>
@@ -48,7 +47,7 @@ if ( isset( $session_data['gift_cards'] ) ) {
                     </div>
                 </th>
                 <td data-title="<?php esc_attr_e( 'Gift Card Total', 'pw-woocommerce-gift-cards' ); ?>">
-                    <?php echo wc_price( $amount * -1 ); ?>
+                    <?php echo wc_price( $discount_amount * -1 ); ?>
                     <a href="#" class="pwgc-remove-card" data-card-number="<?php esc_attr_e( $card_number ); ?>"><?php _e( '[Remove]', 'pw-woocommerce-gift-cards' ); ?></a>
                 </td>
             </tr>

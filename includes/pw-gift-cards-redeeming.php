@@ -322,3 +322,19 @@ global $pw_gift_cards_redeeming;
 $pw_gift_cards_redeeming = new PW_Gift_Cards_Redeeming();
 
 endif;
+
+if ( isset( WC()->cart ) && class_exists( 'AngellEYE_Gateway_Paypal' ) && !class_exists( 'YITH_YWGC_Cart_Checkout' ) ) {
+    $session_data = (array) WC()->session->get( PWGC_SESSION_KEY );
+    if ( isset( $session_data['gift_cards'] ) ) {
+        WC()->cart->applied_gift_cards = array();
+        WC()->cart->applied_gift_cards_amounts = array();
+        foreach ( $session_data['gift_cards'] as $card_number => $amount ) {
+            WC()->cart->applied_gift_cards[] = $card_number;
+            WC()->cart->applied_gift_cards_amounts[ $card_number ] = $amount;
+        }
+
+        class YITH_YWGC_Cart_Checkout {
+            // Define the class so that it is detected in /plugins/paypal-for-woocommerce/classes/wc-gateway-calculations-angelleye.php
+        }
+    }
+}

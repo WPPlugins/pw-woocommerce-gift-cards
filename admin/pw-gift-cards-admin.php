@@ -27,7 +27,7 @@ final class PW_Gift_Cards_Admin {
     function __construct() {
         global $pw_gift_cards;
 
-        add_action( 'admin_menu', array( $this, 'admin_menu') );
+        add_action( 'admin_menu', array( $this, 'admin_menu' ) );
         add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
         add_filter( 'woocommerce_product_data_tabs', array( $this, 'woocommerce_product_data_tabs' ) );
         add_action( 'woocommerce_product_data_panels', array( $this, 'woocommerce_product_data_panels' ) );
@@ -39,9 +39,10 @@ final class PW_Gift_Cards_Admin {
 
         add_action( 'wp_ajax_pw-gift-cards-add_gift_card_amount', array( $this, 'ajax_add_gift_card_amount' ) );
         add_action( 'wp_ajax_pw-gift-cards-remove_gift_card_amount', array( $this, 'ajax_remove_gift_card_amount' ) );
+        add_action( 'wp_ajax_pw-gift-cards-search', array( $this, 'ajax_search' ) );
         add_action( 'wp_ajax_pw-gift-cards-view_activity', array( $this, 'ajax_view_activity' ) );
+        add_action( 'wp_ajax_pw-gift-cards-save_settings', array( $this, 'ajax_save_settings' ) );
         add_action( 'wp_ajax_pw-gift-cards-create_product', array( $this, 'ajax_create_product' ) );
-        add_action( 'wp_ajax_pw-gift-cards-adjustment', array( $this, 'ajax_adjustment' ) );
     }
 
     function admin_menu() {
@@ -106,12 +107,11 @@ final class PW_Gift_Cards_Admin {
 
             wp_enqueue_script( 'pw-gift-cards-admin', $pw_gift_cards->relative_url( '/admin/assets/js/pw-gift-cards-admin.js' ), array( 'jquery' ), PWGC_VERSION );
             wp_localize_script( 'pw-gift-cards-admin', 'pwgc', array(
-                'i18n' => array(
-                    'adjustment_amount_prompt'  => __( 'Adjustment amount? Can be positive or negative.', 'pw-woocommerce-gift-cards' ),
-                    'adjustment_note_prompt'    => __( 'Note', 'pw-woocommerce-gift-cards' ),
-                ),
                 'nonces' => array(
+                    'search' => wp_create_nonce( 'pw-gift-cards-search' ),
                     'view_activity' => wp_create_nonce( 'pw-gift-cards-view-activity' ),
+                    'create_gift_card' => wp_create_nonce( 'pw-gift-cards-create-gift-card' ),
+                    'save_settings' => wp_create_nonce( 'pw-gift-cards-save-settings' ),
                     'create_product' => wp_create_nonce( 'pw-gift-cards-create-product' )
                 )
             ) );
@@ -132,6 +132,9 @@ final class PW_Gift_Cards_Admin {
                         'wait'                      => __( 'Wait', 'pw-woocommerce-gift-cards' ),
                         'add'                       => __( 'Add', 'pw-woocommerce-gift-cards' ),
                         'remove'                    => __( 'Remove', 'pw-woocommerce-gift-cards' ),
+                        'error_greater_than_zero'   => __( 'Amount must be greater than zero.', 'pw-woocommerce-gift-cards' ),
+                        'error_greater_than_min'    => __( 'Amount must be greater than minimum amount.', 'pw-woocommerce-gift-cards' ),
+                        'error_less_than_max'       => __( 'Amount must be less than maximum amount.', 'pw-woocommerce-gift-cards' ),
                         'error'                     => __( 'Error', 'pw-woocommerce-gift-cards' ),
                     ),
                     'nonces' => array(
@@ -168,6 +171,8 @@ final class PW_Gift_Cards_Admin {
     }
 
     function process_pw_gift_card_product_meta_data( $post_id ) {
+        global $pw_gift_cards;
+
         $product = new WC_Product_PW_Gift_Card( $post_id );
 
         $new_amount = wc_clean( $_POST['pwgc_new_amount'] );
@@ -195,38 +200,10 @@ final class PW_Gift_Cards_Admin {
     }
 
     function woocommerce_get_settings_products( $settings, $current_section ) {
+        global $pw_gift_cards;
+
         if ( 'pw_gift_cards' === $current_section ) {
-            $settings = array(
-
-                array(
-                    'title' => __( 'PW Gift Cards', 'pw-woocommerce-gift-cards' ),
-                    'type'  => 'title',
-                    'desc'  => '',
-                    'id'    => 'pw_gift_cards_options',
-                ),
-
-                array(
-                    'title'   => __( 'Auto Complete Orders', 'pw-woocommerce-gift-cards' ),
-                    'desc'    => __( 'When an order only contains gift cards, automatically mark the order as Complete to send the gift cards immediately.', 'pw-woocommerce-gift-cards' ),
-                    'id'      => 'pwgc_autocomplete_gift_card_orders',
-                    'default' => 'yes',
-                    'type'    => 'checkbox',
-                ),
-
-                array(
-                    'title'   => __( 'Use the WooCommerce Transactional Email System', 'pw-woocommerce-gift-cards' ),
-                    'desc'    => __( 'Enabled by default. If you are not receiving your gift card emails, try disabling this setting.', 'pw-woocommerce-gift-cards' ),
-                    'id'      => 'pwgc_use_wc_transactional_emails',
-                    'default' => 'yes',
-                    'type'    => 'checkbox',
-                ),
-
-                array(
-                    'type'  => 'sectionend',
-                    'id'    => 'pw_gift_cards_options',
-                ),
-
-            );
+            $settings = $pw_gift_cards->settings;
         }
 
         return $settings;
@@ -253,7 +230,7 @@ final class PW_Gift_Cards_Admin {
                 wp_send_json_error( array( 'message' => $result ) );
             }
         } else {
-            wp_send_json_error( array( 'message' => __( 'Could not locate product id ', 'pw-woocommerce-gift-cards' ) . $product_id ) );
+            wp_send_json_error( array( 'message' => sprintf( __( 'Could not locate product id %s', 'pw-woocommerce-gift-cards' ), $product_id ) ) );
         }
     }
 
@@ -281,39 +258,58 @@ final class PW_Gift_Cards_Admin {
         }
     }
 
-    function ajax_view_activity() {
-        check_ajax_referer( 'pw-gift-cards-view-activity', 'security' );
+    function ajax_search() {
+        global $wpdb;
 
-        $number = wc_clean( $_POST['card_number'] );
+        check_ajax_referer( 'pw-gift-cards-search', 'security' );
 
-        $gift_card = new PW_Gift_Card( $number );
-        if ( $gift_card->get_id() ) {
+        $gift_cards = array();
+        $search_terms = wc_clean( $_POST['search_terms'] );
 
-            if ( $gift_card->get_active() ) {
-                $gift_card_balance = $gift_card->get_balance();
-                if ( $gift_card_balance !== null ) {
-                    $gift_card_balance = __( 'Balance', 'pw-woocommerce-gift-cards' ) . '<div id="pwgc-balance-amount-value">' . wc_price( $gift_card_balance ) . '</div>';
-
-                    $expiration_date = $gift_card->get_expiration_date();
-                    if ( !empty( $expiration_date ) ) {
-                        $expiration_date = date( wc_date_format(), strtotime( $gift_card->get_expiration_date() ) );
-                    } else {
-                        $expiration_date = __( 'None', 'pw-woocommerce-gift-cards' );
-                    }
-                    $expiration_date = __( 'Expiration date', 'pw-woocommerce-gift-cards' ) . '<div id="pwgc-balance-expiration-date-value">' . $expiration_date . '</div>';
-
-                    ob_start();
-                    require( 'ui/activity-records.php' );
-                    $activity = ob_get_clean();
-
-                    wp_send_json_success( array( 'balance' => $gift_card_balance, 'expiration_date' => $expiration_date, 'activity' => $activity ) );
-                }
-            } else {
-                wp_send_json_error( array( 'message' => __( 'Card is inactive.', 'pw-woocommerce-gift-cards' ) ) );
+        $results = $wpdb->get_results( $wpdb->prepare( "SELECT `number` FROM `{$wpdb->pimwick_gift_card}` WHERE `number` LIKE %s ORDER BY create_date DESC, pimwick_gift_card_id DESC", '%' . $search_terms . '%' ) );
+        if ( $results !== null ) {
+            foreach ( $results as $row ) {
+                $gift_cards[] = new PW_Gift_Card( $row->number );
             }
         }
 
-        wp_send_json_error( array( 'message' => $gift_card->get_error_message() ) );
+        ob_start();
+        require( 'ui/sections/search-results.php' );
+        $html = ob_get_clean();
+
+        wp_send_json( array( 'html' => $html ) );
+    }
+
+    function ajax_view_activity() {
+        check_ajax_referer( 'pw-gift-cards-view-activity', 'security' );
+
+        $card_number = wc_clean( $_POST['card_number'] );
+
+        $gift_card = new PW_Gift_Card( $card_number );
+        if ( $gift_card->get_id() ) {
+            ob_start();
+            require( 'ui/sections/activity-records.php' );
+            $html = ob_get_clean();
+
+            wp_send_json( array( 'html' => $html ) );
+        }
+
+        wp_send_json( array( 'html' => '<div class="pwgc-balance-error">' . $gift_card->get_error_message() . '</div>' ) );
+    }
+
+    function ajax_save_settings() {
+        global $pw_gift_cards;
+
+        check_ajax_referer( 'pw-gift-cards-save-settings', 'security' );
+
+        $form = array();
+        parse_str( $_REQUEST['form'], $form );
+
+        WC_Admin_Settings::save_fields( $pw_gift_cards->settings, $form );
+
+        $html = '<span style="color: blue;">' . __( 'Settings saved.', 'pw-woocommerce-gift-cards' ) . '</span>';
+
+        wp_send_json_success( array( 'html' => $html ) );
     }
 
     function ajax_create_product() {
@@ -324,8 +320,10 @@ final class PW_Gift_Cards_Admin {
         $gift_card_product = $pw_gift_cards->get_gift_card_product();
         if ( empty( $gift_card_product ) ) {
             $gift_card_product = new WC_Product_PW_Gift_Card();
-            $gift_card_product->set_name( __( 'Gift Card', 'pw-woocommerce-gift-cards' ) );
-            $gift_card_product->set_tax_status( PWGC_PURCHASE_TAX_STATUS );
+            $gift_card_product->set_props( array(
+                'name'                      => __( 'Gift Card', 'pw-woocommerce-gift-cards' ),
+                'tax_status'                => PWGC_PURCHASE_TAX_STATUS
+            ) );
             $gift_card_product->save();
 
             $gift_card_product->add_amount( '10' );

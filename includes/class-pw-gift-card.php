@@ -192,7 +192,7 @@ class PW_Gift_Card {
         return false;
     }
 
-    public static function add_card( $number, $balance = 0 ) {
+    public static function add_card( $number, $note = '' ) {
         global $wpdb;
 
         $number = wc_clean( $number );
@@ -205,7 +205,7 @@ class PW_Gift_Card {
 
         if ( $result !== false ) {
             $gift_card = PW_Gift_Card::get_by_id( $wpdb->insert_id );
-            $gift_card->log_activity( 'create' );
+            $gift_card->log_activity( 'create', null, $note );
 
             return $gift_card;
         } else {
@@ -213,7 +213,7 @@ class PW_Gift_Card {
         }
     }
 
-    public static function create_card() {
+    public static function create_card( $note = '' ) {
         // Failsafe. If we haven't generated a number after this many tries, throw an error.
         $attempts = 0;
         $max_attempts = 100;
@@ -223,7 +223,7 @@ class PW_Gift_Card {
             $attempts++;
 
             $number = self::random_card_number();
-            $gift_card = PW_Gift_Card::add_card( $number );
+            $gift_card = PW_Gift_Card::add_card( $number, $note );
 
         } while ( !( $gift_card instanceof self ) && $attempts < $max_attempts );
 

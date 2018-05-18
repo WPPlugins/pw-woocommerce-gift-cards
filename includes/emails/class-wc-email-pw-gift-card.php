@@ -32,10 +32,7 @@ class WC_Email_PW_Gift_Card extends WC_Email {
         $this->description = __( 'This email is sent to the recipients of a gift card.', 'pw-woocommerce-gift-cards' );
 
         $this->default_subject = __( 'You were given a gift card', 'pw-woocommerce-gift-cards' );
-        $this->subject = $this->default_subject;
-
         $this->default_heading = __( '{sender} sent you a gift card', 'pw-woocommerce-gift-cards' );
-        $this->heading = $this->default_heading;
 
         $this->template_html = 'emails/customer-pw-gift-card.php';
         $this->template_plain = 'emails/plain/customer-pw-gift-card.php';
@@ -137,9 +134,13 @@ class WC_Email_PW_Gift_Card extends WC_Email {
         $order_item = new WC_Order_Item_Product( $order_item_id );
 
         $item_data->gift_card_number = $gift_card_number;
-        $item_data->amount = ( $order_item->get_subtotal() / $order_item->get_quantity() );
         $item_data->from = wc_get_order_item_meta( $order_item_id, PWGC_FROM_META_KEY );
         $item_data->message = wc_get_order_item_meta( $order_item_id, PWGC_MESSAGE_META_KEY );
+        $item_data->amount = wc_get_order_item_meta( $order_item_id, PWGC_AMOUNT_META_KEY );
+        if ( !is_numeric( $item_data->amount ) || empty( $item_data->amount ) ) {
+            // Previously we didn't store the PWGC_AMOUNT_META_KEY so we need to calculate based on purchase price.
+            $item_data->amount = round( $order_item->get_subtotal() / $order_item->get_quantity(), wc_get_price_decimals() );
+        }
 
         $shop_url = get_permalink( wc_get_page_id( 'shop' ) );
         if ( empty( $shop_url ) ) {
@@ -182,16 +183,6 @@ class WC_Email_PW_Gift_Card extends WC_Email {
         );
 
         return ob_get_clean();
-    }
-
-    // return the subject
-    function get_subject() {
-        return apply_filters( 'woocommerce_email_subject_' . $this->id, $this->format_string( $this->subject ), $this->object );
-    }
-
-    // return the email heading
-    public function get_heading() {
-        return apply_filters( 'woocommerce_email_heading_' . $this->id, $this->format_string( $this->heading ), $this->object );
     }
 
     // form fields that are displayed in WooCommerce->Settings->Emails

@@ -44,6 +44,8 @@ jQuery(function() {
         jQuery('#pwgc-message').val('');
         pwgc_toggle_quantity();
     });
+
+
 });
 
 function pwgc_toggle_quantity() {

@@ -3,13 +3,13 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.12
+ * Version: 1.13
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
  * Text Domain: pw-woocommerce-gift-cards
  * Domain Path: /languages
  * WC requires at least: 3.2.0
- * WC tested up to: 3.3.5
+ * WC tested up to: 3.4.0
 */
 
 /*
@@ -29,7 +29,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.12' );
+define( 'PWGC_VERSION', '1.13' );
 
 defined( 'ABSPATH' ) or exit;
 
@@ -47,7 +47,7 @@ pimwick_define( 'PWGC_SESSION_KEY', 'pw-gift-card-data' );
 pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_NAME', __( 'Gift Card Amount', 'pw-woocommerce-gift-cards' ) );
 pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_SLUG', sanitize_title( PWGC_DENOMINATION_ATTRIBUTE_NAME ) );
 pimwick_define( 'PWGC_WC_VERSION_MINIMUM', '3.2.0' );
-pimwick_define( 'PWGC_FONT_AWESOME_VERSION', '5.0.4' );
+pimwick_define( 'PWGC_FONT_AWESOME_VERSION', '5.0.10' );
 pimwick_define( 'PWGC_PURCHASE_TAX_STATUS', 'none' ); // No tax when purchasing a gift card. Taxed when used.
 pimwick_define( 'PWGC_MAX_MESSAGE_CHARACTERS', 500 );
 pimwick_define( 'PWGC_RECIPIENT_LIMIT', 999 ); // Sanity check. Use -1 for no limit.
@@ -73,6 +73,7 @@ if ( ! class_exists( 'PW_Gift_Cards' ) ) :
 final class PW_Gift_Cards {
 
     public $gift_card_meta;
+    public $settings;
 
     function __construct() {
         global $wpdb;
@@ -83,6 +84,40 @@ final class PW_Gift_Cards {
             PWGC_TO_META_KEY                        => PWGC_TO_META_DISPLAY_NAME,
             PWGC_FROM_META_KEY                      => PWGC_FROM_META_DISPLAY_NAME,
             PWGC_MESSAGE_META_KEY                   => PWGC_MESSAGE_META_DISPLAY_NAME,
+        );
+
+        $this->settings = array(
+            array(
+                'title' => __( 'PW Gift Cards', 'pw-woocommerce-gift-cards' ),
+                'type'  => 'title',
+                'desc'  => '',
+                'id'    => 'pw_gift_cards_options',
+            ),
+            array(
+                'title'   => __( 'Auto Complete Orders', 'pw-woocommerce-gift-cards' ),
+                'desc'    => __( 'When an order only contains gift cards, automatically mark the order as Complete to send the gift cards immediately.', 'pw-woocommerce-gift-cards' ),
+                'id'      => 'pwgc_autocomplete_gift_card_orders',
+                'default' => 'yes',
+                'type'    => 'checkbox',
+            ),
+            array(
+                'title'   => __( 'Use the WooCommerce Transactional Email System', 'pw-woocommerce-gift-cards' ),
+                'desc'    => __( 'Enabled by default. If you are not receiving your gift card emails, try disabling this setting.', 'pw-woocommerce-gift-cards' ),
+                'id'      => 'pwgc_use_wc_transactional_emails',
+                'default' => 'yes',
+                'type'    => 'checkbox',
+            ),
+            array(
+                'title'   => __( 'Format Prices', 'pw-woocommerce-gift-cards' ),
+                'desc'    => __( 'For fixed gift card amounts, format the price with the system currency symbol. This is enabled by default. If you are having trouble with currency switchers, disable this setting. Note: You must remove and re-add your fixed gift card amounts if you change this setting.', 'pw-woocommerce-gift-cards' ),
+                'id'      => 'pwgc_format_prices',
+                'default' => 'yes',
+                'type'    => 'checkbox',
+            ),
+            array(
+                'type'  => 'sectionend',
+                'id'    => 'pw_gift_cards_options',
+            ),
         );
 
         $wpdb->pimwick_gift_card = $wpdb->prefix . 'pimwick_gift_card';
@@ -123,7 +158,8 @@ final class PW_Gift_Cards {
         add_filter( 'script_loader_tag', array( $this, 'defer_scripts' ), 10, 3 );
         add_action( 'wp_enqueue_scripts', array( $this, 'wp_enqueue_scripts' ) );
         add_filter( 'woocommerce_attribute_label', array( $this, 'woocommerce_attribute_label' ), 10, 3 );
-        add_filter( 'woocommerce_order_item_display_meta_value', array( $this, 'woocommerce_order_item_display_meta_value' ), 10, 3 );
+        add_action( 'woocommerce_before_order_item_line_item_html', array( $this, 'woocommerce_before_order_item_line_item_html' ) );
+        add_action( 'woocommerce_order_item_line_item_html', array( $this, 'woocommerce_order_item_line_item_html' ) );
         add_action( 'woocommerce_thankyou', array( $this, 'maybe_mark_order_completed' ) );
 
         if ( isset( $_GET['pw_gift_card_number'] ) ) {
@@ -146,7 +182,7 @@ final class PW_Gift_Cards {
 
         wp_register_script( 'pw-gift-cards', $this->relative_url( '/assets/js/pw-gift-cards.js' ), array( 'jquery' ), PWGC_VERSION );
         wp_localize_script( 'pw-gift-cards', 'pwgc', array(
-            'ajaxurl'                       => admin_url( 'admin-ajax.php'),
+            'ajaxurl'                       => admin_url( 'admin-ajax.php' ),
             'denomination_attribute_slug'   => PWGC_DENOMINATION_ATTRIBUTE_SLUG,
             'decimal_places'                => wc_get_price_decimals(),
             'max_message_characters'        => PWGC_MAX_MESSAGE_CHARACTERS,
@@ -186,11 +222,15 @@ final class PW_Gift_Cards {
             return $this->gift_card_meta[ $label ];
         }
 
-        if ( $label == PWGC_AMOUNT_META_KEY ) {
-            return PWGC_AMOUNT_META_DISPLAY_NAME;
-        }
-
         return $label;
+    }
+
+    function woocommerce_before_order_item_line_item_html() {
+        add_filter( 'woocommerce_order_item_display_meta_value', array( $this, 'woocommerce_order_item_display_meta_value' ), 10, 3 );
+    }
+
+    function woocommerce_order_item_line_item_html() {
+        remove_filter( 'woocommerce_order_item_display_meta_value', array( $this, 'woocommerce_order_item_display_meta_value' ), 10, 3 );
     }
 
     function woocommerce_order_item_display_meta_value( $meta_value, $meta, $order_item ) {
@@ -285,10 +325,12 @@ final class PW_Gift_Cards {
         $amount = $this->only_numbers_and_decimal( $price );
         if ( $amount != '' ) {
 
-            // Gift cards will be whole numbers ($25, $50, $100, etc). This may need to be configurable in the future.
-            $decimals = fmod( $amount, 1 ) > 0 ? wc_get_price_decimals() : 0;
 
-            $amount = wc_price( $amount, array( 'decimals' => $decimals ) );
+            if ( 'yes' === get_option( 'pwgc_format_prices', 'yes' ) ) {
+                $decimals = fmod( $amount, 1 ) > 0 ? wc_get_price_decimals() : 0;
+                $amount = wc_price( $amount, array( 'decimals' => $decimals ) );
+            }
+
             $amount = strip_tags( $amount );
             $amount = html_entity_decode( $amount );
             return $amount;
@@ -334,6 +376,26 @@ final class PW_Gift_Cards {
         }
 
         return ( $a_price < $b_price ) ? -1 : 1;
+    }
+
+    function get_published_gift_card_product_ids() {
+        return $this->get_published_gift_card_products( true );
+    }
+
+    function get_published_gift_card_products( $ids_only = false ) {
+
+        $args = array(
+            'limit' => -1,
+            'type' => PWGC_PRODUCT_TYPE_SLUG,
+            'status' => 'publish',
+            'return' => 'ids'
+        );
+
+        if ( $ids_only ) {
+            $args['return'] = 'ids';
+        }
+
+        return wc_get_products( $args );
     }
 
     function get_gift_card_product() {

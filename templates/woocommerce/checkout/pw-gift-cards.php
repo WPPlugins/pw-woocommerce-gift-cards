@@ -46,7 +46,10 @@ if ( isset( $session_data['gift_cards'] ) ) {
                         <?php echo sprintf( __( 'Remaining balance is %s', 'pw-woocommerce-gift-cards' ), $balance ); ?>
                     </div>
                 </th>
-                <td><?php echo wc_price( $discount_amount * -1 ); ?></td>
+                <td>
+                    <?php echo wc_price( $discount_amount * -1 ); ?>
+                    <a href="#" class="pwgc-remove-card" data-card-number="<?php esc_attr_e( $card_number ); ?>"><?php _e( '[Remove]', 'pw-woocommerce-gift-cards' ); ?></a>
+                </td>
             </tr>
             <?php
         }
