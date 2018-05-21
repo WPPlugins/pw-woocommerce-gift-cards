@@ -264,9 +264,25 @@ final class PW_Gift_Cards_Admin {
         check_ajax_referer( 'pw-gift-cards-search', 'security' );
 
         $gift_cards = array();
-        $search_terms = wc_clean( $_POST['search_terms'] );
+        $search_terms = '%' . wc_clean( $_POST['search_terms'] ) . '%';
 
-        $results = $wpdb->get_results( $wpdb->prepare( "SELECT `number` FROM `{$wpdb->pimwick_gift_card}` WHERE `number` LIKE %s ORDER BY create_date DESC, pimwick_gift_card_id DESC", '%' . $search_terms . '%' ) );
+        $results = $wpdb->get_results( $wpdb->prepare( "
+            SELECT
+                gift_card.number
+            FROM
+                `{$wpdb->pimwick_gift_card}` AS gift_card
+            LEFT JOIN
+                `{$wpdb->prefix}woocommerce_order_itemmeta` AS order_itemmeta_number ON (order_itemmeta_number.meta_key = 'pw_gift_card_number' AND order_itemmeta_number.meta_value = gift_card.number)
+            LEFT JOIN
+                `{$wpdb->prefix}woocommerce_order_itemmeta` AS order_itemmeta_to ON (order_itemmeta_to.meta_key = 'pw_gift_card_to' AND order_itemmeta_to.order_item_id = order_itemmeta_number.order_item_id)
+            WHERE
+                gift_card.number LIKE %s
+                OR order_itemmeta_to.meta_value LIKE %s
+            ORDER BY
+                gift_card.create_date DESC,
+                gift_card.pimwick_gift_card_id DESC
+        ", $search_terms, $search_terms ) );
+
         if ( $results !== null ) {
             foreach ( $results as $row ) {
                 $gift_cards[] = new PW_Gift_Card( $row->number );
