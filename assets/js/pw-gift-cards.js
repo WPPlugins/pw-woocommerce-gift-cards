@@ -45,7 +45,29 @@ jQuery(function() {
         pwgc_toggle_quantity();
     });
 
+    jQuery('.show-pw-gift-card').off('click').on('click', function(e) {
+        jQuery('.checkout_pw_gift_card').slideToggle(400, function() {
+            jQuery('.checkout_pw_gift_card').find(':input:eq(0)').focus();
+        });
 
+        e.preventDefault();
+        return false;
+    });
+
+    jQuery('#pwgc-apply-gift-card-checkout').off('click.pimwick').on('click.pimwick', function(e) {
+        pwgc_checkout_redeem_gift_card(jQuery(this));
+        e.preventDefault();
+        return false;
+    });
+
+    jQuery('#pwgc-redeem-gift-card-number').off('keypress.pimwick').on('keypress.pimwick', function(e) {
+        if (e.keyCode == 13) {
+            pwgc_checkout_redeem_gift_card(jQuery('#pwgc-apply-gift-card-checkout'));
+
+            e.preventDefault();
+            return false;
+        }
+    });
 });
 
 function pwgc_toggle_quantity() {
@@ -83,34 +105,55 @@ function pwgc_bind_remove_link() {
 
 function pwgc_bind_redeem_form() {
     jQuery('#pwgc-redeem-gift-card-form').off('submit.pimwick').on('submit.pimwick', function(e) {
-        var errorContainer = jQuery('#pwgc-redeem-error');
         var redeemButton = jQuery('#pwgc-redeem-button');
-        var cardNumber = jQuery('#pwgc-redeem-gift-card-number');
 
-        errorContainer.text('');
-        redeemButton.attr('data-apply-text', redeemButton.attr('value')).attr('value', redeemButton.attr('data-wait-text')).prop('disabled', true);
-
-        jQuery.post(pwgc.ajaxurl, {'action': 'pw-gift-cards-redeem', 'card_number': cardNumber.val(), 'security': pwgc.nonces.apply_gift_card}, function( result ) {
-            if (result.success) {
-                // We could hook into the cart's ajax calls, but for now we'll just reload.
-                window.location = window.location.pathname;
-            } else {
-                errorContainer.text(result.data.message);
-                redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
-                cardNumber.focus();
-            }
-        }).fail(function(xhr, textStatus, errorThrown) {
-            if (errorThrown) {
-                errorContainer.text(errorThrown);
-            } else {
-                errorContainer.text('Unknown Error');
-            }
-            redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
-            cardNumber.focus();
-        });
+        pwgc_redeem_gift_card(redeemButton);
 
         e.preventDefault();
         return false;
+    });
+
+    jQuery('#pwgc-apply-gift-card').off('click.pimwick').on('click.pimwick', function(e) {
+        pwgc_redeem_gift_card(jQuery(this));
+
+        e.preventDefault();
+        return false;
+    });
+
+    jQuery('#pwgc-redeem-gift-card-number').off('keypress.pimwick').on('keypress.pimwick', function(e) {
+        if (e.keyCode == 13) {
+            pwgc_redeem_gift_card(jQuery('#pwgc-apply-gift-card'));
+
+            e.preventDefault();
+            return false;
+        }
+    });
+}
+
+function pwgc_redeem_gift_card(redeemButton) {
+    var cardNumber = jQuery('#pwgc-redeem-gift-card-number');
+    var errorContainer = jQuery('#pwgc-redeem-error');
+
+    errorContainer.text('');
+    redeemButton.attr('data-apply-text', redeemButton.attr('value')).attr('value', redeemButton.attr('data-wait-text')).prop('disabled', true);
+
+    jQuery.post(pwgc.ajaxurl, {'action': 'pw-gift-cards-redeem', 'card_number': cardNumber.val(), 'security': pwgc.nonces.apply_gift_card}, function( result ) {
+        if (result.success) {
+            // We could hook into the cart's ajax calls, but for now we'll just reload.
+            window.location = window.location.pathname;
+        } else {
+            errorContainer.text(result.data.message);
+            redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
+            cardNumber.focus();
+        }
+    }).fail(function(xhr, textStatus, errorThrown) {
+        if (errorThrown) {
+            errorContainer.text(errorThrown);
+        } else {
+            errorContainer.text('Unknown Error');
+        }
+        redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
+        cardNumber.focus();
     });
 }
 
@@ -120,4 +163,31 @@ function pwgc_message_characters_remaining() {
         var charsRemaining = pwgc.max_message_characters - messageElement.length;
         jQuery('#pwgc-message-characters-remaining').text(charsRemaining);
     }
+}
+
+function pwgc_checkout_redeem_gift_card(redeemButton) {
+    var errorContainer = jQuery('#pwgc-redeem-error');
+    var cardNumber = jQuery('#pwgc-redeem-gift-card-number');
+
+    errorContainer.text('');
+    redeemButton.attr('data-apply-text', redeemButton.attr('value')).attr('value', redeemButton.attr('data-wait-text')).prop('disabled', true);
+
+    jQuery.post(pwgc.ajaxurl, {'action': 'pw-gift-cards-redeem', 'card_number': cardNumber.val(), 'security': pwgc.nonces.apply_gift_card}, function( result ) {
+        if (result.success) {
+            // We could hook into the cart's ajax calls, but for now we'll just reload.
+            window.location = window.location.pathname;
+        } else {
+            errorContainer.text(result.data.message);
+            redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
+            cardNumber.focus();
+        }
+    }).fail(function(xhr, textStatus, errorThrown) {
+        if (errorThrown) {
+            errorContainer.text(errorThrown);
+        } else {
+            errorContainer.text('Unknown Error');
+        }
+        redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
+        cardNumber.focus();
+    });
 }

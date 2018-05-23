@@ -3,7 +3,7 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.14
+ * Version: 1.15
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
  * Text Domain: pw-woocommerce-gift-cards
@@ -29,7 +29,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.14' );
+define( 'PWGC_VERSION', '1.15' );
 
 defined( 'ABSPATH' ) or exit;
 
@@ -113,6 +113,34 @@ final class PW_Gift_Cards {
                 'id'      => 'pwgc_format_prices',
                 'default' => 'yes',
                 'type'    => 'checkbox',
+            ),
+            array(
+                'title'    => __( 'Redeem Location - Cart', 'pw-woocommerce-gift-cards' ),
+                'desc'     => __( 'Specifies where the "Apply Gift Card" box appears on the Cart page.', 'pw-woocommerce-gift-cards' ),
+                'id'       => 'pwgc_redeem_cart_location',
+                'default'  => 'proceed_to_checkout',
+                'type'     => 'select',
+                'class'    => 'wc-enhanced-select',
+                'css'      => 'min-width: 350px;',
+                'desc_tip' => true,
+                'options'  => array(
+                    'proceed_to_checkout' => __( 'Above the "Proceed to Checkout" button.', 'pw-woocommerce-gift-cards' ),
+                    'after_cart_contents' => __( 'Below the "Apply Coupon" area.', 'pw-woocommerce-gift-cards' ),
+                ),
+            ),
+            array(
+                'title'    => __( 'Redeem Location - Checkout', 'pw-woocommerce-gift-cards' ),
+                'desc'     => __( 'Specifies where the "Apply Gift Card" box appears on the Checkout page.', 'pw-woocommerce-gift-cards' ),
+                'id'       => 'pwgc_redeem_checkout_location',
+                'default'  => 'review_order_before_submit',
+                'type'     => 'select',
+                'class'    => 'wc-enhanced-select',
+                'css'      => 'min-width: 350px;',
+                'desc_tip' => true,
+                'options'  => array(
+                    'review_order_before_submit' => __( 'Below the "Payment Methods" area.', 'pw-woocommerce-gift-cards' ),
+                    'before_checkout_form' => __( 'Below the "Apply Coupon" area.', 'pw-woocommerce-gift-cards' ),
+                ),
             ),
             array(
                 'type'  => 'sectionend',

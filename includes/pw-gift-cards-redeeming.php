@@ -25,7 +25,7 @@ if ( ! class_exists( 'PW_Gift_Cards_Redeeming' ) ) :
 final class PW_Gift_Cards_Redeeming {
 
     function __construct() {
-        add_action( 'woocommerce_before_checkout_form', array( $this, 'woocommerce_before_checkout_form' ) );
+        add_action( 'woocommerce_before_checkout_form', array( $this, 'woocommerce_before_checkout_form' ), 40 );
         add_action( 'woocommerce_cart_totals_before_order_total', array( $this, 'woocommerce_cart_totals_before_order_total' ) );
         add_action( 'woocommerce_review_order_before_order_total', array( $this, 'woocommerce_review_order_before_order_total' ) );
         add_action( 'woocommerce_review_order_before_submit', array( $this, 'woocommerce_review_order_before_submit' ) );
@@ -38,6 +38,7 @@ final class PW_Gift_Cards_Redeeming {
         add_filter( 'woocommerce_get_order_item_totals', array( $this, 'woocommerce_get_order_item_totals' ), 10, 3 );
         add_action( 'woocommerce_checkout_create_order', array( $this, 'woocommerce_checkout_create_order' ), 10, 2 );
         add_action( 'woocommerce_proceed_to_checkout', array( $this, 'woocommerce_proceed_to_checkout' ) );
+        add_action( 'woocommerce_after_cart_contents', array( $this, 'woocommerce_after_cart_contents' ) );
         add_filter( 'woocommerce_paypal_args', array( $this, 'woocommerce_paypal_args' ), 10, 2 );
 
         add_action( 'wp_ajax_nopriv_pw-gift-cards-redeem', array( $this, 'ajax_redeem' ) );
@@ -49,6 +50,7 @@ final class PW_Gift_Cards_Redeeming {
 
     function woocommerce_before_checkout_form() {
         wp_enqueue_script( 'pw-gift-cards' );
+        wc_get_template( 'checkout/coupon-area-pw-gift-card.php', '', '', PWGC_PLUGIN_ROOT . 'templates/woocommerce/' );
     }
 
     function woocommerce_cart_totals_before_order_total() {
@@ -228,8 +230,12 @@ final class PW_Gift_Cards_Redeeming {
 
     function woocommerce_proceed_to_checkout() {
         wp_enqueue_script( 'pw-gift-cards' );
-
         wc_get_template( 'cart/apply-gift-card.php', '', '', PWGC_PLUGIN_ROOT . 'templates/woocommerce/' );
+    }
+
+    function woocommerce_after_cart_contents() {
+        wp_enqueue_script( 'pw-gift-cards' );
+        wc_get_template( 'cart/apply-gift-card-after-cart-contents.php', '', '', PWGC_PLUGIN_ROOT . 'templates/woocommerce/' );
     }
 
     function woocommerce_paypal_args( $args, $order ) {

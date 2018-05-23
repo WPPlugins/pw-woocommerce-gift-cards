@@ -5,7 +5,7 @@ Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.14
+Stable tag: 1.15
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,13 +28,15 @@ Gift Cards are convenient and increase sales organically. the WooCommerce Gift C
 **Gift Card Admin** See your gift card liability at a glance. View details about individual cards.
 
 
-> **The <a href="https://www.pimwick.com/gift-cards/">Pro version</a> includes even more great features:**
+> **<a href="https://www.pimwick.com/gift-cards/">PW WooCommerce Gift Cards Pro</a> lets you do more:**
 >
-> * **Custom Amounts** - Allow customers to specify the amount. You can set a minimum and a maximum amount.
-> * **Default Amount** - Choose an amount that will be pre-selected when purchasing a gift card.
-> * **Balances** - A shortcode to let customers check their gift card balances.
+> * **Set Custom Amounts** - Allow customers to specify the amount. You can set a minimum and a maximum amount.
+> * **Specify a Default Amount** - Choose an amount that will be pre-selected when purchasing a gift card.
+> * **Customer-facing Balance Page** - A shortcode to let customers check their gift card balances.
 > * **Expiration Dates** - Automatically set an expiration date based on the purchase date.
 > * **Balance Adjustments** - Perform balance adjustments in the admin area.
+> * **Sell Physical Gift Cards** - Import existing gift card numbers and balances.
+> * **Manually Generate Gift Cards** - Specify the amount and quantity for the cards to create multiple cards in one step.
 
 Compatible with WooCommerce 3.0 and higher.
 
@@ -53,6 +55,9 @@ Compatible with WooCommerce 3.0 and higher.
 5. **Gift Card Admin** See your gift card liability at a glance. View details about individual cards.
 
 == Changelog ==
+
+= 1.15 =
+* New options to specify the location of the Apply Gift Card box on the Cart and Checkout pages.
 
 = 1.14 =
 * New feature: Search by recipient email address.
@@ -97,6 +102,9 @@ Compatible with WooCommerce 3.0 and higher.
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.15 =
+* New options to specify the location of the Apply Gift Card box on the Cart and Checkout pages.
 
 = 1.14 =
 * New feature: Search by recipient email address.
