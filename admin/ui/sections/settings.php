@@ -30,6 +30,6 @@ defined( 'ABSPATH' ) or exit;
             WC_Admin_Settings::output_fields( $settings );
         ?>
         <div id="pwgc-save-settings-message"></div>
-        <p><input type="submit" id="pwgc-save-settings-button" value="<?php _e( 'Save Settings', 'pw-woocommerce-gift-cards' ); ?>"></p>
+        <p><input type="submit" id="pwgc-save-settings-button" class="button button-primary" value="<?php _e( 'Save Settings', 'pw-woocommerce-gift-cards' ); ?>"></p>
     </form>
 </div>

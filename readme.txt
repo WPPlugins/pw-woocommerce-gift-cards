@@ -5,7 +5,7 @@ Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.16
+Stable tag: 1.17
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,9 @@ Compatible with WooCommerce 3.0 and higher.
 
 == Changelog ==
 
+= 1.17 =
+* Added recipient to the available fields in the email template.
+
 = 1.16 =
 * Added French translations courtesy of Nicolas G.
 
@@ -105,6 +108,9 @@ Compatible with WooCommerce 3.0 and higher.
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.17 =
+* Added recipient to the available fields in the email template.
 
 = 1.16 =
 * Added French translations courtesy of Nicolas G.

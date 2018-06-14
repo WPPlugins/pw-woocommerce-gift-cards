@@ -103,7 +103,7 @@ class WC_Email_PW_Gift_Card extends WC_Email {
             $pwgc_from = 'Anonymous';
         }
 
-        $this->object = $this->create_object( $order_item_id, $gift_card_number );
+        $this->object = $this->create_object( $order_item_id, $gift_card_number, $recipient );
 
         $this->find[]    = '{gift_card_number}';
         $this->replace[] = $this->object->gift_card_number;
@@ -126,7 +126,7 @@ class WC_Email_PW_Gift_Card extends WC_Email {
         $this->send( $this->get_recipient(), $this->get_subject(), $this->get_content(), $this->get_headers(), $attachments );
     }
 
-    public static function create_object( $order_item_id, $gift_card_number ) {
+    public static function create_object( $order_item_id, $gift_card_number, $recipient ) {
         global $pw_gift_cards;
 
         $item_data = new stdClass();
@@ -134,6 +134,7 @@ class WC_Email_PW_Gift_Card extends WC_Email {
         $order_item = new WC_Order_Item_Product( $order_item_id );
 
         $item_data->gift_card_number = $gift_card_number;
+        $item_data->recipient = $recipient;
         $item_data->from = wc_get_order_item_meta( $order_item_id, PWGC_FROM_META_KEY );
         $item_data->message = wc_get_order_item_meta( $order_item_id, PWGC_MESSAGE_META_KEY );
         $item_data->amount = wc_get_order_item_meta( $order_item_id, PWGC_AMOUNT_META_KEY );
