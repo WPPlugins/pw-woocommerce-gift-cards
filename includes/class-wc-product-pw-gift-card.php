@@ -40,7 +40,7 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
      *
      */
     public function add_to_cart_text() {
-        return apply_filters( 'woocommerce_product_add_to_cart_text', $this->is_purchasable() ? __( 'Select amount', 'pw-woocommerce-gift-cards' ) : __( 'Read more', 'pw-woocommerce-gift-cards' ), $this );
+        return apply_filters( 'woocommerce_product_add_to_cart_text', __( 'Select amount', 'pw-woocommerce-gift-cards' ), $this );
     }
 
     public function get_price_html( $price = '' ) {

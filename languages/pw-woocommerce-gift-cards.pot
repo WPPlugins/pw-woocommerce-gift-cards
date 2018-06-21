@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the PW WooCommerce Gift Cards package.
 msgid ""
 msgstr ""
-"Project-Id-Version: PW WooCommerce Gift Cards 1.15\n"
+"Project-Id-Version: PW WooCommerce Gift Cards 1.18\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-05-21 19:13:27+00:00\n"
+"POT-Creation-Date: 2018-06-21 14:54:42+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -337,10 +337,6 @@ msgstr ""
 msgid "Select amount"
 msgstr ""
 
-#: includes/class-wc-product-pw-gift-card.php:43
-msgid "Read more"
-msgstr ""
-
 #: includes/class-wc-product-pw-gift-card.php:69
 msgid "Amount already exists: "
 msgstr ""
@@ -369,54 +365,54 @@ msgstr ""
 msgid "{sender} sent you a gift card"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:192
+#: includes/emails/class-wc-email-pw-gift-card.php:193
 msgid "Invalid Email Notification"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:194
+#: includes/emails/class-wc-email-pw-gift-card.php:195
 msgid ""
 "Enter the email address (or addresses, comma separated) that should get the "
 "gift card email notification when there is a problem sending to the "
 "recipient."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:198
+#: includes/emails/class-wc-email-pw-gift-card.php:199
 msgid "Subject"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:200
+#: includes/emails/class-wc-email-pw-gift-card.php:201
 msgid ""
 "This controls the email subject line. Leave blank to use the default "
 "subject: <code>%s</code>."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:205
+#: includes/emails/class-wc-email-pw-gift-card.php:206
 msgid "Email Heading"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:207
+#: includes/emails/class-wc-email-pw-gift-card.php:208
 msgid ""
 "This controls the main heading contained within the email notification. "
 "Leave blank to use the default heading: <code>%s</code>."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:212
+#: includes/emails/class-wc-email-pw-gift-card.php:213
 msgid "Email type"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:214
+#: includes/emails/class-wc-email-pw-gift-card.php:215
 msgid "Choose which format of email to send."
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:218
+#: includes/emails/class-wc-email-pw-gift-card.php:219
 msgid "Plain text"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:219
+#: includes/emails/class-wc-email-pw-gift-card.php:220
 msgid "HTML"
 msgstr ""
 
-#: includes/emails/class-wc-email-pw-gift-card.php:220
+#: includes/emails/class-wc-email-pw-gift-card.php:221
 msgid "Multipart"
 msgstr ""
 
