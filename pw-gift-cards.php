@@ -3,7 +3,7 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.18
+ * Version: 1.19
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
  * Text Domain: pw-woocommerce-gift-cards
@@ -29,7 +29,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.18' );
+define( 'PWGC_VERSION', '1.19' );
 
 defined( 'ABSPATH' ) or exit;
 

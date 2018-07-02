@@ -272,9 +272,9 @@ final class PW_Gift_Cards_Admin {
             FROM
                 `{$wpdb->pimwick_gift_card}` AS gift_card
             LEFT JOIN
-                `{$wpdb->prefix}woocommerce_order_itemmeta` AS order_itemmeta_number ON (order_itemmeta_number.meta_key = 'pw_gift_card_number' AND order_itemmeta_number.meta_value = gift_card.number)
+                `{$wpdb->prefix}woocommerce_order_itemmeta` AS order_itemmeta_number ON (order_itemmeta_number.meta_key = 'pw_gift_card_number' AND CONVERT(order_itemmeta_number.meta_value USING utf8) = CONVERT(gift_card.number USING utf8) )
             LEFT JOIN
-                `{$wpdb->prefix}woocommerce_order_itemmeta` AS order_itemmeta_to ON (order_itemmeta_to.meta_key = 'pw_gift_card_to' AND order_itemmeta_to.order_item_id = order_itemmeta_number.order_item_id)
+                `{$wpdb->prefix}woocommerce_order_itemmeta` AS order_itemmeta_to ON (order_itemmeta_to.meta_key = CONVERT('pw_gift_card_to' USING utf8) AND order_itemmeta_to.order_item_id = order_itemmeta_number.order_item_id)
             WHERE
                 gift_card.number LIKE %s
                 OR order_itemmeta_to.meta_value LIKE %s
@@ -282,7 +282,6 @@ final class PW_Gift_Cards_Admin {
                 gift_card.create_date DESC,
                 gift_card.pimwick_gift_card_id DESC
         ", $search_terms, $search_terms ) );
-
         if ( $results !== null ) {
             foreach ( $results as $row ) {
                 $gift_cards[] = new PW_Gift_Card( $row->number );
