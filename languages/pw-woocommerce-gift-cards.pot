@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the PW WooCommerce Gift Cards package.
 msgid ""
 msgstr ""
-"Project-Id-Version: PW WooCommerce Gift Cards 1.18\n"
+"Project-Id-Version: PW WooCommerce Gift Cards 1.20\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-06-21 14:54:42+00:00\n"
+"POT-Creation-Date: 2018-07-05 21:15:56+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -52,7 +52,7 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:156 admin/pw-gift-cards-admin.php:340
+#: admin/pw-gift-cards-admin.php:156 admin/pw-gift-cards-admin.php:339
 #: pw-gift-cards.php:60 templates/woocommerce/cart/cart-pw-gift-card.php:43
 msgid "Gift Card"
 msgstr ""
@@ -65,7 +65,7 @@ msgstr ""
 msgid "Could not locate product using product_id "
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:326
+#: admin/pw-gift-cards-admin.php:325
 msgid "Settings saved."
 msgstr ""
 
@@ -195,7 +195,7 @@ msgid "Settings"
 msgstr ""
 
 #: admin/ui/sections/activity-records.php:25
-#: includes/pw-gift-cards-redeeming.php:306
+#: includes/pw-gift-cards-redeeming.php:312
 msgid "Card is inactive."
 msgstr ""
 
@@ -432,25 +432,25 @@ msgstr ""
 msgid " (inactive)"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:192
+#: includes/pw-gift-cards-redeeming.php:198
 msgid "Gift card:"
 msgid_plural "Gift cards:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/pw-gift-cards-redeeming.php:247
+#: includes/pw-gift-cards-redeeming.php:253
 msgid "Shipping via %s"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:264 pw-gift-cards.php:201
+#: includes/pw-gift-cards-redeeming.php:270 pw-gift-cards.php:201
 msgid "Gift card applied."
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:279
+#: includes/pw-gift-cards-redeeming.php:285
 msgid "Gift card removed."
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:303
+#: includes/pw-gift-cards-redeeming.php:309
 msgid "This gift card has a zero balance."
 msgstr ""
 

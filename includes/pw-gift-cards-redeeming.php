@@ -66,6 +66,12 @@ final class PW_Gift_Cards_Redeeming {
     }
 
     function woocommerce_after_calculate_totals( $cart ) {
+
+        // The "recurring cart" for WooCommerce Subscriptions should not be adjusted.
+        if ( property_exists( $cart, 'recurring_cart_key' ) ) {
+            return $cart;
+        }
+
         $session_data = (array) WC()->session->get( PWGC_SESSION_KEY );
         if ( !isset( $session_data['gift_cards'] ) ) {
             return;
