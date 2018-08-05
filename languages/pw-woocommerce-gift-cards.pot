@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the PW WooCommerce Gift Cards package.
 msgid ""
 msgstr ""
-"Project-Id-Version: PW WooCommerce Gift Cards 1.20\n"
+"Project-Id-Version: PW WooCommerce Gift Cards 1.21\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/free\n"
-"POT-Creation-Date: 2018-07-05 21:15:56+00:00\n"
+"POT-Creation-Date: 2018-08-05 16:42:03+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,60 +12,121 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
-#: admin/pw-gift-cards-admin.php:53 admin/pw-gift-cards-admin.php:64
-#: admin/pw-gift-cards-admin.php:76 admin/pw-gift-cards-admin.php:77
-#: admin/pw-gift-cards-admin.php:85 admin/pw-gift-cards-admin.php:86
-#: admin/pw-gift-cards-admin.php:197 pw-gift-cards.php:91
+#: admin/pw-gift-cards-admin.php:34 admin/pw-gift-cards-admin.php:117
+#: admin/pw-gift-cards-admin.php:128 admin/pw-gift-cards-admin.php:140
+#: admin/pw-gift-cards-admin.php:141 admin/pw-gift-cards-admin.php:149
+#: admin/pw-gift-cards-admin.php:150 admin/pw-gift-cards-admin.php:261
 msgid "PW Gift Cards"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:54 admin/pw-gift-cards-admin.php:65
+#: admin/pw-gift-cards-admin.php:40
+msgid "Auto Complete Orders"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:41
+msgid ""
+"When an order only contains gift cards, automatically mark the order as "
+"Complete to send the gift cards immediately."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:47
+msgid "Use the WooCommerce Transactional Email System"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:48
+msgid ""
+"Enabled by default. If you are not receiving your gift card emails, try "
+"disabling this setting."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:54
+msgid "Format Prices"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:55
+msgid ""
+"For fixed gift card amounts, format the price with the system currency "
+"symbol. This is enabled by default. If you are having trouble with currency "
+"switchers, disable this setting. Note: You must remove and re-add your fixed "
+"gift card amounts if you change this setting."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:61
+msgid "Redeem Location - Cart"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:62
+msgid "Specifies where the \"Apply Gift Card\" box appears on the Cart page."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:70
+msgid "Above the \"Proceed to Checkout\" button."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:71 admin/pw-gift-cards-admin.php:85
+msgid "Below the \"Apply Coupon\" area."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:75
+msgid "Redeem Location - Checkout"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:76
+msgid ""
+"Specifies where the \"Apply Gift Card\" box appears on the Checkout page."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:84
+msgid "Below the \"Payment Methods\" area."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:118 admin/pw-gift-cards-admin.php:129
 msgid "Pimwick Plugins"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:132
+#: admin/pw-gift-cards-admin.php:196
 msgid "Wait"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:133
+#: admin/pw-gift-cards-admin.php:197
 msgid "Add"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:134
+#: admin/pw-gift-cards-admin.php:198
 msgid "Remove"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:135
+#: admin/pw-gift-cards-admin.php:199
 #: includes/class-wc-product-pw-gift-card.php:56
 msgid "Amount must be greater than zero."
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:136
+#: admin/pw-gift-cards-admin.php:200
 msgid "Amount must be greater than minimum amount."
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:137
+#: admin/pw-gift-cards-admin.php:201
 msgid "Amount must be less than maximum amount."
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:138
+#: admin/pw-gift-cards-admin.php:202
 msgid "Error"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:156 admin/pw-gift-cards-admin.php:339
-#: pw-gift-cards.php:60 templates/woocommerce/cart/cart-pw-gift-card.php:43
+#: admin/pw-gift-cards-admin.php:220 admin/pw-gift-cards-admin.php:399
+#: pw-gift-cards.php:99 templates/woocommerce/cart/cart-pw-gift-card.php:43
 msgid "Gift Card"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:233
+#: admin/pw-gift-cards-admin.php:295
 msgid "Could not locate product id %s"
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:257
+#: admin/pw-gift-cards-admin.php:319
 msgid "Could not locate product using product_id "
 msgstr ""
 
-#: admin/pw-gift-cards-admin.php:325
+#: admin/pw-gift-cards-admin.php:385
 msgid "Settings saved."
 msgstr ""
 
@@ -195,7 +256,7 @@ msgid "Settings"
 msgstr ""
 
 #: admin/ui/sections/activity-records.php:25
-#: includes/pw-gift-cards-redeeming.php:312
+#: includes/pw-gift-cards-redeeming.php:316
 msgid "Card is inactive."
 msgstr ""
 
@@ -219,7 +280,7 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
-#: admin/ui/sections/activity-records.php:39 pw-gift-cards.php:62
+#: admin/ui/sections/activity-records.php:39 pw-gift-cards.php:100
 #: templates/woocommerce/emails/customer-pw-gift-card.php:110
 msgid "Amount"
 msgstr ""
@@ -285,7 +346,7 @@ msgstr ""
 msgid "View activity"
 msgstr ""
 
-#: admin/ui/sections/settings.php:33
+#: admin/ui/sections/settings.php:35
 msgid "Save Settings"
 msgstr ""
 
@@ -442,7 +503,7 @@ msgstr[1] ""
 msgid "Shipping via %s"
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:270 pw-gift-cards.php:201
+#: includes/pw-gift-cards-redeeming.php:270 pw-gift-cards.php:139
 msgid "Gift card applied."
 msgstr ""
 
@@ -450,100 +511,39 @@ msgstr ""
 msgid "Gift card removed."
 msgstr ""
 
-#: includes/pw-gift-cards-redeeming.php:309
+#: includes/pw-gift-cards-redeeming.php:313
 msgid "This gift card has a zero balance."
 msgstr ""
 
-#: pw-gift-cards.php:47
+#: pw-gift-cards.php:97
 msgid "Gift Card Amount"
 msgstr ""
 
-#: pw-gift-cards.php:64
+#: pw-gift-cards.php:101
 msgid "To"
 msgstr ""
 
-#: pw-gift-cards.php:66
+#: pw-gift-cards.php:102
 msgid "From"
 msgstr ""
 
-#: pw-gift-cards.php:68
+#: pw-gift-cards.php:103
 msgid "Message"
 msgstr ""
 
-#: pw-gift-cards.php:97
-msgid "Auto Complete Orders"
-msgstr ""
-
-#: pw-gift-cards.php:98
-msgid ""
-"When an order only contains gift cards, automatically mark the order as "
-"Complete to send the gift cards immediately."
-msgstr ""
-
-#: pw-gift-cards.php:104
-msgid "Use the WooCommerce Transactional Email System"
-msgstr ""
-
-#: pw-gift-cards.php:105
-msgid ""
-"Enabled by default. If you are not receiving your gift card emails, try "
-"disabling this setting."
-msgstr ""
-
-#: pw-gift-cards.php:111
-msgid "Format Prices"
-msgstr ""
-
-#: pw-gift-cards.php:112
-msgid ""
-"For fixed gift card amounts, format the price with the system currency "
-"symbol. This is enabled by default. If you are having trouble with currency "
-"switchers, disable this setting. Note: You must remove and re-add your fixed "
-"gift card amounts if you change this setting."
-msgstr ""
-
-#: pw-gift-cards.php:118
-msgid "Redeem Location - Cart"
-msgstr ""
-
-#: pw-gift-cards.php:119
-msgid "Specifies where the \"Apply Gift Card\" box appears on the Cart page."
-msgstr ""
-
-#: pw-gift-cards.php:127
-msgid "Above the \"Proceed to Checkout\" button."
-msgstr ""
-
-#: pw-gift-cards.php:128 pw-gift-cards.php:142
-msgid "Below the \"Apply Coupon\" area."
-msgstr ""
-
-#: pw-gift-cards.php:132
-msgid "Redeem Location - Checkout"
-msgstr ""
-
-#: pw-gift-cards.php:133
-msgid ""
-"Specifies where the \"Apply Gift Card\" box appears on the Checkout page."
-msgstr ""
-
-#: pw-gift-cards.php:141
-msgid "Below the \"Payment Methods\" area."
-msgstr ""
-
-#: pw-gift-cards.php:218
+#: pw-gift-cards.php:156
 msgid "Required"
 msgstr ""
 
-#: pw-gift-cards.php:219
+#: pw-gift-cards.php:157
 msgid "Minimum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:220
+#: pw-gift-cards.php:158
 msgid "Maximum amount is %s"
 msgstr ""
 
-#: pw-gift-cards.php:313
+#: pw-gift-cards.php:251
 msgid "%s requires WooCommerce version %s or later."
 msgstr ""
 

@@ -1,0 +1,991 @@
+# Copyright (C) 2018 PW WooCommerce Gift Cards
+# This file is distributed under the same license as the PW WooCommerce Gift Cards package.
+msgid ""
+msgstr ""
+"Project-Id-Version: PW WooCommerce Gift Cards 1.28\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pw-gift-cards\n"
+"POT-Creation-Date: 2018-06-21 14:57:11+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2018-07-16 16:28+0000\n"
+"Last-Translator: Ella Des (Ellad2) <info@ellad2.com>\n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Loco https://localise.biz/"
+
+#: admin/includes/class-pimwick-license.php:86
+msgid "License is %s"
+msgstr "Licentie is %s"
+
+#: admin/includes/class-pimwick-license.php:94
+msgid "Error: "
+msgstr "Fout:"
+
+#: admin/includes/class-pimwick-license.php:102
+msgid "Error while validating license: "
+msgstr "Fout bij het valideren van de licentie:"
+
+#: admin/pw-gift-cards-admin.php:50 admin/pw-gift-cards-admin.php:61
+#: admin/pw-gift-cards-admin.php:73 admin/pw-gift-cards-admin.php:74
+#: admin/pw-gift-cards-admin.php:92 admin/pw-gift-cards-admin.php:93
+#: admin/pw-gift-cards-admin.php:238 pw-gift-cards.php:77
+msgid "PW Gift Cards"
+msgstr "PW Kadobonnen"
+
+#: admin/pw-gift-cards-admin.php:51 admin/pw-gift-cards-admin.php:62
+#: admin/pw-gift-cards-admin.php:83
+msgid "Pimwick Plugins"
+msgstr "Pimwick Plugins"
+
+#: admin/pw-gift-cards-admin.php:84
+msgid "Our Plugins"
+msgstr "Onze Plugins"
+
+#: admin/pw-gift-cards-admin.php:132
+msgid "Adjustment amount? Can be positive or negative."
+msgstr ""
+" Het aan te passen bedrag. Kan positief of negatief zijn.\n"
+
+#: admin/pw-gift-cards-admin.php:133 admin/ui/sections/activity-records.php:20
+msgid "Note"
+msgstr "Opmerking"
+
+#: admin/pw-gift-cards-admin.php:160
+msgid "Wait"
+msgstr "Wacht"
+
+#: admin/pw-gift-cards-admin.php:161
+msgid "Add"
+msgstr ""
+"toevoegen\n"
+
+#: admin/pw-gift-cards-admin.php:162
+msgid "Remove"
+msgstr "Verwijder"
+
+#: admin/pw-gift-cards-admin.php:163
+#: includes/class-wc-product-pw-gift-card.php:110
+msgid "Amount must be greater than zero."
+msgstr "Bedrag moet groter zijn dan nul."
+
+#: admin/pw-gift-cards-admin.php:164
+msgid "Amount must be greater than minimum amount."
+msgstr "Het bedrag moet groter zijn dan het minimumbedrag."
+
+#: admin/pw-gift-cards-admin.php:165
+msgid "Amount must be less than maximum amount."
+msgstr "Bedrag moet kleiner zijn dan het maximale bedrag."
+
+#: admin/pw-gift-cards-admin.php:166
+msgid "Error"
+msgstr "Fout"
+
+#: admin/pw-gift-cards-admin.php:184 admin/pw-gift-cards-admin.php:538
+#: pw-gift-cards.php:44 templates/woocommerce/cart/cart-pw-gift-card.php:25
+msgid "Gift Card"
+msgstr "Kadobon"
+
+#: admin/pw-gift-cards-admin.php:295
+msgid "Could not locate product id %s"
+msgstr ""
+"Kon product id %s niet vinden\n"
+
+#: admin/pw-gift-cards-admin.php:319
+msgid "Could not locate product using product_id "
+msgstr ""
+"Kan product niet vinden met product_id\n"
+
+#: admin/pw-gift-cards-admin.php:405
+msgid "Created %s gift cards."
+msgstr "%s kadobonnen aangemaakt."
+
+#: admin/pw-gift-cards-admin.php:422
+msgid "Error: %s"
+msgstr "Fout: %s"
+
+#: admin/pw-gift-cards-admin.php:428
+msgid "Imported"
+msgstr "Geimporteerd"
+
+#: admin/pw-gift-cards-admin.php:439
+msgid "Too many columns."
+msgstr "Teveel kolommen"
+
+#: admin/pw-gift-cards-admin.php:450
+msgid "Gift card number already exists."
+msgstr "Kadobonnummer bestaat al"
+
+#: admin/pw-gift-cards-admin.php:454
+msgid "Invalid gift card number: %s"
+msgstr "Ongeldig kadobonnummer: %s"
+
+#: admin/pw-gift-cards-admin.php:462
+msgid "Invalid balance amount: %s"
+msgstr ""
+"Ongeldig saldo: %s\n"
+
+#: admin/pw-gift-cards-admin.php:471
+msgid "Invalid expiration date: %s"
+msgstr "Ongeldige vervaldatum: %s"
+
+#: admin/pw-gift-cards-admin.php:493 admin/ui/sections/search-results.php:35
+msgid "None"
+msgstr "Geen"
+
+#: admin/pw-gift-cards-admin.php:511
+msgid "Malformed request."
+msgstr "Ongeldige aanvraag"
+
+#: admin/pw-gift-cards-admin.php:524
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen"
+
+#: admin/pw-gift-cards-admin.php:614
+msgid "Unable to find suitable slug for check balance page."
+msgstr ""
+"Kan geschikte adres niet vinden voor de pagina voor het controleren van de "
+"balans."
+
+#: admin/pw-gift-cards-admin.php:624
+msgid "Gift Card Balance"
+msgstr "Kadobon tegoed"
+
+#: admin/pw-gift-cards-admin.php:659
+msgid "Balance adjusted."
+msgstr "Saldo aangepast"
+
+#: admin/pw-gift-cards-admin.php:661
+msgid "Note added."
+msgstr "Opmerking toegevoegd"
+
+#: admin/ui/activation.php:7
+msgid "Enter the license key that was sent to your email address."
+msgstr "Voer het licentie-nummer in dat naar uw e-mailadres is verzonden."
+
+#: admin/ui/activation.php:10
+msgid "License Key"
+msgstr "Licentie sleutel"
+
+#: admin/ui/activation.php:11
+msgid "Activate"
+msgstr "Activeren"
+
+#: admin/ui/activation.php:13
+msgid "If you need assistance please contact <a href=\"mailto:%1$s\">%1$s</a>"
+msgstr "Neem voor hulp contact op met: <a href=\"mailto:%1$s\">%1$s</a>"
+
+#: admin/ui/footer.php:12
+msgid "Need help? Email %s"
+msgstr "Hulp nodig? Email %s"
+
+#: admin/ui/footer.php:14
+msgid ""
+"Please consider <%s>leaving a review on WordPress.org</a>. This really helps "
+"us out!"
+msgstr ""
+"Overweeg <%s>een beoordeling achter te laten op WordPress.org</a>. Dit helpt "
+"ons echt!"
+
+#: admin/ui/initial-setup.php:14
+msgid "Create a \"%s\" product to start selling Gift Cards."
+msgstr "Maak een %s product om met de verkoop van Kadobonnen te beginnen."
+
+#: admin/ui/initial-setup.php:18
+msgid "Create the Gift Card product"
+msgstr "Maak het product Kadobon"
+
+#: admin/ui/initial-setup.php:27 admin/ui/initial-setup.php:46
+msgid "Success!"
+msgstr "Succes!"
+
+#: admin/ui/initial-setup.php:28
+msgid ""
+"The Gift Card product has been created. Click on the Products menu in the "
+"left to edit it."
+msgstr ""
+"De kadobon is aangemaakt. Klik op het Productenmenu in de linker zijbalk om "
+"de kadobon aan te passen"
+
+#: admin/ui/initial-setup.php:33
+msgid "Let your customers check their gift card balances."
+msgstr "Geef je klanten de mogelijkheid om hun Kadobon tegoed te controleren"
+
+#: admin/ui/initial-setup.php:37
+msgid "Create the Check Gift Card Balance page."
+msgstr ""
+"Maak de pagina aan, om je kadobon saldo te checken.\n"
+
+#: admin/ui/initial-setup.php:40
+msgid ""
+"Create a page with the <a href=\"https://support.wordpress.com/shortcodes/\" "
+"target=\"_blank\">shortcode</a>"
+msgstr "Maak een pagina met de shortcode."
+
+#: admin/ui/initial-setup.php:47
+msgid ""
+"The check gift card balance page has been created. Click on the Pages menu "
+"in the left to edit it."
+msgstr ""
+"De  pagina om het saldo van de kadobon te controleren is aangemaakt. Klik "
+"links op het menu \"Pagina's\" om het aan te passen.\n"
+
+#: admin/ui/order-gift-card-total.php:16
+msgid "PW Gift Card"
+msgstr "PW Kadobon"
+
+#: admin/ui/product-data-panel-cards.php:8
+msgid "No default"
+msgstr "Geen standaard"
+
+#: admin/ui/product-data-panel-cards.php:70
+msgid "Gift card amounts"
+msgstr "Kadobon-bedragen"
+
+#: admin/ui/product-data-panel-cards.php:74
+msgid ""
+"The available denominations that can be purchased. For example: %1$s25.00, "
+"%1$s50.00, %1$s100.00"
+msgstr ""
+"De beschikbare coupures die kunnen worden gekocht. Bijvoorbeeld:%1$s25.00, "
+"%1$s50.00, %1$s100.00"
+
+#: admin/ui/product-data-panel-cards.php:96
+msgid "Allow custom amounts"
+msgstr "Aangepaste bedragen toestaan"
+
+#: admin/ui/product-data-panel-cards.php:98
+msgid "Allow the customer to specify the gift card amount when purchasing."
+msgstr ""
+"De klant toestaan het bedrag van de kadobon op te geven bij de aankoop."
+
+#: admin/ui/product-data-panel-cards.php:104
+msgid "Minimum amount"
+msgstr "Minimum bedrag"
+
+#: admin/ui/product-data-panel-cards.php:110
+msgid ""
+"The minimum gift card amount that can be chosen by the customer. Required."
+msgstr ""
+"Het minimum kadobon bedrag dat door de klant kan worden gekozen. Verplicht."
+
+#: admin/ui/product-data-panel-cards.php:116
+msgid "Maximum amount"
+msgstr "Maximum bedrag"
+
+#: admin/ui/product-data-panel-cards.php:122
+msgid ""
+"The maximum gift card amount that can be chosen by the customer. Required."
+msgstr ""
+"Het maximum kadobon bedrag dat door de klant kan worden gekozen. Verplicht."
+
+#: admin/ui/product-data-panel-cards.php:128
+msgid "Default amount"
+msgstr "Standaardbedrag"
+
+#: admin/ui/product-data-panel-cards.php:131
+msgid ""
+"The amount that is pre-selected when a customer first views this product. "
+"They can choose another amount."
+msgstr ""
+"Het bedrag dat standaard is geselecteerd wanneer een klant dit product voor "
+"het eerst bekijkt. Ze kunnen een ander bedrag kiezen.\n"
+
+#: admin/ui/product-data-panel-cards.php:140
+msgid "Expires in X days"
+msgstr "Vervalt in X dagen"
+
+#: admin/ui/product-data-panel-cards.php:143
+msgid ""
+"(optional) The number of days after the purchase date when the gift card "
+"will expire. If blank, the gift card will not expire."
+msgstr ""
+"(optioneel) Het aantal dagen na de aankoopdatum waarop de kadobon vervalt. "
+"Als dit niet ingevuld is, verloopt de kadobon niet."
+
+#: admin/ui/product-data-panel-cards.php:151
+msgid ""
+"In accordance with the <a href=\"%s\" target=\"_blank\">Credit CARD Act of "
+"2009</a>, US-based gift cards should not expire for at least 5 years (1,825 "
+"days)."
+msgstr ""
+"In overeenstemming met de <a href=\"%s\" target=\"_blank\"> Credit CARD Act "
+"van 2009 </a>, mogen cadeaubonnen die in de VS zijn verstrekt niet verlopen "
+"gedurende minimaal 5 jaar (1.825 dagen).\n"
+
+#: admin/ui/section-buttons.php:11
+msgid "Balances"
+msgstr "Saldos"
+
+#: admin/ui/section-buttons.php:15
+msgid "Create Gift Cards"
+msgstr "Maak Kadobonnen aan."
+
+#: admin/ui/section-buttons.php:19
+msgid "Import Card Numbers"
+msgstr "Importeer Kadobon-nummers"
+
+#: admin/ui/section-buttons.php:23
+msgid "Settings"
+msgstr "Instellingen"
+
+#: admin/ui/sections/activity-records.php:7
+#: includes/pw-gift-cards-redeeming.php:288
+#: includes/pw-gift-cards-shortcodes.php:41
+msgid "Card is inactive."
+msgstr "Kadobon is niet actief"
+
+#: admin/ui/sections/activity-records.php:13
+msgid "Hide"
+msgstr "Verberg"
+
+#: admin/ui/sections/activity-records.php:17
+msgid "Date"
+msgstr "Datum"
+
+#: admin/ui/sections/activity-records.php:18
+msgid "Action"
+msgstr "Actie"
+
+#: admin/ui/sections/activity-records.php:19
+msgid "User"
+msgstr "Gebruiker"
+
+#: admin/ui/sections/activity-records.php:21 pw-gift-cards.php:46
+#: templates/woocommerce/emails/customer-pw-gift-card.php:88
+msgid "Amount"
+msgstr "bedrag"
+
+#: admin/ui/sections/activity-records.php:22
+#: admin/ui/sections/import-results.php:27
+#: admin/ui/sections/search-results.php:15
+msgid "Balance"
+msgstr "Saldo"
+
+#: admin/ui/sections/activity-records.php:44
+msgid "Guest"
+msgstr "Gast"
+
+#: admin/ui/sections/balances.php:32
+msgid "Active gift cards"
+msgstr "Actieve Kadobonnen"
+
+#: admin/ui/sections/balances.php:36
+msgid "Outstanding balances"
+msgstr "Uitstaand Saldo"
+
+#: admin/ui/sections/balances.php:41
+msgid "Gift card number or recipient email (leave blank for all)"
+msgstr "Kadobon-nummer of e-mailadres van ontvanger (laat leeg voor beide)"
+
+#: admin/ui/sections/balances.php:42
+msgid "Search"
+msgstr "Zoeken"
+
+#: admin/ui/sections/create.php:11
+msgid "Number of cards"
+msgstr "Aantal kadobonnen"
+
+#: admin/ui/sections/create.php:19
+msgid "Initial Balance"
+msgstr ""
+"Beginsaldo\n"
+
+#: admin/ui/sections/create.php:27
+msgid "Note (optional)"
+msgstr "Bericht (naar keuze)"
+
+#: admin/ui/sections/create.php:34
+msgid "Create"
+msgstr "Aanmaken"
+
+#: admin/ui/sections/import-results.php:8
+msgid "THIS IS ONLY A PREVIEW"
+msgstr "DIT IS ALLEEN MAAR EEN VOORBEELD"
+
+#: admin/ui/sections/import-results.php:10
+msgid ""
+"No cards have been imported yet. If the results look good, click on the "
+"\"Import cards\" button below to actually create the gift cards."
+msgstr ""
+"Er zijn nog geen kadobonnen geïmporteerd. Als de resultaten er goed uitzien, "
+"klikt u op de knop 'kadobonnen importeren' hieronder om de kadobonnen te "
+"maken."
+
+#: admin/ui/sections/import-results.php:13
+msgid "Email %s if you need assistance."
+msgstr ""
+"Email %s als je hulp nodig hebt.\n"
+
+#: admin/ui/sections/import-results.php:16
+msgid "Import cards"
+msgstr "Importeer Kadobonnen"
+
+#: admin/ui/sections/import-results.php:25
+msgid "Row"
+msgstr "RIj"
+
+#: admin/ui/sections/import-results.php:26
+#: admin/ui/sections/search-results.php:14
+msgid "Card Number"
+msgstr "Kadobon-nummer"
+
+#: admin/ui/sections/import-results.php:28
+#: admin/ui/sections/search-results.php:16
+msgid "Expiration Date"
+msgstr "Vervaldatum"
+
+#: admin/ui/sections/import-results.php:29
+msgid "Result"
+msgstr "Resultaat"
+
+#: admin/ui/sections/import-results.php:44
+msgid "OK"
+msgstr "OK"
+
+#: admin/ui/sections/import-results.php:48
+msgid "ERROR: %s"
+msgstr "FOUT: %s"
+
+#: admin/ui/sections/import-results.php:62
+msgid "%s valid"
+msgstr "%s geldig"
+
+#: admin/ui/sections/import-results.php:67
+msgid "%s invalid"
+msgstr "%s ongeldig"
+
+#: admin/ui/sections/import-results.php:72
+msgid "%s total records processed"
+msgstr "%s totaal aantal records verwerkt"
+
+#: admin/ui/sections/import.php:11
+msgid "Import CSV File"
+msgstr "Importeer CSV bestand"
+
+#: admin/ui/sections/import.php:15
+msgid "Upload CSV File"
+msgstr "Upload CSV bestand"
+
+#: admin/ui/sections/import.php:19
+msgid "Instructions"
+msgstr "Instructies"
+
+#: admin/ui/sections/import.php:22
+msgid ""
+"Import a comma-separated value file (CSV) of existing gift card numbers. "
+"This is useful for importing physical gift cards sold to customers. You will "
+"see a preview of the results before anything is saved to the database."
+msgstr ""
+"Importeer een door komma's gescheiden bestand (CSV) van bestaande "
+"kadobonnummers. Dit is handig voor het importeren van fysieke cadeaubonnen "
+"die aan klanten worden verkocht.  Je ziet een voorbeeld van de resultaten "
+"voordat er iets in de database wordt opgeslagen."
+
+#: admin/ui/sections/import.php:25
+msgid "The CSV should NOT have a header and the columns must be in this order:"
+msgstr ""
+"He CSV bestand mag GEEN  kop hebben en de kolommen moeten in deze volgorde:"
+
+#: admin/ui/sections/import.php:28
+msgid "Gift Card Number, Balance, Expiration Date (optional)"
+msgstr "Kadobon-nummer, Saldo, Vervaldatum (optioneel)"
+
+#: admin/ui/sections/search-results.php:7
+msgid "No results"
+msgstr ""
+"Geen resultaten\n"
+
+#: admin/ui/sections/search-results.php:8
+msgid "There are no gift cards found matching your search terms."
+msgstr "Er zijn geen kadobonnen gevonden die voldoen aan je zoek voorwaarden."
+
+#: admin/ui/sections/search-results.php:40
+msgid "View activity"
+msgstr "Bekijk activiteit"
+
+#: admin/ui/sections/search-results.php:41
+msgid "Add a note"
+msgstr ""
+"Voeg een opmerking toe\n"
+
+#: admin/ui/sections/search-results.php:42
+msgid "Adjust balance"
+msgstr "Pas balans aan"
+
+#: admin/ui/sections/settings.php:15
+msgid "Save Settings"
+msgstr "Instellingen opslaan"
+
+#: includes/class-pw-gift-card-activity.php:72
+msgid "Could not find activity record %d."
+msgstr "Kon geen activiteitsrecord %d vinden."
+
+#: includes/class-pw-gift-card-activity.php:84
+msgid "Invalid action value: "
+msgstr ""
+"Ongeldige actie-waarde:\n"
+
+#: includes/class-pw-gift-card.php:48
+msgid "Card number does not exist."
+msgstr "Kadobon-nummer  bestaat niet."
+
+#: includes/class-pw-gift-card.php:51
+msgid "Enter a card number."
+msgstr "Voer een  kadobon-nummer in."
+
+#: includes/class-pw-gift-card.php:114
+msgid "Amount added should be greater than zero."
+msgstr "Het opgegeven bedrag moet groter zijn dan nul."
+
+#: includes/class-pw-gift-card.php:122
+msgid "Amount deducted should be less than zero."
+msgstr ""
+"Het in mindering gebrachte bedrag moet kleiner zijn dan nul.\n"
+
+#: includes/class-pw-gift-card.php:131
+msgid "Unable to adjust balance, card is not active."
+msgstr "Kon saldo niet aanpassen, kadobon is niet actief."
+
+#: includes/class-pw-gift-card.php:135
+msgid "Balance is currently %1$s, unable to adjust by %1$s"
+msgstr "Het saldo is momenteel %1$s en kan niet worden aangepast met %1$s"
+
+#: includes/class-pw-gift-card.php:202
+msgid "Card Number cannot be empty."
+msgstr "Kadobon-nummer kan niet leeg zijn"
+
+#: includes/class-pw-gift-card.php:234
+msgid "Failed to generate a unique random card number after %d attempts. %s"
+msgstr ""
+"Kon na %d pogingen geen uniek willekeurig kaartnummer genereren. % s\n"
+
+#: includes/class-pw-gift-card.php:286
+msgid "Property %s does not exist on %s"
+msgstr ""
+"Eigenschap %s bestaat niet op %s\n"
+
+#: includes/class-wc-product-pw-gift-card.php:89
+msgid "Select amount"
+msgstr "Selecteer bedrag"
+
+#: includes/class-wc-product-pw-gift-card.php:123
+msgid "Amount already exists: "
+msgstr "Bedrag bestaat al"
+
+#: includes/class-wc-product-pw-gift-card.php:136
+msgid "Could not create variation."
+msgstr "Kon geen variatie aanmaken."
+
+#: includes/class-wc-product-pw-gift-card.php:157
+msgid "Could not locate variation using variation_id "
+msgstr "Kon variatie niet vinden met behulp van variation_id"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:13
+msgid "PW Gift Card Email"
+msgstr "PW Kadobon Email"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:14
+msgid "This email is sent to the recipients of a gift card."
+msgstr "Deze email is verstuurd naar de ontvanger van de Kadobon"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:16
+msgid "You were given a gift card"
+msgstr "Je hebt een Kadobon gekregen"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:17
+msgid "{sender} sent you a gift card"
+msgstr "{sender} heeft je een kadobon gestuurd."
+
+#: includes/emails/class-wc-email-pw-gift-card.php:175
+msgid "Invalid Email Notification"
+msgstr ""
+"\n"
+"Ongeldige e-mail melding"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:177
+msgid ""
+"Enter the email address (or addresses, comma separated) that should get the "
+"gift card email notification when there is a problem sending to the "
+"recipient."
+msgstr ""
+"Vul het emailadres in van degene  als  er een probleem is met het verzenden "
+"van de kadobon"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:181
+msgid "Subject"
+msgstr "Onderwerp"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:183
+msgid ""
+"This controls the email subject line. Leave blank to use the default subject:"
+" <code>%s</code>."
+msgstr ""
+"Hiermee wordt de onderwerpregel van  de e-mail beheerd. Laat dit leeg om het "
+"standaard-onderwerp formaat te gebruiken: <code>% s</ code>.\n"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:188
+msgid "Email Heading"
+msgstr "Email Titel"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:190
+msgid ""
+"This controls the main heading contained within the email notification. "
+"Leave blank to use the default heading: <code>%s</code>."
+msgstr ""
+"\n"
+"Hiermee regelt u de opmaak van de titel van de e-mailmelding. Laat dit leeg "
+"om de standaardtitel opmaak te gebruiken: <code>%s</ code>."
+
+#: includes/emails/class-wc-email-pw-gift-card.php:195
+msgid "Email type"
+msgstr "Email type"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:197
+msgid "Choose which format of email to send."
+msgstr ""
+"Kies welk e-mailformaat je wilt verzenden.\n"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:201
+msgid "Plain text"
+msgstr "Platte tekst"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:202
+msgid "HTML"
+msgstr "HTML"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:203
+msgid "Multipart"
+msgstr "Multipart"
+
+#: includes/pw-gift-cards-purchasing.php:44
+msgid "Choose an amount"
+msgstr "Kies een bedrag"
+
+#: includes/pw-gift-cards-purchasing.php:112
+msgid "The minimum amount is %s."
+msgstr "Het minimum bedrag is %s"
+
+#: includes/pw-gift-cards-purchasing.php:117
+msgid "The maximum amount is %s."
+msgstr "Het maximum bedrag is %s"
+
+#: includes/pw-gift-cards-purchasing.php:222
+msgid "Order %s purchased by %s %s"
+msgstr ""
+"Besteld %s gekocht door %s %s\n"
+
+#: includes/pw-gift-cards-purchasing.php:245
+msgid "Unable to retrieve variation "
+msgstr ""
+"Variatie kan niet worden gevonden\n"
+
+#: includes/pw-gift-cards-purchasing.php:334
+msgid " (inactive)"
+msgstr "(niet actief)"
+
+#: includes/pw-gift-cards-redeeming.php:174
+msgid "Gift card:"
+msgid_plural "Gift cards:"
+msgstr[0] "Kadobon"
+msgstr[1] "Kadobonnen"
+
+#: includes/pw-gift-cards-redeeming.php:229
+msgid "Shipping via %s"
+msgstr "Verzending via %s"
+
+#: includes/pw-gift-cards-redeeming.php:246 pw-gift-cards.php:195
+msgid "Gift card applied."
+msgstr "Kadobon gebruikt"
+
+#: includes/pw-gift-cards-redeeming.php:261
+msgid "Gift card removed."
+msgstr "Kadobon verwijdert"
+
+#: includes/pw-gift-cards-redeeming.php:285
+msgid "This gift card has a zero balance."
+msgstr "Deze Kadobon heeft een  tegoed van nul euro"
+
+#: pw-gift-cards.php:29
+msgid "Gift Card Amount"
+msgstr "Kadobon bedrag"
+
+#: pw-gift-cards.php:41
+msgid "Other amount"
+msgstr "Ander bedrag"
+
+#: pw-gift-cards.php:48
+msgid "To"
+msgstr "Voor"
+
+#: pw-gift-cards.php:50
+msgid "From"
+msgstr "Van"
+
+#: pw-gift-cards.php:52
+msgid "Message"
+msgstr "Bericht"
+
+#: pw-gift-cards.php:83
+msgid "Auto Complete Orders"
+msgstr "Bestellingen automatisch afronden"
+
+#: pw-gift-cards.php:84
+msgid ""
+"When an order only contains gift cards, automatically mark the order as "
+"Complete to send the gift cards immediately."
+msgstr ""
+"Als een bestelling alleen kadobonnen bevat, markeer de bestelling "
+"automatisch als voltooid om de cadeaubonnen onmiddellijk te verzenden."
+
+#: pw-gift-cards.php:90
+msgid "Use the WooCommerce Transactional Email System"
+msgstr "Gebruik het Woocommerce Email systeem."
+
+#: pw-gift-cards.php:91
+msgid ""
+"Enabled by default. If you are not receiving your gift card emails, try "
+"disabling this setting."
+msgstr ""
+"Standaard ingeschakeld. Als je de e-mails van je cadeaubon niet ontvangt, "
+"schakel dan deze instelling uit."
+
+#: pw-gift-cards.php:97
+msgid "Format Prices"
+msgstr "Fomaat van de prijzen"
+
+#: pw-gift-cards.php:98
+msgid ""
+"For fixed gift card amounts, format the price with the system currency "
+"symbol. This is enabled by default. If you are having trouble with currency "
+"switchers, disable this setting. Note: You must remove and re-add your fixed "
+"gift card amounts if you change this setting."
+msgstr ""
+"Voor kadobonnen met vast bedrag,  maak de prijs met het systeem-"
+"valutasymbool. Dit is standaard ingeschakeld. Als je problemen ondervindt "
+"met valuta veranderingen, schakel dan deze instelling uit.  Opmerking: Als "
+"je deze instelling wijzigt dan moet je de bedragen van de  kadobonnen met "
+"een vast bedrag verwijderen en opnieuw toevoegen."
+
+#: pw-gift-cards.php:104
+msgid "Redeem Location - Cart"
+msgstr "Inwissel-locatie - winkelwagen"
+
+#: pw-gift-cards.php:105
+msgid "Specifies where the \"Apply Gift Card\" box appears on the Cart page."
+msgstr ""
+"Geeft aan waar het vakje \"Kadobon toepassen\" op de winkelwagen-pagina "
+"wordt weergegeven.\n"
+
+#: pw-gift-cards.php:113
+msgid "Above the \"Proceed to Checkout\" button."
+msgstr ""
+"Boven de knop \"Doorgaan naar afrekenen\".\n"
+
+#: pw-gift-cards.php:114 pw-gift-cards.php:128
+msgid "Below the \"Apply Coupon\" area."
+msgstr "Onder het gedeelte \"Kortingsbon toepassen\"."
+
+#: pw-gift-cards.php:118
+msgid "Redeem Location - Checkout"
+msgstr "Inwissel-locatie  - Afrekenen"
+
+#: pw-gift-cards.php:119
+msgid ""
+"Specifies where the \"Apply Gift Card\" box appears on the Checkout page."
+msgstr ""
+"Geeft aan waar het vakje \"Kadobon toepassen\" op de afreken-pagina wordt "
+"weergegeven.\n"
+
+#: pw-gift-cards.php:127
+msgid "Below the \"Payment Methods\" area."
+msgstr "Onder het  \"Betaal mogelijkheden\" gedeelte"
+
+#: pw-gift-cards.php:132
+msgid "Use Font Awesome Icon"
+msgstr "Gebruik het pictogram van het Awesome lettertype"
+
+#: pw-gift-cards.php:133
+msgid ""
+"On the customer facing \"Check Balance\" page, show a gift card icon from "
+"the <a href=\"https://fontawesome.com/\" target=\"_blank\">Font Awesome</a> "
+"library."
+msgstr ""
+"Op de pagina 'Controleer Saldo' van de klant wordt een kadobon-pictogram "
+"weergegeven uit de bibliotheek <a href=\"https://fontawesome.com/\" "
+"target=\"_blank\"> Font Awesome </a>."
+
+#: pw-gift-cards.php:213
+msgid "Required"
+msgstr "Verplicht"
+
+#: pw-gift-cards.php:214
+msgid "Minimum amount is %s"
+msgstr "Minimum bedrag is %s"
+
+#: pw-gift-cards.php:215
+msgid "Maximum amount is %s"
+msgstr "Het maxium bedrag is %s"
+
+#: pw-gift-cards.php:308
+msgid "%s requires WooCommerce version %s or later."
+msgstr "%s vereist WooCommerce versie %s of hoger."
+
+#: templates/woocommerce/cart/apply-gift-card-after-cart-contents.php:16
+msgid "Gift Card:"
+msgstr "Kadobon:"
+
+#: templates/woocommerce/cart/apply-gift-card-after-cart-contents.php:17
+#: templates/woocommerce/cart/apply-gift-card.php:28
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:16
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:10
+msgid "Gift card number"
+msgstr "Kadobonnummer"
+
+#: templates/woocommerce/cart/apply-gift-card-after-cart-contents.php:18
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:20
+msgid "Apply gift card"
+msgstr "Toepassen"
+
+#: templates/woocommerce/cart/apply-gift-card-after-cart-contents.php:18
+#: templates/woocommerce/cart/apply-gift-card.php:29
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:20
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:11
+msgid "Please wait..."
+msgstr "Ogenblik a.u.b."
+
+#: templates/woocommerce/cart/apply-gift-card.php:26
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:8
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:8
+msgid "Have a gift card?"
+msgstr "Heb je een Kadobon?"
+
+#: templates/woocommerce/cart/apply-gift-card.php:29
+msgid "Apply"
+msgstr "Toepassen"
+
+#: templates/woocommerce/cart/cart-pw-gift-card.php:28
+#: templates/woocommerce/checkout/pw-gift-cards.php:28
+msgid "Remaining balance is %s"
+msgstr "Resterend saldo is %s"
+
+#: templates/woocommerce/cart/cart-pw-gift-card.php:31
+msgid "Gift Card Total"
+msgstr "Kadobon Totaal"
+
+#: templates/woocommerce/cart/cart-pw-gift-card.php:33
+#: templates/woocommerce/checkout/pw-gift-cards.php:33
+msgid "[Remove]"
+msgstr "[Verwijder]"
+
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:8
+msgid "Click here to enter your gift card number"
+msgstr "Klik hier om het nummer van je Kadobon in te vullen."
+
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:13
+msgid "If you have a gift card number, please apply it below."
+msgstr "ALs je een kadobon hebt, vul hieronder het nummer in."
+
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:11
+msgid "Apply Gift Card"
+msgstr "Kadobon toepassen"
+
+#: templates/woocommerce/checkout/pw-gift-cards.php:25
+msgid "Gift card"
+msgstr "Kadobon"
+
+#: templates/woocommerce/emails/customer-pw-gift-card.php:84
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:7
+msgid "%s Gift Card"
+msgstr "%s Kadobon"
+
+#: templates/woocommerce/emails/customer-pw-gift-card.php:93
+#: templates/woocommerce/pw-gift-cards/balance.php:64
+msgid "Gift Card Number"
+msgstr "Kadobonnummer"
+
+#: templates/woocommerce/emails/customer-pw-gift-card.php:98
+msgid "Redeem"
+msgstr "Inwisselen"
+
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:8
+msgid "Amount: %s"
+msgstr "Bedrag: %s"
+
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:9
+msgid "Gift card number: %s"
+msgstr "Kadobonnummer:%s"
+
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:10
+msgid "Link: %s"
+msgstr "Link: %s"
+
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:14
+msgid "Message:"
+msgstr "Bericht:"
+
+#: templates/woocommerce/pw-gift-cards/balance.php:54
+msgid "Check Gift Card Balance"
+msgstr "Controleer het Kadobonsaldo"
+
+#: templates/woocommerce/pw-gift-cards/balance.php:60
+msgid "Expires"
+msgstr "Vervalt"
+
+#: templates/woocommerce/pw-gift-cards/balance.php:65
+msgid "Check Balance"
+msgstr "Check saldo"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:71
+msgid "Enter an email address for each recipient"
+msgstr "Voer het emailadres in, van elke ontvanger"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:72
+msgid "Separate multiple email addresses with a comma."
+msgstr ""
+"Scheid meerdere e-mailadressen met een komma.\n"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:77
+msgid "Your name"
+msgstr "Jouw naam"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:81
+msgid "(optional)"
+msgstr "(naar keuze)"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:82
+msgid "Add a message"
+msgstr "Bericht"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:83
+msgid "characters remaining"
+msgstr "tekens resterend"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:87
+msgid "Quantity"
+msgstr "Aantal"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:88
+msgid "1 to each recipient"
+msgstr "1 naar elke ontvanger"
+
+#. Plugin Name of the plugin/theme
+msgid "PW WooCommerce Gift Cards"
+msgstr "PW WooCommerce  Kadobonnen"
+
+#. Plugin URI of the plugin/theme
+msgid "http://www.pimwick.com"
+msgstr "http://www.pimwick.com"
+
+#. Description of the plugin/theme
+msgid "Sell gift cards in your WooCommerce store."
+msgstr "Verkoop kadobonnen in je Wocommerce winkel"
+
+#. Author of the plugin/theme
+msgid "Pimwick, LLC"
+msgstr "Pimwick, LLC"
+
+#. Author URI of the plugin/theme
+msgid "http://www.pimwick.com/"
+msgstr "http://www.pimwick.com/"

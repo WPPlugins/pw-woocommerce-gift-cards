@@ -20,11 +20,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 defined( 'ABSPATH' ) or exit;
 
+global $pw_gift_cards_admin;
+
 ?>
 <div id="pwgc-section-settings" class="pwgc-section">
     <form id="pwgc-save-settings-form" method="post">
         <?php
-            $settings = $pw_gift_cards->settings;
+            $settings = $pw_gift_cards_admin->settings;
             $settings[0]['title'] = '';
 
             WC_Admin_Settings::output_fields( $settings );

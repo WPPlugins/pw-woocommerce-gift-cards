@@ -1,0 +1,921 @@
+# Copyright (C) 2018 PW WooCommerce Gift Cards
+# This file is distributed under the same license as the PW WooCommerce Gift Cards package.
+msgid ""
+msgstr ""
+"Project-Id-Version: PW WooCommerce Gift Cards 1.28\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pw-gift-cards\n"
+"POT-Creation-Date: 2018-06-21 14:57:11+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2018-07-15 19:20+0000\n"
+"Last-Translator: Ella <ella@ellad2.com>\n"
+"Language-Team: Italian\n"
+"Language: it_IT\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Loco https://localise.biz/"
+
+#: admin/includes/class-pimwick-license.php:86
+msgid "License is %s"
+msgstr ""
+
+#: admin/includes/class-pimwick-license.php:94
+msgid "Error: "
+msgstr ""
+
+#: admin/includes/class-pimwick-license.php:102
+msgid "Error while validating license: "
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:50 admin/pw-gift-cards-admin.php:61
+#: admin/pw-gift-cards-admin.php:73 admin/pw-gift-cards-admin.php:74
+#: admin/pw-gift-cards-admin.php:92 admin/pw-gift-cards-admin.php:93
+#: admin/pw-gift-cards-admin.php:238 pw-gift-cards.php:77
+msgid "PW Gift Cards"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:51 admin/pw-gift-cards-admin.php:62
+#: admin/pw-gift-cards-admin.php:83
+msgid "Pimwick Plugins"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:84
+msgid "Our Plugins"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:132
+msgid "Adjustment amount? Can be positive or negative."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:133 admin/ui/sections/activity-records.php:20
+msgid "Note"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:160
+msgid "Wait"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:161
+msgid "Add"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:162
+msgid "Remove"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:163
+#: includes/class-wc-product-pw-gift-card.php:110
+msgid "Amount must be greater than zero."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:164
+msgid "Amount must be greater than minimum amount."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:165
+msgid "Amount must be less than maximum amount."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:166
+msgid "Error"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:184 admin/pw-gift-cards-admin.php:538
+#: pw-gift-cards.php:44 templates/woocommerce/cart/cart-pw-gift-card.php:25
+msgid "Gift Card"
+msgstr "Buono regalo"
+
+#: admin/pw-gift-cards-admin.php:295
+msgid "Could not locate product id %s"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:319
+msgid "Could not locate product using product_id "
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:405
+msgid "Created %s gift cards."
+msgstr "%s Buono regalo creato"
+
+#: admin/pw-gift-cards-admin.php:422
+msgid "Error: %s"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:428
+msgid "Imported"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:439
+msgid "Too many columns."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:450
+msgid "Gift card number already exists."
+msgstr "Numero buono regalo gia' esistente"
+
+#: admin/pw-gift-cards-admin.php:454
+msgid "Invalid gift card number: %s"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:462
+msgid "Invalid balance amount: %s"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:471
+msgid "Invalid expiration date: %s"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:493 admin/ui/sections/search-results.php:35
+msgid "None"
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:511
+msgid "Malformed request."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:524
+msgid "Settings saved."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:614
+msgid "Unable to find suitable slug for check balance page."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:624
+msgid "Gift Card Balance"
+msgstr "Saldo del buono regalo"
+
+#: admin/pw-gift-cards-admin.php:659
+msgid "Balance adjusted."
+msgstr ""
+
+#: admin/pw-gift-cards-admin.php:661
+msgid "Note added."
+msgstr ""
+
+#: admin/ui/activation.php:7
+msgid "Enter the license key that was sent to your email address."
+msgstr ""
+
+#: admin/ui/activation.php:10
+msgid "License Key"
+msgstr ""
+
+#: admin/ui/activation.php:11
+msgid "Activate"
+msgstr ""
+
+#: admin/ui/activation.php:13
+msgid "If you need assistance please contact <a href=\"mailto:%1$s\">%1$s</a>"
+msgstr ""
+
+#: admin/ui/footer.php:12
+msgid "Need help? Email %s"
+msgstr ""
+
+#: admin/ui/footer.php:14
+msgid ""
+"Please consider <%s>leaving a review on WordPress.org</a>. This really helps "
+"us out!"
+msgstr ""
+
+#: admin/ui/initial-setup.php:14
+msgid "Create a \"%s\" product to start selling Gift Cards."
+msgstr ""
+
+#: admin/ui/initial-setup.php:18
+msgid "Create the Gift Card product"
+msgstr "Crea un  buono regalo prodotto"
+
+#: admin/ui/initial-setup.php:27 admin/ui/initial-setup.php:46
+msgid "Success!"
+msgstr ""
+
+#: admin/ui/initial-setup.php:28
+msgid ""
+"The Gift Card product has been created. Click on the Products menu in the "
+"left to edit it."
+msgstr ""
+
+#: admin/ui/initial-setup.php:33
+msgid "Let your customers check their gift card balances."
+msgstr ""
+
+#: admin/ui/initial-setup.php:37
+msgid "Create the Check Gift Card Balance page."
+msgstr "Crea ub controllo del saldo del buono regalo"
+
+#: admin/ui/initial-setup.php:40
+msgid ""
+"Create a page with the <a href=\"https://support.wordpress.com/shortcodes/\" "
+"target=\"_blank\">shortcode</a>"
+msgstr ""
+
+#: admin/ui/initial-setup.php:47
+msgid ""
+"The check gift card balance page has been created. Click on the Pages menu "
+"in the left to edit it."
+msgstr ""
+
+#: admin/ui/order-gift-card-total.php:16
+msgid "PW Gift Card"
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:8
+msgid "No default"
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:70
+msgid "Gift card amounts"
+msgstr "Ammontare del buono regalo"
+
+#: admin/ui/product-data-panel-cards.php:74
+msgid ""
+"The available denominations that can be purchased. For example: %1$s25.00, "
+"%1$s50.00, %1$s100.00"
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:96
+msgid "Allow custom amounts"
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:98
+msgid "Allow the customer to specify the gift card amount when purchasing."
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:104
+msgid "Minimum amount"
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:110
+msgid ""
+"The minimum gift card amount that can be chosen by the customer. Required."
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:116
+msgid "Maximum amount"
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:122
+msgid ""
+"The maximum gift card amount that can be chosen by the customer. Required."
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:128
+msgid "Default amount"
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:131
+msgid ""
+"The amount that is pre-selected when a customer first views this product. "
+"They can choose another amount."
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:140
+msgid "Expires in X days"
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:143
+msgid ""
+"(optional) The number of days after the purchase date when the gift card "
+"will expire. If blank, the gift card will not expire."
+msgstr ""
+
+#: admin/ui/product-data-panel-cards.php:151
+msgid ""
+"In accordance with the <a href=\"%s\" target=\"_blank\">Credit CARD Act of "
+"2009</a>, US-based gift cards should not expire for at least 5 years (1,825 "
+"days)."
+msgstr ""
+
+#: admin/ui/section-buttons.php:11
+msgid "Balances"
+msgstr ""
+
+#: admin/ui/section-buttons.php:15
+msgid "Create Gift Cards"
+msgstr "Crea un buono regalo"
+
+#: admin/ui/section-buttons.php:19
+msgid "Import Card Numbers"
+msgstr ""
+
+#: admin/ui/section-buttons.php:23
+msgid "Settings"
+msgstr ""
+
+#: admin/ui/sections/activity-records.php:7
+#: includes/pw-gift-cards-redeeming.php:288
+#: includes/pw-gift-cards-shortcodes.php:41
+msgid "Card is inactive."
+msgstr ""
+
+#: admin/ui/sections/activity-records.php:13
+msgid "Hide"
+msgstr ""
+
+#: admin/ui/sections/activity-records.php:17
+msgid "Date"
+msgstr ""
+
+#: admin/ui/sections/activity-records.php:18
+msgid "Action"
+msgstr ""
+
+#: admin/ui/sections/activity-records.php:19
+msgid "User"
+msgstr ""
+
+#: admin/ui/sections/activity-records.php:21 pw-gift-cards.php:46
+#: templates/woocommerce/emails/customer-pw-gift-card.php:88
+msgid "Amount"
+msgstr ""
+
+#: admin/ui/sections/activity-records.php:22
+#: admin/ui/sections/import-results.php:27
+#: admin/ui/sections/search-results.php:15
+msgid "Balance"
+msgstr ""
+
+#: admin/ui/sections/activity-records.php:44
+msgid "Guest"
+msgstr ""
+
+#: admin/ui/sections/balances.php:32
+msgid "Active gift cards"
+msgstr "Buono regalo attivo"
+
+#: admin/ui/sections/balances.php:36
+msgid "Outstanding balances"
+msgstr ""
+
+#: admin/ui/sections/balances.php:41
+msgid "Gift card number or recipient email (leave blank for all)"
+msgstr ""
+
+#: admin/ui/sections/balances.php:42
+msgid "Search"
+msgstr ""
+
+#: admin/ui/sections/create.php:11
+msgid "Number of cards"
+msgstr ""
+
+#: admin/ui/sections/create.php:19
+msgid "Initial Balance"
+msgstr ""
+
+#: admin/ui/sections/create.php:27
+msgid "Note (optional)"
+msgstr ""
+
+#: admin/ui/sections/create.php:34
+msgid "Create"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:8
+msgid "THIS IS ONLY A PREVIEW"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:10
+msgid ""
+"No cards have been imported yet. If the results look good, click on the "
+"\"Import cards\" button below to actually create the gift cards."
+msgstr ""
+
+#: admin/ui/sections/import-results.php:13
+msgid "Email %s if you need assistance."
+msgstr ""
+
+#: admin/ui/sections/import-results.php:16
+msgid "Import cards"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:25
+msgid "Row"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:26
+#: admin/ui/sections/search-results.php:14
+msgid "Card Number"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:28
+#: admin/ui/sections/search-results.php:16
+msgid "Expiration Date"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:29
+msgid "Result"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:44
+msgid "OK"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:48
+msgid "ERROR: %s"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:62
+msgid "%s valid"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:67
+msgid "%s invalid"
+msgstr ""
+
+#: admin/ui/sections/import-results.php:72
+msgid "%s total records processed"
+msgstr ""
+
+#: admin/ui/sections/import.php:11
+msgid "Import CSV File"
+msgstr ""
+
+#: admin/ui/sections/import.php:15
+msgid "Upload CSV File"
+msgstr ""
+
+#: admin/ui/sections/import.php:19
+msgid "Instructions"
+msgstr ""
+
+#: admin/ui/sections/import.php:22
+msgid ""
+"Import a comma-separated value file (CSV) of existing gift card numbers. "
+"This is useful for importing physical gift cards sold to customers. You will "
+"see a preview of the results before anything is saved to the database."
+msgstr ""
+
+#: admin/ui/sections/import.php:25
+msgid "The CSV should NOT have a header and the columns must be in this order:"
+msgstr ""
+
+#: admin/ui/sections/import.php:28
+msgid "Gift Card Number, Balance, Expiration Date (optional)"
+msgstr ""
+
+#: admin/ui/sections/search-results.php:7
+msgid "No results"
+msgstr ""
+
+#: admin/ui/sections/search-results.php:8
+msgid "There are no gift cards found matching your search terms."
+msgstr ""
+
+#: admin/ui/sections/search-results.php:40
+msgid "View activity"
+msgstr ""
+
+#: admin/ui/sections/search-results.php:41
+msgid "Add a note"
+msgstr ""
+
+#: admin/ui/sections/search-results.php:42
+msgid "Adjust balance"
+msgstr ""
+
+#: admin/ui/sections/settings.php:15
+msgid "Save Settings"
+msgstr ""
+
+#: includes/class-pw-gift-card-activity.php:72
+msgid "Could not find activity record %d."
+msgstr ""
+
+#: includes/class-pw-gift-card-activity.php:84
+msgid "Invalid action value: "
+msgstr ""
+
+#: includes/class-pw-gift-card.php:48
+msgid "Card number does not exist."
+msgstr ""
+
+#: includes/class-pw-gift-card.php:51
+msgid "Enter a card number."
+msgstr ""
+
+#: includes/class-pw-gift-card.php:114
+msgid "Amount added should be greater than zero."
+msgstr ""
+
+#: includes/class-pw-gift-card.php:122
+msgid "Amount deducted should be less than zero."
+msgstr ""
+
+#: includes/class-pw-gift-card.php:131
+msgid "Unable to adjust balance, card is not active."
+msgstr ""
+
+#: includes/class-pw-gift-card.php:135
+msgid "Balance is currently %1$s, unable to adjust by %1$s"
+msgstr ""
+
+#: includes/class-pw-gift-card.php:202
+msgid "Card Number cannot be empty."
+msgstr ""
+
+#: includes/class-pw-gift-card.php:234
+msgid "Failed to generate a unique random card number after %d attempts. %s"
+msgstr ""
+
+#: includes/class-pw-gift-card.php:286
+msgid "Property %s does not exist on %s"
+msgstr ""
+
+#: includes/class-wc-product-pw-gift-card.php:89
+msgid "Select amount"
+msgstr ""
+
+#: includes/class-wc-product-pw-gift-card.php:123
+msgid "Amount already exists: "
+msgstr ""
+
+#: includes/class-wc-product-pw-gift-card.php:136
+msgid "Could not create variation."
+msgstr ""
+
+#: includes/class-wc-product-pw-gift-card.php:157
+msgid "Could not locate variation using variation_id "
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:13
+msgid "PW Gift Card Email"
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:14
+msgid "This email is sent to the recipients of a gift card."
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:16
+msgid "You were given a gift card"
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:17
+msgid "{sender} sent you a gift card"
+msgstr "{mittente} tu che invii il buono regalo"
+
+#: includes/emails/class-wc-email-pw-gift-card.php:175
+msgid "Invalid Email Notification"
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:177
+msgid ""
+"Enter the email address (or addresses, comma separated) that should get the "
+"gift card email notification when there is a problem sending to the "
+"recipient."
+msgstr ""
+"Inserire l'indirizzo e-mail (o gli indirizzi, separati da virgola) che "
+"dovrebbero ricevere la notifica via e-mail della carta regalo "
+
+#: includes/emails/class-wc-email-pw-gift-card.php:181
+msgid "Subject"
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:183
+msgid ""
+"This controls the email subject line. Leave blank to use the default subject:"
+" <code>%s</code>."
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:188
+msgid "Email Heading"
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:190
+msgid ""
+"This controls the main heading contained within the email notification. "
+"Leave blank to use the default heading: <code>%s</code>."
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:195
+msgid "Email type"
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:197
+msgid "Choose which format of email to send."
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:201
+msgid "Plain text"
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:202
+msgid "HTML"
+msgstr ""
+
+#: includes/emails/class-wc-email-pw-gift-card.php:203
+msgid "Multipart"
+msgstr ""
+
+#: includes/pw-gift-cards-purchasing.php:44
+msgid "Choose an amount"
+msgstr "Scegli l'importo"
+
+#: includes/pw-gift-cards-purchasing.php:112
+msgid "The minimum amount is %s."
+msgstr ""
+
+#: includes/pw-gift-cards-purchasing.php:117
+msgid "The maximum amount is %s."
+msgstr ""
+
+#: includes/pw-gift-cards-purchasing.php:222
+msgid "Order %s purchased by %s %s"
+msgstr ""
+
+#: includes/pw-gift-cards-purchasing.php:245
+msgid "Unable to retrieve variation "
+msgstr ""
+
+#: includes/pw-gift-cards-purchasing.php:334
+msgid " (inactive)"
+msgstr ""
+
+#: includes/pw-gift-cards-redeeming.php:174
+msgid "Gift card:"
+msgid_plural "Gift cards:"
+msgstr[0] "Buono regalo :"
+msgstr[1] "Buoni regalo :"
+
+#: includes/pw-gift-cards-redeeming.php:229
+msgid "Shipping via %s"
+msgstr ""
+
+#: includes/pw-gift-cards-redeeming.php:246 pw-gift-cards.php:195
+msgid "Gift card applied."
+msgstr "Buono regalo applicato"
+
+#: includes/pw-gift-cards-redeeming.php:261
+msgid "Gift card removed."
+msgstr "Buono regalo rimosso"
+
+#: includes/pw-gift-cards-redeeming.php:285
+msgid "This gift card has a zero balance."
+msgstr ""
+
+#: pw-gift-cards.php:29
+msgid "Gift Card Amount"
+msgstr "Ammontare del buono regalo"
+
+#: pw-gift-cards.php:41
+msgid "Other amount"
+msgstr ""
+
+#: pw-gift-cards.php:48
+msgid "To"
+msgstr ""
+
+#: pw-gift-cards.php:50
+msgid "From"
+msgstr "Da"
+
+#: pw-gift-cards.php:52
+msgid "Message"
+msgstr "Messaggio"
+
+#: pw-gift-cards.php:83
+msgid "Auto Complete Orders"
+msgstr ""
+
+#: pw-gift-cards.php:84
+msgid ""
+"When an order only contains gift cards, automatically mark the order as "
+"Complete to send the gift cards immediately."
+msgstr ""
+
+#: pw-gift-cards.php:90
+msgid "Use the WooCommerce Transactional Email System"
+msgstr ""
+
+#: pw-gift-cards.php:91
+msgid ""
+"Enabled by default. If you are not receiving your gift card emails, try "
+"disabling this setting."
+msgstr ""
+
+#: pw-gift-cards.php:97
+msgid "Format Prices"
+msgstr ""
+
+#: pw-gift-cards.php:98
+msgid ""
+"For fixed gift card amounts, format the price with the system currency "
+"symbol. This is enabled by default. If you are having trouble with currency "
+"switchers, disable this setting. Note: You must remove and re-add your fixed "
+"gift card amounts if you change this setting."
+msgstr ""
+
+#: pw-gift-cards.php:104
+msgid "Redeem Location - Cart"
+msgstr ""
+
+#: pw-gift-cards.php:105
+msgid "Specifies where the \"Apply Gift Card\" box appears on the Cart page."
+msgstr ""
+
+#: pw-gift-cards.php:113
+msgid "Above the \"Proceed to Checkout\" button."
+msgstr ""
+
+#: pw-gift-cards.php:114 pw-gift-cards.php:128
+msgid "Below the \"Apply Coupon\" area."
+msgstr ""
+
+#: pw-gift-cards.php:118
+msgid "Redeem Location - Checkout"
+msgstr ""
+
+#: pw-gift-cards.php:119
+msgid ""
+"Specifies where the \"Apply Gift Card\" box appears on the Checkout page."
+msgstr ""
+
+#: pw-gift-cards.php:127
+msgid "Below the \"Payment Methods\" area."
+msgstr ""
+
+#: pw-gift-cards.php:132
+msgid "Use Font Awesome Icon"
+msgstr ""
+
+#: pw-gift-cards.php:133
+msgid ""
+"On the customer facing \"Check Balance\" page, show a gift card icon from "
+"the <a href=\"https://fontawesome.com/\" target=\"_blank\">Font Awesome</a> "
+"library."
+msgstr ""
+
+#: pw-gift-cards.php:213
+msgid "Required"
+msgstr ""
+
+#: pw-gift-cards.php:214
+msgid "Minimum amount is %s"
+msgstr ""
+
+#: pw-gift-cards.php:215
+msgid "Maximum amount is %s"
+msgstr ""
+
+#: pw-gift-cards.php:308
+msgid "%s requires WooCommerce version %s or later."
+msgstr ""
+
+#: templates/woocommerce/cart/apply-gift-card-after-cart-contents.php:16
+msgid "Gift Card:"
+msgstr "Buono regalo :"
+
+#: templates/woocommerce/cart/apply-gift-card-after-cart-contents.php:17
+#: templates/woocommerce/cart/apply-gift-card.php:28
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:16
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:10
+msgid "Gift card number"
+msgstr "Numero del buono regalo"
+
+#: templates/woocommerce/cart/apply-gift-card-after-cart-contents.php:18
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:20
+msgid "Apply gift card"
+msgstr "Usa buono regalo"
+
+#: templates/woocommerce/cart/apply-gift-card-after-cart-contents.php:18
+#: templates/woocommerce/cart/apply-gift-card.php:29
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:20
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:11
+msgid "Please wait..."
+msgstr ""
+
+#: templates/woocommerce/cart/apply-gift-card.php:26
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:8
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:8
+msgid "Have a gift card?"
+msgstr "Possiedi un buono regalo?"
+
+#: templates/woocommerce/cart/apply-gift-card.php:29
+msgid "Apply"
+msgstr ""
+
+#: templates/woocommerce/cart/cart-pw-gift-card.php:28
+#: templates/woocommerce/checkout/pw-gift-cards.php:28
+msgid "Remaining balance is %s"
+msgstr ""
+
+#: templates/woocommerce/cart/cart-pw-gift-card.php:31
+msgid "Gift Card Total"
+msgstr "Totale del buono regalo"
+
+#: templates/woocommerce/cart/cart-pw-gift-card.php:33
+#: templates/woocommerce/checkout/pw-gift-cards.php:33
+msgid "[Remove]"
+msgstr ""
+
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:8
+msgid "Click here to enter your gift card number"
+msgstr "Clicca qui per confermare il numero del buono regalo"
+
+#: templates/woocommerce/checkout/coupon-area-pw-gift-card.php:13
+msgid "If you have a gift card number, please apply it below."
+msgstr ""
+
+#: templates/woocommerce/checkout/payment-method-pw-gift-card.php:11
+msgid "Apply Gift Card"
+msgstr "Usa buono regalo"
+
+#: templates/woocommerce/checkout/pw-gift-cards.php:25
+msgid "Gift card"
+msgstr "Buono regalo"
+
+#: templates/woocommerce/emails/customer-pw-gift-card.php:84
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:7
+msgid "%s Gift Card"
+msgstr ""
+
+#: templates/woocommerce/emails/customer-pw-gift-card.php:93
+#: templates/woocommerce/pw-gift-cards/balance.php:64
+msgid "Gift Card Number"
+msgstr "Numero del buono regalo"
+
+#: templates/woocommerce/emails/customer-pw-gift-card.php:98
+msgid "Redeem"
+msgstr ""
+
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:8
+msgid "Amount: %s"
+msgstr ""
+
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:9
+msgid "Gift card number: %s"
+msgstr "Nuomero buono regalo: %s"
+
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:10
+msgid "Link: %s"
+msgstr ""
+
+#: templates/woocommerce/emails/plain/customer-pw-gift-card.php:14
+msgid "Message:"
+msgstr "Messaggio"
+
+#: templates/woocommerce/pw-gift-cards/balance.php:54
+msgid "Check Gift Card Balance"
+msgstr "Controlla il saldo del buono regalo"
+
+#: templates/woocommerce/pw-gift-cards/balance.php:60
+msgid "Expires"
+msgstr ""
+
+#: templates/woocommerce/pw-gift-cards/balance.php:65
+msgid "Check Balance"
+msgstr "Controlla il saldo"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:71
+msgid "Enter an email address for each recipient"
+msgstr "Immetti un indirizzo e mail per ogni destinatario"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:72
+msgid "Separate multiple email addresses with a comma."
+msgstr "Separa più indirizzi e-mail con una virgola."
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:77
+msgid "Your name"
+msgstr "il tuo nome"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:81
+msgid "(optional)"
+msgstr "(opzionale)"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:82
+msgid "Add a message"
+msgstr "Aggiungi messaggio"
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:83
+msgid "characters remaining"
+msgstr "massimo caratteri."
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:87
+msgid "Quantity"
+msgstr ""
+
+#: templates/woocommerce/single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php:88
+msgid "1 to each recipient"
+msgstr "1 ogni destinatario"
+
+#. Plugin Name of the plugin/theme
+msgid "PW WooCommerce Gift Cards"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid "http://www.pimwick.com"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid "Sell gift cards in your WooCommerce store."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "Pimwick, LLC"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "http://www.pimwick.com/"
+msgstr ""

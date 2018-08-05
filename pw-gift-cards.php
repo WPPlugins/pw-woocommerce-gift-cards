@@ -3,13 +3,13 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.20
+ * Version: 1.21
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
  * Text Domain: pw-woocommerce-gift-cards
  * Domain Path: /languages
  * WC requires at least: 3.2.0
- * WC tested up to: 3.4.3
+ * WC tested up to: 3.4.4
 */
 
 /*
@@ -29,7 +29,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.20' );
+define( 'PWGC_VERSION', '1.21' );
 
 defined( 'ABSPATH' ) or exit;
 
@@ -44,8 +44,6 @@ pimwick_define( 'PWGC_PRODUCT_NAME', 'PW WooCommerce Gift Cards' );
 pimwick_define( 'PWGC_PRODUCT_TYPE_SLUG', 'pw-gift-card' );
 pimwick_define( 'PWGC_PRODUCT_TYPE_NAME', 'PW Gift Card' );
 pimwick_define( 'PWGC_SESSION_KEY', 'pw-gift-card-data' );
-pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_NAME', __( 'Gift Card Amount', 'pw-woocommerce-gift-cards' ) );
-pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_SLUG', sanitize_title( PWGC_DENOMINATION_ATTRIBUTE_NAME ) );
 pimwick_define( 'PWGC_WC_VERSION_MINIMUM', '3.2.0' );
 pimwick_define( 'PWGC_FONT_AWESOME_VERSION', '5.0.10' );
 pimwick_define( 'PWGC_PURCHASE_TAX_STATUS', 'none' ); // No tax when purchasing a gift card. Taxed when used.
@@ -57,15 +55,10 @@ pimwick_define( 'PWGC_RANDOM_CARD_NUMBER_SECTIONS', '4' );
 pimwick_define( 'PWGC_RANDOM_CARD_NUMBER_SECTION_LENGTH', '4' );
 pimwick_define( 'PWGC_RANDOM_CARD_NUMBER_CHARSET', 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789' );
 pimwick_define( 'PWGC_GIFT_CARD_NUMBER_META_KEY', 'pw_gift_card_number' );
-pimwick_define( 'PWGC_GIFT_CARD_NUMBER_META_DISPLAY_NAME', __( 'Gift Card', 'pw-woocommerce-gift-cards' ) );
 pimwick_define( 'PWGC_AMOUNT_META_KEY', 'pw_gift_card_amount' );
-pimwick_define( 'PWGC_AMOUNT_META_DISPLAY_NAME', __( 'Amount', 'pw-woocommerce-gift-cards' ) );
 pimwick_define( 'PWGC_TO_META_KEY', 'pw_gift_card_to' );
-pimwick_define( 'PWGC_TO_META_DISPLAY_NAME', __( 'To', 'pw-woocommerce-gift-cards' ) );
 pimwick_define( 'PWGC_FROM_META_KEY', 'pw_gift_card_from' );
-pimwick_define( 'PWGC_FROM_META_DISPLAY_NAME', __( 'From', 'pw-woocommerce-gift-cards' ) );
 pimwick_define( 'PWGC_MESSAGE_META_KEY', 'pw_gift_card_message' );
-pimwick_define( 'PWGC_MESSAGE_META_DISPLAY_NAME', __( 'Message', 'pw-woocommerce-gift-cards' ) );
 pimwick_define( 'PWGC_GIFT_CARD_NOTIFICATIONS_META_KEY', '_pw_gift_cards_notifications' );
 
 if ( ! class_exists( 'PW_Gift_Cards' ) ) :
@@ -73,80 +66,9 @@ if ( ! class_exists( 'PW_Gift_Cards' ) ) :
 final class PW_Gift_Cards {
 
     public $gift_card_meta;
-    public $settings;
 
     function __construct() {
         global $wpdb;
-
-        $this->gift_card_meta = array(
-            PWGC_DENOMINATION_ATTRIBUTE_SLUG        => PWGC_DENOMINATION_ATTRIBUTE_NAME,
-            PWGC_AMOUNT_META_KEY                    => PWGC_AMOUNT_META_DISPLAY_NAME,
-            PWGC_TO_META_KEY                        => PWGC_TO_META_DISPLAY_NAME,
-            PWGC_FROM_META_KEY                      => PWGC_FROM_META_DISPLAY_NAME,
-            PWGC_MESSAGE_META_KEY                   => PWGC_MESSAGE_META_DISPLAY_NAME,
-        );
-
-        $this->settings = array(
-            array(
-                'title' => __( 'PW Gift Cards', 'pw-woocommerce-gift-cards' ),
-                'type'  => 'title',
-                'desc'  => '',
-                'id'    => 'pw_gift_cards_options',
-            ),
-            array(
-                'title'   => __( 'Auto Complete Orders', 'pw-woocommerce-gift-cards' ),
-                'desc'    => __( 'When an order only contains gift cards, automatically mark the order as Complete to send the gift cards immediately.', 'pw-woocommerce-gift-cards' ),
-                'id'      => 'pwgc_autocomplete_gift_card_orders',
-                'default' => 'yes',
-                'type'    => 'checkbox',
-            ),
-            array(
-                'title'   => __( 'Use the WooCommerce Transactional Email System', 'pw-woocommerce-gift-cards' ),
-                'desc'    => __( 'Enabled by default. If you are not receiving your gift card emails, try disabling this setting.', 'pw-woocommerce-gift-cards' ),
-                'id'      => 'pwgc_use_wc_transactional_emails',
-                'default' => 'yes',
-                'type'    => 'checkbox',
-            ),
-            array(
-                'title'   => __( 'Format Prices', 'pw-woocommerce-gift-cards' ),
-                'desc'    => __( 'For fixed gift card amounts, format the price with the system currency symbol. This is enabled by default. If you are having trouble with currency switchers, disable this setting. Note: You must remove and re-add your fixed gift card amounts if you change this setting.', 'pw-woocommerce-gift-cards' ),
-                'id'      => 'pwgc_format_prices',
-                'default' => 'yes',
-                'type'    => 'checkbox',
-            ),
-            array(
-                'title'    => __( 'Redeem Location - Cart', 'pw-woocommerce-gift-cards' ),
-                'desc'     => __( 'Specifies where the "Apply Gift Card" box appears on the Cart page.', 'pw-woocommerce-gift-cards' ),
-                'id'       => 'pwgc_redeem_cart_location',
-                'default'  => 'proceed_to_checkout',
-                'type'     => 'select',
-                'class'    => 'wc-enhanced-select',
-                'css'      => 'min-width: 350px;',
-                'desc_tip' => true,
-                'options'  => array(
-                    'proceed_to_checkout' => __( 'Above the "Proceed to Checkout" button.', 'pw-woocommerce-gift-cards' ),
-                    'after_cart_contents' => __( 'Below the "Apply Coupon" area.', 'pw-woocommerce-gift-cards' ),
-                ),
-            ),
-            array(
-                'title'    => __( 'Redeem Location - Checkout', 'pw-woocommerce-gift-cards' ),
-                'desc'     => __( 'Specifies where the "Apply Gift Card" box appears on the Checkout page.', 'pw-woocommerce-gift-cards' ),
-                'id'       => 'pwgc_redeem_checkout_location',
-                'default'  => 'review_order_before_submit',
-                'type'     => 'select',
-                'class'    => 'wc-enhanced-select',
-                'css'      => 'min-width: 350px;',
-                'desc_tip' => true,
-                'options'  => array(
-                    'review_order_before_submit' => __( 'Below the "Payment Methods" area.', 'pw-woocommerce-gift-cards' ),
-                    'before_checkout_form' => __( 'Below the "Apply Coupon" area.', 'pw-woocommerce-gift-cards' ),
-                ),
-            ),
-            array(
-                'type'  => 'sectionend',
-                'id'    => 'pw_gift_cards_options',
-            ),
-        );
 
         $wpdb->pimwick_gift_card = $wpdb->prefix . 'pimwick_gift_card';
         $wpdb->pimwick_gift_card_activity = $wpdb->prefix . 'pimwick_gift_card_activity';
@@ -171,6 +93,22 @@ final class PW_Gift_Cards {
             add_action( 'admin_notices', array( $this, 'woocommerce_version_error' ) );
             return;
         }
+
+        pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_NAME', __( 'Gift Card Amount', 'pw-woocommerce-gift-cards' ) );
+        pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_SLUG', sanitize_title( PWGC_DENOMINATION_ATTRIBUTE_NAME ) );
+        pimwick_define( 'PWGC_GIFT_CARD_NUMBER_META_DISPLAY_NAME', __( 'Gift Card', 'pw-woocommerce-gift-cards' ) );
+        pimwick_define( 'PWGC_AMOUNT_META_DISPLAY_NAME', __( 'Amount', 'pw-woocommerce-gift-cards' ) );
+        pimwick_define( 'PWGC_TO_META_DISPLAY_NAME', __( 'To', 'pw-woocommerce-gift-cards' ) );
+        pimwick_define( 'PWGC_FROM_META_DISPLAY_NAME', __( 'From', 'pw-woocommerce-gift-cards' ) );
+        pimwick_define( 'PWGC_MESSAGE_META_DISPLAY_NAME', __( 'Message', 'pw-woocommerce-gift-cards' ) );
+
+        $this->gift_card_meta = array(
+            PWGC_DENOMINATION_ATTRIBUTE_SLUG        => PWGC_DENOMINATION_ATTRIBUTE_NAME,
+            PWGC_AMOUNT_META_KEY                    => PWGC_AMOUNT_META_DISPLAY_NAME,
+            PWGC_TO_META_KEY                        => PWGC_TO_META_DISPLAY_NAME,
+            PWGC_FROM_META_KEY                      => PWGC_FROM_META_DISPLAY_NAME,
+            PWGC_MESSAGE_META_KEY                   => PWGC_MESSAGE_META_DISPLAY_NAME,
+        );
 
         require_once( 'includes/pw-gift-cards-email-manager.php' );
         require_once( 'includes/pw-gift-cards-purchasing.php' );

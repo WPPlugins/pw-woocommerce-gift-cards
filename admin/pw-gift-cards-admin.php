@@ -24,8 +24,72 @@ if ( ! class_exists( 'PW_Gift_Cards_Admin' ) ) :
 
 final class PW_Gift_Cards_Admin {
 
+    public $settings;
+
     function __construct() {
         global $pw_gift_cards;
+
+        $this->settings = array(
+            array(
+                'title' => __( 'PW Gift Cards', 'pw-woocommerce-gift-cards' ),
+                'type'  => 'title',
+                'desc'  => '',
+                'id'    => 'pw_gift_cards_options',
+            ),
+            array(
+                'title'   => __( 'Auto Complete Orders', 'pw-woocommerce-gift-cards' ),
+                'desc'    => __( 'When an order only contains gift cards, automatically mark the order as Complete to send the gift cards immediately.', 'pw-woocommerce-gift-cards' ),
+                'id'      => 'pwgc_autocomplete_gift_card_orders',
+                'default' => 'yes',
+                'type'    => 'checkbox',
+            ),
+            array(
+                'title'   => __( 'Use the WooCommerce Transactional Email System', 'pw-woocommerce-gift-cards' ),
+                'desc'    => __( 'Enabled by default. If you are not receiving your gift card emails, try disabling this setting.', 'pw-woocommerce-gift-cards' ),
+                'id'      => 'pwgc_use_wc_transactional_emails',
+                'default' => 'yes',
+                'type'    => 'checkbox',
+            ),
+            array(
+                'title'   => __( 'Format Prices', 'pw-woocommerce-gift-cards' ),
+                'desc'    => __( 'For fixed gift card amounts, format the price with the system currency symbol. This is enabled by default. If you are having trouble with currency switchers, disable this setting. Note: You must remove and re-add your fixed gift card amounts if you change this setting.', 'pw-woocommerce-gift-cards' ),
+                'id'      => 'pwgc_format_prices',
+                'default' => 'yes',
+                'type'    => 'checkbox',
+            ),
+            array(
+                'title'    => __( 'Redeem Location - Cart', 'pw-woocommerce-gift-cards' ),
+                'desc'     => __( 'Specifies where the "Apply Gift Card" box appears on the Cart page.', 'pw-woocommerce-gift-cards' ),
+                'id'       => 'pwgc_redeem_cart_location',
+                'default'  => 'proceed_to_checkout',
+                'type'     => 'select',
+                'class'    => 'wc-enhanced-select',
+                'css'      => 'min-width: 350px;',
+                'desc_tip' => true,
+                'options'  => array(
+                    'proceed_to_checkout' => __( 'Above the "Proceed to Checkout" button.', 'pw-woocommerce-gift-cards' ),
+                    'after_cart_contents' => __( 'Below the "Apply Coupon" area.', 'pw-woocommerce-gift-cards' ),
+                ),
+            ),
+            array(
+                'title'    => __( 'Redeem Location - Checkout', 'pw-woocommerce-gift-cards' ),
+                'desc'     => __( 'Specifies where the "Apply Gift Card" box appears on the Checkout page.', 'pw-woocommerce-gift-cards' ),
+                'id'       => 'pwgc_redeem_checkout_location',
+                'default'  => 'review_order_before_submit',
+                'type'     => 'select',
+                'class'    => 'wc-enhanced-select',
+                'css'      => 'min-width: 350px;',
+                'desc_tip' => true,
+                'options'  => array(
+                    'review_order_before_submit' => __( 'Below the "Payment Methods" area.', 'pw-woocommerce-gift-cards' ),
+                    'before_checkout_form' => __( 'Below the "Apply Coupon" area.', 'pw-woocommerce-gift-cards' ),
+                ),
+            ),
+            array(
+                'type'  => 'sectionend',
+                'id'    => 'pw_gift_cards_options',
+            ),
+        );
 
         add_action( 'admin_menu', array( $this, 'admin_menu' ) );
         add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
@@ -200,10 +264,8 @@ final class PW_Gift_Cards_Admin {
     }
 
     function woocommerce_get_settings_products( $settings, $current_section ) {
-        global $pw_gift_cards;
-
         if ( 'pw_gift_cards' === $current_section ) {
-            $settings = $pw_gift_cards->settings;
+            $settings = $this->settings;
         }
 
         return $settings;
@@ -313,14 +375,12 @@ final class PW_Gift_Cards_Admin {
     }
 
     function ajax_save_settings() {
-        global $pw_gift_cards;
-
         check_ajax_referer( 'pw-gift-cards-save-settings', 'security' );
 
         $form = array();
         parse_str( $_REQUEST['form'], $form );
 
-        WC_Admin_Settings::save_fields( $pw_gift_cards->settings, $form );
+        WC_Admin_Settings::save_fields( $this->settings, $form );
 
         $html = '<span style="color: blue;">' . __( 'Settings saved.', 'pw-woocommerce-gift-cards' ) . '</span>';
 

@@ -5,7 +5,7 @@ Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.20
+Stable tag: 1.21
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,9 @@ Compatible with WooCommerce 3.0 and higher.
 5. **Gift Card Admin** See your gift card liability at a glance. View details about individual cards.
 
 == Changelog ==
+
+= 1.20 =
+* Fixed an issue preventing the translation of the To/From/Message fields. Added DE language translation. Fixed issue with non-logged in users redeeming gift cards automatically from the email link.
 
 = 1.20 =
 * Fixed an issue with recurring subscription total from the WooCommerce Subscriptions plugin.
@@ -117,6 +120,9 @@ Compatible with WooCommerce 3.0 and higher.
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.20 =
+* Fixed an issue preventing the translation of the To/From/Message fields. Added DE language translation. Fixed issue with non-logged in users redeeming gift cards automatically from the email link.
 
 = 1.20 =
 * Fixed an issue with recurring subscription total from the WooCommerce Subscriptions plugin.

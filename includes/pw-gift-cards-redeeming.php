@@ -301,6 +301,10 @@ final class PW_Gift_Cards_Redeeming {
                         $session_data['gift_cards'] = array();
                     }
 
+                    if ( ! WC()->session->has_session() ) {
+                        WC()->session->set_customer_session_cookie( true );
+                    }
+
                     $session_data['gift_cards'][ $card_number ] = 0; // This will get calculated in woocommerce_after_calculate_totals()
                     WC()->session->set( PWGC_SESSION_KEY, $session_data );
                     return true;
