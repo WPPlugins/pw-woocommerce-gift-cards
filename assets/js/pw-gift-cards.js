@@ -45,6 +45,26 @@ jQuery(function() {
         pwgc_toggle_quantity();
     });
 
+    jQuery('.variations_form').on( 'submit', function(e) {
+        if (jQuery('#pwgc-to').length) {
+            var recipients = jQuery('#pwgc-to').val().split(/[ ,]+/);
+            var badRecipients = [];
+
+            for (var i = 0; i < recipients.length; i++) {
+                if (!pwgc_is_email(recipients[i])) {
+                    badRecipients.push(recipients[i]);
+                }
+            }
+
+            if (badRecipients.length) {
+                if (!confirm(pwgc.i18n.invalid_recipient_error + '\n\n' + badRecipients.join('\n'))) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        }
+    });
+
     jQuery('.show-pw-gift-card').off('click').on('click', function(e) {
         jQuery('.checkout_pw_gift_card').slideToggle(400, function() {
             jQuery('.checkout_pw_gift_card').find(':input:eq(0)').focus();
@@ -69,6 +89,11 @@ jQuery(function() {
         }
     });
 });
+
+function pwgc_is_email(email) {
+    var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+    return regex.test(email);
+}
 
 function pwgc_toggle_quantity() {
     var recipients = jQuery('#pwgc-to').val().split(/[ ,]+/);

@@ -5,7 +5,7 @@ Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.21
+Stable tag: 1.22
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,10 @@ Compatible with WooCommerce 3.0 and higher.
 
 == Changelog ==
 
-= 1.20 =
+= 1.22 =
+* Added email address validation to the "To" field when purchasing a gift card.
+
+= 1.21 =
 * Fixed an issue preventing the translation of the To/From/Message fields. Added DE language translation. Fixed issue with non-logged in users redeeming gift cards automatically from the email link.
 
 = 1.20 =
@@ -121,7 +124,10 @@ Compatible with WooCommerce 3.0 and higher.
 
 == Upgrade Notice ==
 
-= 1.20 =
+= 1.22 =
+* Added email address validation to the "To" field when purchasing a gift card.
+
+= 1.21 =
 * Fixed an issue preventing the translation of the To/From/Message fields. Added DE language translation. Fixed issue with non-logged in users redeeming gift cards automatically from the email link.
 
 = 1.20 =

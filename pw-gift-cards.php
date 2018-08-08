@@ -3,7 +3,7 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.21
+ * Version: 1.22
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
  * Text Domain: pw-woocommerce-gift-cards
@@ -29,7 +29,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.21' );
+define( 'PWGC_VERSION', '1.22' );
 
 defined( 'ABSPATH' ) or exit;
 
@@ -156,6 +156,7 @@ final class PW_Gift_Cards {
                 'custom_amount_required_error' => __( 'Required', 'pw-woocommerce-gift-cards' ),
                 'min_amount_error'          => sprintf( __( 'Minimum amount is %s', 'pw-woocommerce-gift-cards' ), get_woocommerce_currency_symbol() ),
                 'max_amount_error'          => sprintf( __( 'Maximum amount is %s', 'pw-woocommerce-gift-cards' ), get_woocommerce_currency_symbol() ),
+                'invalid_recipient_error'   => __( 'The "To" field should only contain email addresses. The following recipients do not look like valid email addresses, are you sure you want to continue?', 'pw-woocommerce-gift-cards' ),
             ),
             'nonces' => array(
                 'check_balance'             => wp_create_nonce( 'pw-gift-cards-check-balance' ),
