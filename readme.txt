@@ -5,7 +5,7 @@ Tags: woocommerce, gift cards, gift certificates, pimwick
 Requires at least: 4.5
 Tested up to: 4.9
 Requires PHP: 5.6
-Stable tag: 1.22
+Stable tag: 1.23
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,7 @@ Gift Cards are convenient and increase sales organically. the WooCommerce Gift C
 > * **Set Custom Amounts** - Allow customers to specify the amount. You can set a minimum and a maximum amount.
 > * **Specify a Default Amount** - Choose an amount that will be pre-selected when purchasing a gift card.
 > * **Customer-facing Balance Page** - A shortcode to let customers check their gift card balances.
+> * **Adding funds to existing gift card** - Customers can add funds to existing gift cards from the Check Balance page.
 > * **Expiration Dates** - Automatically set an expiration date based on the purchase date.
 > * **Balance Adjustments** - Perform balance adjustments in the admin area.
 > * **Sell Physical Gift Cards** - Import existing gift card numbers and balances.
@@ -55,6 +56,9 @@ Compatible with WooCommerce 3.0 and higher.
 5. **Gift Card Admin** See your gift card liability at a glance. View details about individual cards.
 
 == Changelog ==
+
+= 1.23 =
+* Fixed issue with custom translations.
 
 = 1.22 =
 * Added email address validation to the "To" field when purchasing a gift card.
@@ -123,6 +127,9 @@ Compatible with WooCommerce 3.0 and higher.
 * Initial version.
 
 == Upgrade Notice ==
+
+= 1.23 =
+* Fixed issue with custom translations.
 
 = 1.22 =
 * Added email address validation to the "To" field when purchasing a gift card.

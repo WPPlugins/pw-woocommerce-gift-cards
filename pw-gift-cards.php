@@ -3,7 +3,7 @@
  * Plugin Name: PW WooCommerce Gift Cards
  * Plugin URI: http://www.pimwick.com
  * Description: Sell gift cards in your WooCommerce store.
- * Version: 1.22
+ * Version: 1.23
  * Author: Pimwick, LLC
  * Author URI: http://www.pimwick.com/
  * Text Domain: pw-woocommerce-gift-cards
@@ -29,7 +29,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
-define( 'PWGC_VERSION', '1.22' );
+define( 'PWGC_VERSION', '1.23' );
 
 defined( 'ABSPATH' ) or exit;
 
@@ -95,7 +95,7 @@ final class PW_Gift_Cards {
         }
 
         pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_NAME', __( 'Gift Card Amount', 'pw-woocommerce-gift-cards' ) );
-        pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_SLUG', sanitize_title( PWGC_DENOMINATION_ATTRIBUTE_NAME ) );
+        pimwick_define( 'PWGC_DENOMINATION_ATTRIBUTE_SLUG', esc_attr( sanitize_title( PWGC_DENOMINATION_ATTRIBUTE_NAME ) ) );
         pimwick_define( 'PWGC_GIFT_CARD_NUMBER_META_DISPLAY_NAME', __( 'Gift Card', 'pw-woocommerce-gift-cards' ) );
         pimwick_define( 'PWGC_AMOUNT_META_DISPLAY_NAME', __( 'Amount', 'pw-woocommerce-gift-cards' ) );
         pimwick_define( 'PWGC_TO_META_DISPLAY_NAME', __( 'To', 'pw-woocommerce-gift-cards' ) );
