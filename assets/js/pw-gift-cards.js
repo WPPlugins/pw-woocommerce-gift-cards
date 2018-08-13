@@ -10,7 +10,7 @@ jQuery(function() {
     });
     pwgc_message_characters_remaining();
 
-    jQuery('#' + pwgc.denomination_attribute_slug).on('change', function() {
+    jQuery(document.getElementById(pwgc.denomination_attribute_slug)).on('change', function() {
         if (jQuery(this).val()) {
             jQuery('#pwgc-purchase-container').show();
         } else {
