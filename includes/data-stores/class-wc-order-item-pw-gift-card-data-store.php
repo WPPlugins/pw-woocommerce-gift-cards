@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -46,7 +46,7 @@ class WC_Order_Item_PW_Gift_Card_Data_Store extends Abstract_WC_Order_Item_Type_
     public function save_item_data( &$item ) {
         $id          = $item->get_id();
         $save_values = array(
-            'card_number'   => $item->get_card_number( 'edit' ),
+            'card_number'   => addslashes( $item->get_card_number( 'edit' ) ),
             'amount'        => $item->get_amount( 'edit' ),
         );
         foreach ( $save_values as $key => $value ) {

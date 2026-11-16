@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -36,14 +36,26 @@ if ( isset( $session_data['gift_cards'] ) ) {
     foreach ( $session_data['gift_cards'] as $card_number => $discount_amount ) {
         $pw_gift_card = new PW_Gift_Card( $card_number );
         if ( $pw_gift_card->get_id() ) {
-            $balance = wc_price( $pw_gift_card->get_balance() - $discount_amount );
+            $balance = apply_filters( 'pwgc_to_current_currency', $pw_gift_card->get_balance() );
+            $balance -= $discount_amount;
+
             ?>
             <tr class="cart-discount coupon-<?php echo esc_attr( sanitize_title( $card_number ) ); ?>">
                 <th>
                     <?php _e( 'Gift card', 'pw-woocommerce-gift-cards' ); ?>
                     <div class="pwgc-checkout-subtitle">
                         <?php echo $pw_gift_card->get_number(); ?><br />
-                        <?php echo sprintf( __( 'Remaining balance is %s', 'pw-woocommerce-gift-cards' ), $balance ); ?>
+                        <?php echo sprintf( __( 'Remaining balance is %s', 'pw-woocommerce-gift-cards' ), wc_price( $balance ) ); ?>
+                        <?php
+                            if ( $pw_gift_card->has_expired() ) {
+                                ?>
+                                <br />
+                                <span style="color: red; font-weight: 600;">
+                                    <?php _e( 'Expired', 'pw-woocommerce-gift-cards' ); ?>
+                                </span>
+                                <?php
+                            }
+                        ?>
                     </div>
                 </th>
                 <td>

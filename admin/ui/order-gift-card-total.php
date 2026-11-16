@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -20,6 +20,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 defined( 'ABSPATH' ) or exit;
 
+global $pw_gift_cards;
+
 foreach( $order->get_items( 'pw_gift_card' ) as $line ) {
     $gift_card = new PW_Gift_Card( $line->get_card_number() );
     if ( $gift_card->get_id() ) {
@@ -36,7 +38,26 @@ foreach( $order->get_items( 'pw_gift_card' ) as $line ) {
         <td width="1%"></td>
         <td class="total">
             <?php
-                echo wc_price( $line->get_amount() * -1 );
+                $amount = apply_filters( 'pwgc_to_order_currency', $line->get_amount() * -1, $order );
+
+                // Aelia Currency Switcher
+                if ( class_exists( 'WC_Aelia_CurrencySwitcher' ) && isset( $GLOBALS[WC_Aelia_CurrencySwitcher::$plugin_slug] ) ) {
+                    ?>
+                    <span class="woocommerce-Price-amount amount"><?php echo $amount; ?></span>
+                    <?php
+                } else {
+                    $args = array();
+
+                    if ( is_a( $order, 'WC_Order' ) && (
+                        class_exists( 'WOOMC\App' )
+                        || function_exists( 'alg_get_current_currency_code' )
+                        || class_exists( 'Yay_Currency\Helpers\YayCurrencyHelper' )
+                    ) ) {
+                        $args['currency'] = $order->get_currency();
+                    }
+
+                    echo wc_price( $amount, $args );
+                }
             ?>
         </td>
     </tr>

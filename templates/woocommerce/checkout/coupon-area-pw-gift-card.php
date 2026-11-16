@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -19,6 +19,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 */
 
 defined( 'ABSPATH' ) || exit;
+
+global $pw_gift_cards_redeeming;
+if ( $pw_gift_cards_redeeming->cart_contains_gift_card() && 'yes' !== get_option( 'pwgc_allow_gift_card_purchasing', 'yes' ) ) {
+    return;
+}
 
 if ( 'before_checkout_form' === get_option( 'pwgc_redeem_checkout_location', 'review_order_before_submit' ) ) {
 	?>
@@ -39,7 +44,7 @@ if ( 'before_checkout_form' === get_option( 'pwgc_redeem_checkout_location', 're
 		</p>
 
 		<p>
-			<div id="pwgc-redeem-error" style="color: red;"></div>
+			<span id="pwgc-redeem-error" style="color: red;"></span>
 		</p>
 
 		<div class="clear"></div>

@@ -2,14 +2,17 @@
 
 defined( 'ABSPATH' ) or exit;
 
-$gift_card_product = $pw_gift_cards->get_gift_card_product();
+$gift_card_product = pwgc_get_gift_card_product();
 
 ?>
 <div id="pwgc-setup-container">
     <div id="pwgc-setup-error"></div>
     <div class="pwgc-setup-section">
         <div class="pwgc-setup-header">
-            <?php printf( __( 'Step 1: Create a "%s" product to start selling Gift Cards.', 'pw-woocommerce-gift-cards' ), PWGC_PRODUCT_TYPE_NAME ); ?>
+            <?php
+                // translators: %s is the PW Gift Card product type name.
+                printf( __( 'Step 1: Create a "%s" product to start selling Gift Cards.', 'pw-woocommerce-gift-cards' ), PWGC_PRODUCT_TYPE_NAME );
+            ?>
         </div>
         <?php
             if ( empty( $gift_card_product ) ) {
@@ -29,7 +32,10 @@ $gift_card_product = $pw_gift_cards->get_gift_card_product();
         <div class="pwgc-setup-header">
             <?php _e( 'Step 2: Let your customers check their gift card balances.', 'pw-woocommerce-gift-cards' ); ?>
         </div>
-        <?php printf( __( 'Upgrade to <a href="%s" target="_blank">PW WooCommerce Gift Cards Pro</a> to create a Check Balance page for your customers.', 'pw-woocommerce-gift-cards' ), 'https://www.pimwick.com/gift-cards/' ); ?></a>
+        <?php
+            // translators: %s is the URL to the plugin page.
+            printf( __( 'Upgrade to <a href="%s" target="_blank">PW WooCommerce Gift Cards Pro</a> to create a Check Balance page for your customers.', 'pw-woocommerce-gift-cards' ), 'https://www.pimwick.com/gift-cards/' );
+        ?></a>
     </div>
 </div>
 <?php

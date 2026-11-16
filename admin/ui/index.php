@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -31,6 +31,7 @@ require( 'header.php' );
         require( 'initial-setup.php' );
         require( 'section-buttons.php' );
         require( 'sections/balances.php' );
+        require( 'sections/designer.php' );
         require( 'sections/create.php' );
         require( 'sections/import.php' );
         require( 'sections/settings.php' );

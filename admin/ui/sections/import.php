@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -22,5 +22,8 @@ defined( 'ABSPATH' ) or exit;
 
 ?>
 <div id="pwgc-section-import" class="pwgc-section">
-    <?php printf( __( 'Upgrade to <a href="%s" target="_blank">PW WooCommerce Gift Cards Pro</a> to import existing gift card numbers.', 'pw-woocommerce-gift-cards' ), 'https://www.pimwick.com/gift-cards/' ); ?></a>
+    <?php
+        // translators: %s is the URL to the plugin page.
+        printf( __( 'Upgrade to <a href="%s" target="_blank">PW WooCommerce Gift Cards Pro</a> to import existing gift card numbers.', 'pw-woocommerce-gift-cards' ), 'https://www.pimwick.com/gift-cards/' );
+    ?></a>
 </div>

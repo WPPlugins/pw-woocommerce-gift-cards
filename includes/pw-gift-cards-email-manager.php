@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -26,6 +26,7 @@ final class PW_Gift_Cards_Email_Manager {
 
     function __construct() {
         add_action( 'pw_gift_cards_send_emails', array( $this, 'trigger_email_action' ) );
+        add_action( 'pw_gift_cards_send_email_manually', array( $this, 'trigger_manual_email_action' ), 10, 6 );
         add_filter( 'woocommerce_email_classes', array( $this, 'woocommerce_email_classes' ) );
         add_action( 'woocommerce_email_actions', array( $this, 'woocommerce_email_actions' ) );
     }
@@ -45,6 +46,13 @@ final class PW_Gift_Cards_Email_Manager {
         }
     }
 
+    function trigger_manual_email_action( $gift_card_number, $recipient, $from, $recipient_name, $message, $amount ) {
+        if ( !empty( $gift_card_number ) && !empty( $recipient ) ) {
+            WC_Emails::instance();
+            do_action( 'pw_gift_cards_pending_manual_email_notification', $gift_card_number, $recipient, $from, $recipient_name, $message, $amount );
+        }
+    }
+
     function woocommerce_email_actions( $email_actions ) {
         $email_actions[] = 'pw_gift_cards_pending_email';
         $email_actions[] = 'pw_gift_cards_recipient_email';
@@ -56,5 +64,3 @@ final class PW_Gift_Cards_Email_Manager {
 new PW_Gift_Cards_Email_Manager();
 
 endif;
-
-?>

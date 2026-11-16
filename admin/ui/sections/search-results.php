@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -20,6 +20,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 defined( 'ABSPATH' ) or exit;
 
+$wrap_buttons_class = ( 'yes' === get_option( 'pwgc_wrap_admin_action_buttons', 'no' ) ) ? ' pwgc-search-result-buttons-wrap' : '';
+
 if ( count( $gift_cards ) == 0 ) {
     ?>
     <h1><?php _e( 'No results', 'pw-woocommerce-gift-cards' ); ?></h1>
@@ -31,6 +33,7 @@ if ( count( $gift_cards ) == 0 ) {
         <tr>
             <th><?php _e( 'Card Number', 'pw-woocommerce-gift-cards' ); ?></th>
             <th><?php _e( 'Balance', 'pw-woocommerce-gift-cards' ); ?></th>
+            <th><?php _e( 'Create Date', 'pw-woocommerce-gift-cards' ); ?></th>
             <th><?php _e( 'Expiration Date', 'pw-woocommerce-gift-cards' ); ?></th>
             <th>&nbsp;</th>
         </tr>
@@ -39,23 +42,38 @@ if ( count( $gift_cards ) == 0 ) {
                 ?>
                 <tr data-gift-card-number="<?php echo esc_html( $gift_card->get_number() ); ?>">
                     <td class="pwgc-search-result-card-number">
-                        <?php echo esc_html( $gift_card->get_number() ); ?>
+                        <?php
+                            do_action( 'pwgc_admin_search_results_row_before_number', $gift_card );
+
+                            esc_html_e( $gift_card->get_number() );
+
+                            do_action( 'pwgc_admin_search_results_row_after_number', $gift_card );
+                        ?>
+                        <div class="pwgc-inactive-card pwgc-balance-error <?php if ( $gift_card->get_active() ) { echo 'pwgc-hidden'; } ?>">
+                            <?php _e( 'Card has been deleted.', 'pw-woocommerce-gift-cards' ); ?>
+                        </div>
                     </td>
                     <td class="pwgc-search-result-balance">
                         <?php echo wc_price( $gift_card->get_balance() ); ?>
                     </td>
-                    <td class="pwgc-search-result-expiration-date">
+                    <td class="pwgc-search-result-create-date">
                         <?php
-                            $expiration_date = $gift_card->get_expiration_date();
-                            if ( !empty( $expiration_date ) ) {
-                                echo date( wc_date_format(), strtotime( $gift_card->get_expiration_date() ) );
-                            } else {
-                                _e( 'None', 'pw-woocommerce-gift-cards' );
-                            }
+                            echo $gift_card->get_create_date_html();
                         ?>
                     </td>
-                    <td class="pwgc-search-result-buttons">
+                    <td class="pwgc-search-result-expiration-date">
+                        <?php
+                            echo $gift_card->get_expiration_date_html();
+                        ?>
+                    </td>
+                    <td class="pwgc-search-result-buttons<?php echo esc_attr( $wrap_buttons_class ); ?>">
                         <a href="#" class="pwgc-view-activity button button-secondary"><i class="fas fa-history"></i> <?php _e( 'View activity', 'pw-woocommerce-gift-cards' ); ?></a>
+                        <span class="pwgc-buttons-active <?php if ( !$gift_card->get_active() ) { echo 'pwgc-hidden'; } ?>">
+                            <a href="#" class="pwgc-delete button button-secondary"><i class="fas fa-times"></i> <?php _e( 'Delete', 'pw-woocommerce-gift-cards' ); ?></a>
+                        </span>
+                        <span class="pwgc-buttons-inactive <?php if ( $gift_card->get_active() ) { echo 'pwgc-hidden'; } ?>">
+                            <a href="#" class="pwgc-restore button button-secondary"><i class="fas fa-history"></i> <?php _e( 'Restore', 'pw-woocommerce-gift-cards' ); ?></a>
+                        </span>
                     </td>
                 </tr>
                 <?php
@@ -65,7 +83,29 @@ if ( count( $gift_cards ) == 0 ) {
     <script>
         jQuery('.pwgc-view-activity').off('click').on('click', function(e) {
             var row = jQuery(this).closest('tr');
-            pwgcAdminGiftCardActivity(row);
+            if (row.find('.pwgc-balance-activity-table').length > 0) {
+                row.find('.pwgc-balance-activity-container').remove();
+            } else {
+                pwgcAdminGiftCardActivity(row);
+            }
+
+            e.preventDefault();
+            return false;
+        });
+
+        jQuery('.pwgc-delete').off('click').on('click', function(e) {
+            var row = jQuery(this).closest('tr');
+            if (confirm('<?php _e( 'Are you sure you want to delete this gift card?', 'pw-woocommerce-gift-cards' ); ?>')) {
+                pwgcDelete(row);
+            }
+
+            e.preventDefault();
+            return false;
+        });
+
+        jQuery('.pwgc-restore').off('click').on('click', function(e) {
+            var row = jQuery(this).closest('tr');
+            pwgcRestore(row);
 
             e.preventDefault();
             return false;

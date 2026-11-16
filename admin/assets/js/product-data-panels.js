@@ -1,12 +1,12 @@
 jQuery(function() {
     var addButton = jQuery('<div id="pwgc-add-amount-button" class="button button-primary">' + pwgc.i18n.add + '</div>');
-    addButton.click(pwgc_add_amount);
+    addButton.on('click', pwgc_add_amount);
 
     jQuery('#pwgc_new_amount').after(addButton);
 
     jQuery('#pwgc_new_amount').on('keypress', function (e) {
         if (e.keyCode == 13) {
-            jQuery('#pwgc-add-amount-button').click();
+            jQuery('#pwgc-add-amount-button').trigger('click');
             e.preventDefault();
             return false;
         }
@@ -29,10 +29,10 @@ function pwgc_add_amount() {
                 var amountContainer = jQuery('#pwgc-amount-container-template').clone().removeAttr('id').removeClass('pwgc-hidden');
                 amountContainer.find('.pwgc-amount').text(prettyAmount);
                 amountContainer.attr('data-variation_id', result.data.variation_id);
-                amountContainer.find('.pwgc-remove-amount-button').click(function() {
+                amountContainer.find('.pwgc-remove-amount-button').on('click', function() {
                     pwgc_remove_amount(jQuery(this));
                 });
-                newAmount.val('').focus();
+                newAmount.val('').trigger('focus');
                 jQuery('#pwgc-amounts-container').append(amountContainer);
 
                 jQuery('#pwgc-add-amount-button').text(pwgc.i18n.add);
@@ -40,7 +40,7 @@ function pwgc_add_amount() {
             } else {
                 jQuery('#pwgc-add-amount-button').text(pwgc.i18n.add);
                 alert(result.data.message);
-                newAmount.focus();
+                newAmount.trigger('focus');
             }
 
         }).fail(function(xhr, textStatus, errorThrown) {

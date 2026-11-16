@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -23,8 +23,9 @@ defined( 'ABSPATH' ) or exit;
 global $pw_gift_cards_admin;
 
 ?>
-<div id="pwgc-section-settings" class="pwgc-section">
-    <form id="pwgc-save-settings-form" method="post">
+<div id="pwgc-section-settings" class="pwgc-section" style="<?php pwgc_dashboard_helper( 'settings', 'display: block;' ); ?>">
+    <form id="pwgc-save-settings-form" method="post" autocomplete="off">
+        <input type="hidden" name="save_settings" value="1">
         <?php
             $settings = $pw_gift_cards_admin->settings;
             $settings[0]['title'] = '';

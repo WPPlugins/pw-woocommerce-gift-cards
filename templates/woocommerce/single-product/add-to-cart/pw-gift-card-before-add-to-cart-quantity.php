@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -42,16 +42,17 @@ $selected = isset( $_REQUEST[ 'attribute_' . PWGC_DENOMINATION_ATTRIBUTE_SLUG ] 
 
     .pwgc-label {
         font-weight: 600;
+        display: block;
     }
 
     .pwgc-subtitle {
-        font-size: 11px !important;
-        line-height: 1.465 !important;
-        color: #767676 !important;
+        font-size: 11px;
+        line-height: 1.465;
+        color: #767676;
     }
 
     .pwgc-input-text {
-        width: 100%;
+        width: 95%;
     }
 
     #pwgc-recipient-count {
@@ -62,30 +63,65 @@ $selected = isset( $_REQUEST[ 'attribute_' . PWGC_DENOMINATION_ATTRIBUTE_SLUG ] 
         display: none;
     }
 
+    #pwgc-message {
+        display: block;
+        height: 100px;
+        width: 95%;
+    }
+
     .pwgc-hidden {
         display: none;
     }
 
-    /* Don't really need to repeat this on the Product Page */
-    .woocommerce-variation-description, .woocommerce-variation-price, .woocommerce-variation-availability {
+    <?php
+        if ( is_a( $product, 'WC_Product_PW_Gift_Card' ) && ! apply_filters( 'pwgc_show_amount_price', $product->has_amount_on_sale() ) ) {
+            // Don't really need to repeat the amount on the Product Page unless there is a sale.
+            ?>
+            .woocommerce-variation-price {
+                display: none !important;
+            }
+            <?php
+        }
+    ?>
+
+    .add_to_cart_wrapper {
+        flex-wrap: wrap;
+    }
+
+    #pwgc-purchase-container {
+        width: 100%;
+        flex-basis: 100% !important;
+        display: block;
+    }
+
+    /* Support for the Neve Theme */
+    .woocommerce.single .single_variation_wrap > style, .woocommerce.single .woocommerce-variation-add-to-cart > style {
         display: none;
+    }
+
+    .single_add_to_cart_button {
+        flex: 1;
+    }
+
+    .woocommerce-variation-add-to-cart {
+        flex-wrap: wrap !important;
     }
 </style>
 <div id="pwgc-purchase-container" style="<?php echo $selected ? '' : 'display: none;'; ?>">
     <div class="pwgc-field-container">
-        <label for="pwgc-to" class="pwgc-label"><?php echo PWGC_TO_META_DISPLAY_NAME; ?></label>
+        <label for="pwgc-to" class="pwgc-label"><?php echo __( PWGC_TO_META_DISPLAY_NAME, 'pw-woocommerce-gift-cards' ); ?></label>
         <input type="text" id="pwgc-to" name="<?php echo PWGC_TO_META_KEY; ?>" class="pwgc-input-text" placeholder="<?php _e( 'Enter an email address for each recipient', 'pw-woocommerce-gift-cards' ); ?>" value="<?php echo $pwgc_to; ?>" required>
         <div class="pwgc-subtitle"><?php _e( 'Separate multiple email addresses with a comma.', 'pw-woocommerce-gift-cards' ); ?></div>
     </div>
 
     <div class="pwgc-field-container">
-        <label for="pwgc-from" class="pwgc-label"><?php echo PWGC_FROM_META_DISPLAY_NAME; ?></label>
+        <label for="pwgc-from" class="pwgc-label"><?php echo __( PWGC_FROM_META_DISPLAY_NAME, 'pw-woocommerce-gift-cards' ); ?></label>
         <input type="text" id="pwgc-from" name="<?php echo PWGC_FROM_META_KEY; ?>" class="pwgc-input-text" placeholder="<?php _e( 'Your name', 'pw-woocommerce-gift-cards' ); ?>" value="<?php echo $pwgc_from; ?>" required>
     </div>
 
     <div class="pwgc-field-container">
-        <label for="pwgc-message" class="pwgc-label"><?php echo PWGC_MESSAGE_META_DISPLAY_NAME; ?> <?php _e( '(optional)', 'pw-woocommerce-gift-cards' ); ?></label>
-        <textarea id="pwgc-message" name="<?php echo PWGC_MESSAGE_META_KEY; ?>" placeholder="<?php _e( 'Add a message', 'pw-woocommerce-gift-cards' ); ?>"><?php echo $pwgc_message; ?></textarea>
+        <label for="pwgc-message" class="pwgc-label"><?php echo __( PWGC_MESSAGE_META_DISPLAY_NAME, 'pw-woocommerce-gift-cards' ); ?> <?php _e( '(optional)', 'pw-woocommerce-gift-cards' ); ?></label>
+        <textarea id="pwgc-message" name="<?php echo PWGC_MESSAGE_META_KEY; ?>" placeholder="<?php _e( 'Add a message', 'pw-woocommerce-gift-cards' ); ?>" maxlength="<?php echo PWGC_MAX_MESSAGE_CHARACTERS; ?>"><?php echo $pwgc_message; ?></textarea>
         <div class="pwgc-subtitle"><span id="pwgc-message-characters-remaining"><?php echo PWGC_MAX_MESSAGE_CHARACTERS; ?></span> <?php _e( 'characters remaining', 'pw-woocommerce-gift-cards' ); ?></div>
     </div>
 

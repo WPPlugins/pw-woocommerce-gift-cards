@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -33,24 +33,28 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
         return PWGC_PRODUCT_TYPE_SLUG;
     }
 
+    public function is_type( $type ) {
+        return (
+            // Some themes/plugins will check to see if this is a Variable type before including files required for
+            // the gift card product to work correctly. By checking for 'variable' we make this compatible with these
+            // types of themes and plugins.
+            $this->get_type() === $type || 'variable' === $type
+            || ( is_array( $type ) && ( in_array( $this->get_type(), $type ) || in_array( 'variable', $type ) ) )
+        );
+    }
+
 
     /*
      *
      * Other public methods
      *
      */
-    public function add_to_cart_text() {
-        return apply_filters( 'woocommerce_product_add_to_cart_text', __( 'Select amount', 'pw-woocommerce-gift-cards' ), $this );
-    }
-
     public function get_price_html( $price = '' ) {
         return parent::get_price_html( $price );
     }
 
     public function add_amount( $amount ) {
         global $pw_gift_cards;
-
-        $amount = $pw_gift_cards->pretty_price( $amount );
 
         if ( $pw_gift_cards->numeric_price( $amount ) <= 0 ) {
             return __( 'Amount must be greater than zero.', 'pw-woocommerce-gift-cards' );
@@ -104,6 +108,24 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
         }
     }
 
+    public function has_amount_on_sale() {
+        $result = false;
+
+        $variations = array_map( 'wc_get_product', $this->get_children() );
+        foreach( $variations as $variation ) {
+            if ( !is_a( $variation, 'WC_Product' ) ) {
+                continue;
+            }
+
+            if ( $variation->is_on_sale() ) {
+                $result = true;
+                break;
+            }
+        }
+
+        return $result;
+    }
+
 
 
     /*
@@ -136,34 +158,51 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
     public function sync_gift_card_amount_attributes() {
         global $post;
         global $pw_gift_cards;
+        global $pw_gift_cards_admin;
         global $wpdb;
+
+        $pw_gift_cards->set_current_currency_to_default();
 
         $variations = array_map( 'wc_get_product', $this->get_children() );
 
         // Re-order all Variations based on the amount.
-        uasort( $variations, array( $pw_gift_cards, 'price_sort' ) );
+        if ( PWGC_SORT_VARIATIONS === true ) {
+            uasort( $variations, array( $pw_gift_cards, 'price_sort' ) );
+        }
 
         $index = 0;
         foreach( $variations as $variation ) {
+            if ( !is_a( $variation, 'WC_Product' ) ) {
+                continue;
+            }
+
             $wpdb->update( $wpdb->posts, array( 'menu_order' => $index ), array( 'ID' => absint( $variation->get_id() ) ) );
             $index++;
+
+            // Ensure that the attributes are correct on the variations.
+            // Use 'edit' context so currency plugins (e.g. YayCurrency) cannot convert the stored price.
+            $variation_attributes = $variation->get_attributes();
+            $variation_attributes[ PWGC_DENOMINATION_ATTRIBUTE_SLUG ] = $pw_gift_cards->pretty_price( $variation->get_regular_price( 'edit' ) );
+            $variation->set_attributes( $variation_attributes );
+            $variation->save();
         }
 
         $options = array();
         foreach ( $variations as $variation ) {
-            $price = $variation->get_price();
+            // Stored variation prices are already in the store currency; do not run currency conversion.
+            $price = $variation->get_regular_price( 'edit' );
             if ( !in_array( $price, $options ) && $price > 0 ) {
                 $options[] = $price;
             }
         }
 
-        $attributes = array();
+        $attributes = $this->get_attributes();
 
         $attribute = new WC_Product_Attribute();
-        $attribute->set_name( PWGC_DENOMINATION_ATTRIBUTE_NAME );
+        $attribute->set_name( 'Gift Card Amount' );
         $attribute->is_taxonomy( 0 );
         $attribute->set_position( 0 );
-        $attribute->set_visible( '1' );
+        $attribute->set_visible( apply_filters( 'pw_gift_cards_amount_attribute_visible_on_product_page', false, $this ) );
         $attribute->set_variation( '1' );
 
         $options = array_map( array( $pw_gift_cards, 'pretty_price' ), $options );
@@ -183,16 +222,41 @@ class WC_Product_PW_Gift_Card extends WC_Product_Variable {
 // Uses the Variable template for the gift card product type.
 add_action( 'woocommerce_' . PWGC_PRODUCT_TYPE_SLUG . '_add_to_cart', 'woocommerce_variable_add_to_cart', 30 );
 
-function woocommerce_before_add_to_cart_quantity() {
+if ( 'yes' === get_option( 'pwgc_before_add_to_cart_quantity_theme_fix', 'no' ) ) {
+    function pwgc_before_add_to_cart_quantity_theme_fix() {
+        global $product;
+
+        if ( is_a( $product, 'WC_Product_PW_Gift_Card' ) && !isset( $GLOBALS['pwgc_theme_fix_applied'] ) ) {
+            $GLOBALS['pwgc_theme_fix_applied'] = true;
+            do_action( 'woocommerce_before_add_to_cart_button' );
+        }
+    }
+
+    add_action( 'woocommerce_before_single_variation', 'pwgc_before_add_to_cart_quantity_theme_fix', 9 );
+    add_action( 'woocommerce_single_variation', 'pwgc_before_add_to_cart_quantity_theme_fix', 9 );
+    add_action( 'woocommerce_after_single_variation', 'pwgc_before_add_to_cart_quantity_theme_fix', 9 );
+}
+
+// For backwards compatibility if Themes happen to call this function.
+function pwgc_woocommerce_before_add_to_cart_quantity() {
+    pwgc_woocommerce_before_add_to_cart_button();
+}
+
+function pwgc_woocommerce_before_add_to_cart_button() {
     global $product;
 
     if ( is_a( $product, 'WC_Product_PW_Gift_Card' ) ) {
         wp_enqueue_script( 'pw-gift-cards' );
 
-        wc_get_template( 'single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php', '', '', PWGC_PLUGIN_ROOT . 'templates/woocommerce/' );
+        wc_get_template( 'single-product/add-to-cart/pw-gift-card-before-add-to-cart-quantity.php', array(), '', PWGC_PLUGIN_ROOT . 'templates/woocommerce/' );
+
+        // A customer's theme was calling this hook multiple times so this is a fix for that scenario.
+        if ( !defined( 'PWGC_BEFORE_ADD_TO_CART_QUANTITY_FIX' ) || PWGC_BEFORE_ADD_TO_CART_QUANTITY_FIX === false ) {
+            remove_action( 'woocommerce_before_add_to_cart_button', 'pwgc_woocommerce_before_add_to_cart_button', 30 );
+        }
     }
 }
-add_action( 'woocommerce_before_add_to_cart_quantity', 'woocommerce_before_add_to_cart_quantity', 30 );
+add_action( 'woocommerce_before_add_to_cart_button', 'pwgc_woocommerce_before_add_to_cart_button', 30 );
 
 
 function pwgc_product_type_selector( $types ) {
@@ -217,5 +281,58 @@ function pwgc_process_pw_gift_card_product_meta_data( $post_id ) {
     $product->sync_gift_card_amount_attributes();
 }
 add_action( 'woocommerce_process_product_meta_' . PWGC_PRODUCT_TYPE_SLUG, 'pwgc_process_pw_gift_card_product_meta_data' );
+
+function pwgc_woocommerce_product_add_to_cart_text( $text, $product ) {
+    if ( is_a( $product, 'WC_Product_PW_Gift_Card' ) ) {
+        return apply_filters( 'pwgc_select_amount_text', __( 'Select amount', 'pw-woocommerce-gift-cards' ), $product );
+    } else {
+        return $text;
+    }
+}
+add_filter( 'woocommerce_product_add_to_cart_text', 'pwgc_woocommerce_product_add_to_cart_text', 10, 2 );
+
+function pwgc_woocommerce_variation_option_name( $name, $option = null, $attribute_name = null, $product = null ) {
+    global $pw_gift_cards;
+
+    if ( empty( $product ) && isset( $GLOBALS['product'] ) ) {
+        $product = $GLOBALS['product'];
+    }
+
+    if ( is_a( $product, 'WC_Product_PW_Gift_Card' ) && 'yes' === get_option( 'pwgc_format_prices', 'yes' ) && ! class_exists( 'Woo_Variation_Swatches' ) ) {
+        if ( $attribute_name !== 'attribute_' . PWGC_DENOMINATION_ATTRIBUTE_SLUG ) {
+            return $name;
+        }
+
+        if (
+            // Price Based on Country for WooCommerce by Oscar Gare
+            class_exists( 'WCPBC_Pricing_Zones' )
+
+            // WPML (WooCommerce Multilingual plugin)
+            || isset( $GLOBALS['woocommerce_wpml'] )
+        ) {
+            foreach( $product->get_available_variations() as $variation_array ) {
+                foreach ( $variation_array['attributes'] as $attribute_name => $attribute_value ) {
+                    if ( $attribute_name == 'attribute_' . PWGC_DENOMINATION_ATTRIBUTE_SLUG && $attribute_value == $name ) {
+                        $variation = wc_get_product( $variation_array['variation_id'] );
+                        return strip_tags( wc_price( $variation->get_price() ) );
+                    }
+                }
+            }
+        }
+
+        $name = $pw_gift_cards->sanitize_amount( $name );
+        $price = $pw_gift_cards->numeric_price( $name );
+
+        $_REQUEST['woocs_block_price_hook'] = true; // Needed for WooCommerce Currency Switcher by realmag777
+        $_REQUEST['alg_wc_currency_switcher_correction_ignore'] = true; // Currency Switcher for WooCommerce by WP Wham
+
+        $price = apply_filters( 'pwgc_to_current_currency', $price, $name, $product );
+
+        return strip_tags( wc_price( $price ) );
+    }
+
+    return $name;
+}
+add_filter( 'woocommerce_variation_option_name', 'pwgc_woocommerce_variation_option_name', 10, 4 );
 
 endif;

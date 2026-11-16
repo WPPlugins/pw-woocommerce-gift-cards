@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -41,33 +41,71 @@ class PW_Gift_Card {
     public function get_create_date() { return $this->create_date; }
     private $create_date;
 
+    public function get_create_date_gmt() { return $this->create_date_gmt; }
+    private $create_date_gmt;
+
     public function get_expiration_date() { return $this->expiration_date; }
-    public function set_expiration_date( $expiration_date ) { $this->update_property( 'expiration_date', $expiration_date ); }
+    public function set_expiration_date( $expiration_date ) { return; }
     private $expiration_date;
 
     public function get_error_message() { return $this->error_message; }
     private $error_message;
 
+    private $balance_cache = false;
 
-    function __construct( $number ) {
-        global $wpdb;
 
-        $number = wc_clean( $number );
+    function __construct( $data ) {
+        if ( is_object( $data ) && $this->load_gift_card_data( $data ) ) {
+            return;
+        }
+
+        $number = wc_clean( $data );
         if ( !empty( $number ) ) {
 
-            $result = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM `{$wpdb->pimwick_gift_card}` WHERE `number` = %s", $number ) );
-            if ( $result !== null ) {
-                $this->pimwick_gift_card_id     = $result->pimwick_gift_card_id;
-                $this->number                   = $result->number;
-                $this->active                   = $result->active;
-                $this->create_date              = $result->create_date;
-                $this->expiration_date          = $result->expiration_date;
-            } else {
+            $loaded = $this->get_gift_card( $number );
+
+            // Fix for gift card numbers that contain a backslash.
+            if ( !$loaded ) {
+                $loaded = $this->get_gift_card( stripslashes( $number ) );
+            }
+
+            if ( !$loaded ) {
                 $this->error_message = __( 'Card number does not exist.', 'pw-woocommerce-gift-cards' );
             }
         } else {
             $this->error_message = __( 'Enter a card number.', 'pw-woocommerce-gift-cards' );
         }
+    }
+
+    function get_gift_card( $number ) {
+        global $wpdb;
+
+        $result = $wpdb->get_row( $wpdb->prepare( "SELECT *, CONVERT_TZ( create_date, @@session.time_zone, '+00:00' ) AS create_date_gmt FROM `{$wpdb->pimwick_gift_card}` WHERE `number` = %s", $number ) );
+        if ( $result !== null ) {
+            $this->load_gift_card_data( $result );
+            return true;
+        }
+
+        return false;
+    }
+
+    function load_gift_card_data( $row ) {
+        if ( property_exists( $row, 'pimwick_gift_card_id' ) ) {
+            $this->pimwick_gift_card_id     = $row->pimwick_gift_card_id;
+            $this->number                   = $row->number;
+            $this->active                   = $row->active;
+            $this->create_date              = $row->create_date;
+            $this->create_date_gmt          = $row->create_date_gmt;
+            $this->expiration_date          = $row->expiration_date;
+
+            if ( property_exists( $row, 'balance' ) ) {
+                $this->balance_cache = $row->balance;
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
 
@@ -77,16 +115,53 @@ class PW_Gift_Card {
      * Public methods.
      *
      */
-    public function get_balance() {
-        global $wpdb;
-
-        $balance = $wpdb->get_var( $wpdb->prepare( "SELECT SUM(amount) FROM {$wpdb->pimwick_gift_card_activity} WHERE pimwick_gift_card_id = %d", $this->get_id() ) );
-
-        if ( $balance === null ) {
-            $this->error_message = $wpdb->last_error;
+    public function get_expiration_date_html() {
+        $expiration_date = $this->get_expiration_date();
+        if ( !empty( $expiration_date ) ) {
+            $html = date( wc_date_format(), strtotime( $expiration_date ) );
+            if ( $this->has_expired() ) {
+                $html .= '<div style="color: red; font-weight: 600;">' . __( 'Expired', 'pw-woocommerce-gift-cards' ) . '</div>';
+            }
+        } else {
+            $html = __( 'None', 'pw-woocommerce-gift-cards' );
         }
 
-        return $balance;
+        return $html;
+    }
+
+    public function get_create_date_html() {
+        $create_date_gmt = $this->get_create_date_gmt();
+        if ( !empty( $create_date_gmt ) ) {
+            $html = pwgc_date( $create_date_gmt, true );
+        } else {
+            $html = __( 'None', 'pw-woocommerce-gift-cards' );
+        }
+
+        return $html;
+    }
+
+    public function has_expired() {
+        if ( !empty( $this->get_expiration_date() ) ) {
+            $expiration_date = strtotime( $this->get_expiration_date() );
+            $todays_date = strtotime( current_time( 'Y-m-d' ) );
+            return ( $expiration_date < $todays_date );
+        } else {
+            return false;
+        }
+    }
+
+    public function get_balance( $force_refresh = false ) {
+        global $wpdb;
+
+        if ( $force_refresh || $this->balance_cache === false ) {
+            $this->balance_cache = $wpdb->get_var( $wpdb->prepare( "SELECT SUM(amount) FROM {$wpdb->pimwick_gift_card_activity} WHERE pimwick_gift_card_id = %d", $this->get_id() ) );
+
+            if ( $this->balance_cache === null ) {
+                $this->error_message = $wpdb->last_error;
+            }
+        }
+
+        return $this->balance_cache;
     }
 
     public function get_activity() {
@@ -98,6 +173,7 @@ class PW_Gift_Card {
                 users.user_nicename AS user,
                 users.user_email AS user_email,
                 activity.activity_date,
+                CONVERT_TZ( activity.activity_date, @@session.time_zone, '+00:00' ) AS activity_date_gmt,
                 activity.action,
                 activity.amount,
                 activity.note
@@ -116,11 +192,46 @@ class PW_Gift_Card {
         return $results;
     }
 
+    private $original_order_item_id = 0;
+
+    public function get_original_order_item_id() {
+        global $wpdb;
+
+        if ( empty( $this->original_order_item_id ) ) {
+            $sql = $wpdb->prepare( "
+                SELECT
+                    m.order_item_id
+                FROM
+                    {$wpdb->prefix}woocommerce_order_itemmeta AS m
+                WHERE
+                    m.meta_key = %s
+                    AND m.meta_value = %s
+                LIMIT 1
+            ",
+            PWGC_GIFT_CARD_NUMBER_META_KEY,
+            $this->get_number() );
+
+            $result = $wpdb->get_row( $sql );
+            if ( $result ) {
+                $this->original_order_item_id = $result->order_item_id;
+            } else {
+                $this->original_order_item_id = 0;
+            }
+        }
+
+        return apply_filters( 'pwgc_get_original_order_item_id', $this->original_order_item_id, $this );
+    }
+
     public function credit( $amount, $note = '' ) {
         $amount = floatval( $amount );
-        if ( $amount <= 0 ) {
+        if ( $amount < 0 ) {
             wp_die( __( 'Amount added should be greater than zero.', 'pw-woocommerce-gift-cards' ) );
         }
+
+        if ( empty( $amount ) ) {
+            return;
+        }
+
         $this->adjust_balance( $amount, $note );
     }
 
@@ -129,21 +240,47 @@ class PW_Gift_Card {
         if ( $amount >= 0 ) {
             wp_die( __( 'Amount deducted should be less than zero.', 'pw-woocommerce-gift-cards' ) );
         }
-        $this->adjust_balance( $amount, $note );
+        return $this->adjust_balance( $amount, $note );
     }
 
     public function adjust_balance( $amount, $note = '' ) {
+        global $wpdb;
+
         $amount = floatval( $amount );
 
         if ( !$this->active ) {
             wp_die( __( 'Unable to adjust balance, card is not active.', 'pw-woocommerce-gift-cards' ) );
         }
 
-        if ( ( $this->get_balance() + $amount ) < 0 ) {
-            wp_die( sprintf( __( 'Balance is currently %1$s, unable to adjust by %1$s', 'pw-woocommerce-gift-cards' ), $amount ) );
+        // Serialize debits per gift card so concurrent orders cannot redeem more than balance.
+        $lock_key = null;
+        if ( $amount < 0 ) {
+            $lock_key = 'pwgc_debit_' . $this->get_id();
+            $acquired = $wpdb->get_var( $wpdb->prepare( "SELECT GET_LOCK(%s, 60)", $lock_key ) );
+            if ( $acquired != '1' ) {
+                wp_die( __( 'Unable to process gift card debit; please try again.', 'pw-woocommerce-gift-cards' ) );
+            }
         }
 
-        $this->log_activity( 'transaction', $amount, $note );
+        try {
+            // After acquiring the lock, read balance fresh so we see the other process's debit (avoid stale cache).
+            if ( $lock_key !== null ) {
+                $this->balance_cache = false;
+            }
+            if ( ( $this->get_balance() + $amount ) < 0 ) {
+                $amount = $this->get_balance() * -1;
+            }
+
+            $this->balance_cache = false;
+
+            $this->log_activity( 'transaction', $amount, $note );
+
+            return $amount;
+        } finally {
+            if ( $lock_key !== null ) {
+                $wpdb->query( $wpdb->prepare( "SELECT RELEASE_LOCK(%s)", $lock_key ) );
+            }
+        }
     }
 
     public function deactivate( $note = '' ) {
@@ -204,16 +341,27 @@ class PW_Gift_Card {
         $result = $wpdb->insert( $wpdb->pimwick_gift_card, array ( 'number' => $number ) );
 
         if ( $result !== false ) {
-            $gift_card = PW_Gift_Card::get_by_id( $wpdb->insert_id );
-            $gift_card->log_activity( 'create', null, $note );
-
-            return $gift_card;
+            if ( !empty( absint( $wpdb->insert_id ) ) ) {
+                $gift_card = PW_Gift_Card::get_by_id( $wpdb->insert_id );
+                if ( !empty( $gift_card ) ) {
+                    $gift_card->log_activity( 'create', null, $note );
+                    return $gift_card;
+                } else {
+                    // translators: %1$s is the number, %2$s is the database table name, %3$s is the inserted gift card id, and %4$s is the database error message.
+                    return sprintf( __( 'Gift Card %1$s was inserted into table %2$s and received database id %3$s but it could not be retrieved. Last error: %4$s', 'pw-woocommerce-gift-cards' ), $number, $wpdb->pimwick_gift_card, $wpdb->insert_id, $wpdb->last_error );
+                }
+            } else {
+                // translators: %1$s is the number, %2$s is the database table name, %3$s is the database error message.
+                return sprintf( __( 'Gift Card %1$s could not be inserted into table %2$s. Last error: %3$s', 'pw-woocommerce-gift-cards' ), $number, $wpdb->pimwick_gift_card, $wpdb->last_error );
+            }
         } else {
             return $wpdb->last_error;
         }
+
+        return __( 'Unknown error in add_card method.', 'pw-woocommerce-gift-cards' );
     }
 
-    public static function create_card( $note = '' ) {
+    public static function create_card( $note = '', $product_id = 0 ) {
         // Failsafe. If we haven't generated a number after this many tries, throw an error.
         $attempts = 0;
         $max_attempts = 100;
@@ -222,75 +370,15 @@ class PW_Gift_Card {
         do {
             $attempts++;
 
-            $number = self::random_card_number();
+            $number = self::random_card_number( $product_id );
             $gift_card = PW_Gift_Card::add_card( $number, $note );
 
         } while ( !( $gift_card instanceof self ) && $attempts < $max_attempts );
 
-        if ( $gift_card instanceof self ) {
-            return $gift_card;
-        } else {
-            wp_die( sprintf( __( 'Failed to generate a unique random card number after %d attempts. %s', 'pw-woocommerce-gift-cards' ), $attempts, $gift_card ) );
-        }
+        return $gift_card;
     }
 
-    public static function plugin_activate() {
-        global $wpdb;
-
-        if ( ! current_user_can( 'activate_plugins' ) ) {
-            return;
-        }
-
-        $wpdb->query( "
-            CREATE TABLE IF NOT EXISTS `{$wpdb->pimwick_gift_card}` (
-                `pimwick_gift_card_id` INT NOT NULL AUTO_INCREMENT,
-                `number` TEXT NOT NULL,
-                `active` TINYINT(1) NOT NULL DEFAULT 1,
-                `create_date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                `expiration_date` DATE NULL,
-                PRIMARY KEY (`pimwick_gift_card_id`),
-                UNIQUE `idx_number` ( `number` (128) )
-            );
-        " );
-
-        if ( $wpdb->last_error != '' ) {
-            wp_die( $wpdb->last_error );
-        }
-    }
-
-
-
-    /*
-     *
-     * Private methods
-     *
-     */
-    private function update_property( $property, $value ) {
-        global $wpdb;
-
-        if ( property_exists( $this, $property ) ) {
-            if ( $this->{$property} != $value ) {
-                $result = $wpdb->update( $wpdb->pimwick_gift_card, array ( $property => $value ), array( 'pimwick_gift_card_id' => $this->get_id() ) );
-
-                if ( $result !== false ) {
-                    $this->{$property} = $value;
-
-                    return true;
-                } else {
-                    wp_die( $wpdb->last_error );
-                }
-            }
-
-        } else {
-            wp_die( sprintf( __( 'Property %s does not exist on %s', 'pw-woocommerce-gift-cards' ), $property, get_class() ) );
-        }
-    }
-
-    private function log_activity( $action, $amount = null, $note = null, $reference_activity_id = null ) {
-        PW_Gift_Card_Activity::record( $this->get_id(), $action, $amount, $note, $reference_activity_id );
-    }
-
-    public static function random_card_number() {
+    public static function random_card_number( $product_id = 0 ) {
 
         $card_number = '';
 
@@ -305,11 +393,49 @@ class PW_Gift_Card {
             }
         }
 
-        return $card_number;
+        return apply_filters(
+            'pw_gift_cards_random_card_number',
+            $card_number,
+            absint( $product_id )
+        );
+    }
+
+
+    /*
+     *
+     * Private methods
+     *
+     */
+    private function update_property( $property, $value ) {
+        global $wpdb;
+
+        if ( property_exists( $this, $property ) && $property != 'expiration_date' ) {
+            if ( $this->{$property} != $value ) {
+                $result = $wpdb->update( $wpdb->pimwick_gift_card, array ( $property => $value ), array( 'pimwick_gift_card_id' => $this->get_id() ) );
+
+                if ( $result !== false ) {
+                    $this->{$property} = $value;
+
+                    do_action( 'pwgc_property_updated_' . $property, $this, $value );
+
+                    return true;
+                } else {
+                    wp_die( $wpdb->last_error );
+                }
+            }
+
+        } else {
+            // translators: %1$s is the property name, %2$s is the class name.
+            wp_die( sprintf( __( 'Property %1$s does not exist on %2$s', 'pw-woocommerce-gift-cards' ), $property, get_class() ) );
+        }
+    }
+
+    private function log_activity( $action, $amount = null, $note = null, $reference_activity_id = null ) {
+        PW_Gift_Card_Activity::record( $this->get_id(), $action, $amount, $note, $reference_activity_id );
+
+        do_action( 'pwgc_activity_' . $action, $this, $amount, $note, $reference_activity_id );
     }
 }
-
-register_activation_hook( PWGC_PLUGIN_FILE, array( 'PW_Gift_Card', 'plugin_activate' ) );
 
 endif;
 

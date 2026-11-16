@@ -1,21 +1,28 @@
-jQuery(function() {
+function pwgc_init() {
     jQuery(document.body).on('updated_wc_div', pwgc_bind_redeem_form);
+    jQuery(document.body).on('updated_shipping_method', pwgc_bind_redeem_form);
     pwgc_bind_redeem_form();
 
     jQuery(document.body).on('updated_wc_div', pwgc_bind_remove_link);
+    jQuery(document.body).on('updated_checkout', pwgc_bind_remove_link);
+    jQuery(document.body).on('updated_shipping_method', pwgc_bind_remove_link);
     pwgc_bind_remove_link();
 
-    jQuery('#pwgc-message').on('change keyup paste', function() {
+    jQuery('#pwgc-message').on('input propertychange', function() {
         pwgc_message_characters_remaining();
     });
     pwgc_message_characters_remaining();
 
-    jQuery(document.getElementById(pwgc.denomination_attribute_slug)).on('change', function() {
-        if (jQuery(this).val()) {
-            jQuery('#pwgc-purchase-container').show();
-        } else {
-            jQuery('#pwgc-purchase-container').hide();
-        }
+    var giftCardVariationForm = jQuery('form.variations_form:has(#pwgc-purchase-container)');
+
+    giftCardVariationForm.on('show_variation', function() {
+        jQuery(this).find('#pwgc-purchase-container').show();
+        pwgc_toggle_quantity(this);
+    });
+
+    giftCardVariationForm.on('hide_variation', function() {
+        jQuery(this).find('#pwgc-purchase-container').hide();
+        pwgc_toggle_quantity(this);
     });
 
     jQuery('#pwgc-to').on('blur', function() {
@@ -34,53 +41,52 @@ jQuery(function() {
         pwgc_toggle_quantity();
     });
 
-    jQuery('.variations_form').on( 'found_variation.wc-variation-form', function() {
-        pwgc_toggle_quantity();
+    giftCardVariationForm.on( 'found_variation.wc-variation-form', function() {
+        pwgc_toggle_quantity(this);
     });
 
-    jQuery('.variations_form').on( 'reset_data', function() {
-        jQuery('#pwgc-to').val('');
-        jQuery('#pwgc-from').val('');
-        jQuery('#pwgc-message').val('');
-        pwgc_toggle_quantity();
+    giftCardVariationForm.on( 'reset_data', function() {
+        pwgc_toggle_quantity(this);
     });
 
-    jQuery('.variations_form').on( 'submit', function(e) {
-        if (jQuery('#pwgc-to').length) {
-            var recipients = jQuery('#pwgc-to').val().split(/[ ,]+/);
-            var badRecipients = [];
+    giftCardVariationForm.on( 'submit', function(e) {
+        var pwgcTo = jQuery(this).find('#pwgc-to');
+        if (!pwgcTo.length) {
+            return;
+        }
 
-            for (var i = 0; i < recipients.length; i++) {
-                if (!pwgc_is_email(recipients[i])) {
-                    badRecipients.push(recipients[i]);
-                }
-            }
+        var recipients = pwgcTo.val().split(/[ ,]+/);
+        var badRecipients = [];
 
-            if (badRecipients.length) {
-                if (!confirm(pwgc.i18n.invalid_recipient_error + '\n\n' + badRecipients.join('\n'))) {
-                    e.preventDefault();
-                    return false;
-                }
+        for (var i = 0; i < recipients.length; i++) {
+            if (!pwgc_is_email(recipients[i])) {
+                badRecipients.push(recipients[i]);
             }
+        }
+
+        if (badRecipients.length) {
+            alert(pwgc.i18n.invalid_recipient_error + '\n\n' + badRecipients.join('\n'));
+            e.preventDefault();
+            return false;
         }
     });
 
-    jQuery('.show-pw-gift-card').off('click').on('click', function(e) {
+    jQuery('.show-pw-gift-card').off('click.pwgc').on('click.pwgc', function(e) {
         jQuery('.checkout_pw_gift_card').slideToggle(400, function() {
-            jQuery('.checkout_pw_gift_card').find(':input:eq(0)').focus();
+            jQuery('.checkout_pw_gift_card').find(':input:eq(0)').trigger('focus');
         });
 
         e.preventDefault();
         return false;
     });
 
-    jQuery('#pwgc-apply-gift-card-checkout').off('click.pimwick').on('click.pimwick', function(e) {
+    jQuery('#pwgc-apply-gift-card-checkout').off('click.pwgc').on('click.pwgc', function(e) {
         pwgc_checkout_redeem_gift_card(jQuery(this));
         e.preventDefault();
         return false;
     });
 
-    jQuery('#pwgc-redeem-gift-card-number').off('keypress.pimwick').on('keypress.pimwick', function(e) {
+    jQuery('#pwgc-redeem-gift-card-number').off('keypress.pwgc').on('keypress.pwgc', function(e) {
         if (e.keyCode == 13) {
             pwgc_checkout_redeem_gift_card(jQuery('#pwgc-apply-gift-card-checkout'));
 
@@ -88,39 +94,62 @@ jQuery(function() {
             return false;
         }
     });
-});
+}
 
 function pwgc_is_email(email) {
     var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
     return regex.test(email);
 }
 
-function pwgc_toggle_quantity() {
-    var recipients = jQuery('#pwgc-to').val().split(/[ ,]+/);
+function pwgc_toggle_quantity(form) {
+    var giftCardForm = form ? jQuery(form) : jQuery('form.variations_form:has(#pwgc-purchase-container)').first();
+    var pwgcTo = giftCardForm.find('#pwgc-to');
+
+    if (!pwgcTo.length) {
+        return;
+    }
+
+    var recipients = pwgcTo.val().split(/[ ,]+/);
     if (recipients.length > 1) {
         jQuery('#pwgc-recipient-count').text(recipients.length);
         jQuery('#pwgc-quantity-one-per-recipient').show();
-        jQuery('input.qty').val('1');
-        jQuery('.quantity').hide();
+        giftCardForm.find('input.qty').val('1');
+        giftCardForm.find('.quantity').hide();
     } else {
         jQuery('#pwgc-quantity-one-per-recipient').hide();
-        jQuery('.quantity').show();
+        giftCardForm.find('.quantity').show();
     }
 }
 
 function pwgc_bind_remove_link() {
-    jQuery('.pwgc-remove-card').on('click', function(e) {
+    jQuery('.pwgc-remove-card').off('click.pwgc').on('click.pwgc', function(e) {
         var cardNumber = jQuery(this).attr('data-card-number');
+        var checkoutContainer = jQuery(this).parents( '.woocommerce-checkout-review-order' );
+
+        if (checkoutContainer.length) {
+            checkoutContainer.addClass( 'processing' ).block({
+                message: null,
+                overlayCSS: {
+                    background: '#fff',
+                    opacity: 0.6
+                }
+            });
+        }
 
         jQuery.post(pwgc.ajaxurl, {'action': 'pw-gift-cards-remove', 'card_number': cardNumber, 'security': pwgc.nonces.remove_card}, function( result ) {
-            window.location = window.location.pathname;
+            if (checkoutContainer.length) {
+                jQuery( '.woocommerce-error, .woocommerce-message' ).remove();
+                checkoutContainer.removeClass( 'processing' ).unblock();
+                jQuery( document.body ).trigger( 'update_checkout', { update_shipping_method: false } );
+            } else {
+                jQuery( document.body ).trigger( 'wc_update_cart' );
+            }
         }).fail(function(xhr, textStatus, errorThrown) {
             if (errorThrown) {
-                alert(errorThrown);
+                console.log(errorThrown);
             } else {
-                alert('Unknown Error');
+                console.log('Unknown Error');
             }
-            window.location = window.location.pathname;
         });
 
         e.preventDefault();
@@ -129,7 +158,7 @@ function pwgc_bind_remove_link() {
 }
 
 function pwgc_bind_redeem_form() {
-    jQuery('#pwgc-redeem-gift-card-form').off('submit.pimwick').on('submit.pimwick', function(e) {
+    jQuery('#pwgc-redeem-form').off('submit.pwgc').on('submit.pwgc', function(e) {
         var redeemButton = jQuery('#pwgc-redeem-button');
 
         pwgc_redeem_gift_card(redeemButton);
@@ -138,14 +167,14 @@ function pwgc_bind_redeem_form() {
         return false;
     });
 
-    jQuery('#pwgc-apply-gift-card').off('click.pimwick').on('click.pimwick', function(e) {
+    jQuery('#pwgc-apply-gift-card,#pwgc-redeem-button').off('click.pwgc').on('click.pwgc', function(e) {
         pwgc_redeem_gift_card(jQuery(this));
 
         e.preventDefault();
         return false;
     });
 
-    jQuery('#pwgc-redeem-gift-card-number').off('keypress.pimwick').on('keypress.pimwick', function(e) {
+    jQuery('#pwgc-redeem-gift-card-number').off('keypress.pwgc').on('keypress.pwgc', function(e) {
         if (e.keyCode == 13) {
             pwgc_redeem_gift_card(jQuery('#pwgc-apply-gift-card'));
 
@@ -164,12 +193,11 @@ function pwgc_redeem_gift_card(redeemButton) {
 
     jQuery.post(pwgc.ajaxurl, {'action': 'pw-gift-cards-redeem', 'card_number': cardNumber.val(), 'security': pwgc.nonces.apply_gift_card}, function( result ) {
         if (result.success) {
-            // We could hook into the cart's ajax calls, but for now we'll just reload.
-            window.location = window.location.pathname;
+            jQuery( document.body ).trigger( 'wc_update_cart' );
         } else {
             errorContainer.text(result.data.message);
             redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
-            cardNumber.focus();
+            cardNumber.trigger('focus');
         }
     }).fail(function(xhr, textStatus, errorThrown) {
         if (errorThrown) {
@@ -178,16 +206,19 @@ function pwgc_redeem_gift_card(redeemButton) {
             errorContainer.text('Unknown Error');
         }
         redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
-        cardNumber.focus();
+        cardNumber.trigger('focus');
     });
 }
 
 function pwgc_message_characters_remaining() {
+    var charsRemaining = pwgc.max_message_characters;
+
     var messageElement = jQuery('#pwgc-message').val();
     if (messageElement) {
-        var charsRemaining = pwgc.max_message_characters - messageElement.length;
-        jQuery('#pwgc-message-characters-remaining').text(charsRemaining);
+        charsRemaining -= messageElement.length;
     }
+
+    jQuery('#pwgc-message-characters-remaining').text(charsRemaining);
 }
 
 function pwgc_checkout_redeem_gift_card(redeemButton) {
@@ -198,14 +229,16 @@ function pwgc_checkout_redeem_gift_card(redeemButton) {
     redeemButton.attr('data-apply-text', redeemButton.attr('value')).attr('value', redeemButton.attr('data-wait-text')).prop('disabled', true);
 
     jQuery.post(pwgc.ajaxurl, {'action': 'pw-gift-cards-redeem', 'card_number': cardNumber.val(), 'security': pwgc.nonces.apply_gift_card}, function( result ) {
+        var form = jQuery('.checkout_pw_gift_card');
         if (result.success) {
-            // We could hook into the cart's ajax calls, but for now we'll just reload.
-            window.location = window.location.pathname;
+            form.slideUp();
+            cardNumber.val('');
+            jQuery( document.body ).trigger( 'update_checkout', { update_shipping_method: false } );
         } else {
             errorContainer.text(result.data.message);
-            redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
-            cardNumber.focus();
+            cardNumber.trigger('focus');
         }
+        redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
     }).fail(function(xhr, textStatus, errorThrown) {
         if (errorThrown) {
             errorContainer.text(errorThrown);
@@ -213,6 +246,14 @@ function pwgc_checkout_redeem_gift_card(redeemButton) {
             errorContainer.text('Unknown Error');
         }
         redeemButton.attr('value', redeemButton.attr('data-apply-text')).prop('disabled', false);
-        cardNumber.focus();
+        cardNumber.trigger('focus');
+    });
+}
+
+if ( document.readyState !== 'loading' ) {
+    pwgc_init();
+} else {
+    document.addEventListener('DOMContentLoaded', function () {
+        pwgc_init();
     });
 }

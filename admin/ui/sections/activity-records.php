@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -20,16 +20,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 defined( 'ABSPATH' ) or exit;
 
-if ( !$gift_card->get_active() ) {
-    ?>
-    <div class="pwgc-balance-error"><?php _e( 'Card is inactive.', 'pw-woocommerce-gift-cards' ); ?></div>
-    <?php
-}
-
 ?>
-<div class="pwgc-hide-button">
-    [<a href="#" class="pwgc-balance-activity-hide-button" title="<?php _e( 'Hide', 'pw-woocommerce-gift-cards' ); ?>">Hide</a>]
-</div>
 <table class="pwgc-balance-activity-table">
     <tr>
         <th><?php _e( 'Date', 'pw-woocommerce-gift-cards' ); ?></th>
@@ -45,7 +36,7 @@ if ( !$gift_card->get_active() ) {
             ?>
             <tr>
                 <td>
-                    <?php echo date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $activity->activity_date ) ); ?>
+                    <?php echo pwgc_date( $activity->activity_date_gmt, true ); ?>
                 </td>
                 <td>
                     <?php echo esc_html( ucwords( $activity->action ) ); ?>

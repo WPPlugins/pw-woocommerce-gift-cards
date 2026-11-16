@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -22,9 +22,16 @@ global $pw_gift_cards;
 
 echo $email_heading . "\n\n";
 
+// translators: %s is the store name (blog name)
 echo sprintf( __( '%s Gift Card', 'pw-woocommerce-gift-cards' ), get_option( 'blogname' ) ) . "\n";
+
+// translators: %s is the gift card amount.
 echo sprintf( __( 'Amount: %s', 'pw-woocommerce-gift-cards' ), $pw_gift_cards->pretty_price( $item_data->amount ) ) . "\n";
+
+// translators: %s is the gift card number.
 echo sprintf( __( 'Gift card number: %s', 'pw-woocommerce-gift-cards' ), $item_data->gift_card_number ) . "\n";
+
+// translators: %s is the link to redeem the gift card.
 echo sprintf( __( 'Link: %s', 'pw-woocommerce-gift-cards' ), $item_data->redeem_url ) . "\n";
 
 if ( !empty( $item_data->message ) ) {

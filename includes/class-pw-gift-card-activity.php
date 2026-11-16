@@ -1,7 +1,7 @@
 <?php
 
 /*
-Copyright (C) 2016-2017 Pimwick, LLC
+Copyright (C) Pimwick, LLC
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License
@@ -87,7 +87,7 @@ class PW_Gift_Card_Activity {
             }
 
         } else {
-            wp_die( sprintf( __( 'Could not find activity record %d.', 'pw-woocommerce-gift-cards' ), $id ) );
+            wp_die( __( 'Could not find activity record', 'pw-woocommerce-gift-cards' ) . ': ' . $id );
         }
 
         $wpdb->get_results( $wpdb->prepare( "SELECT * FROM `{$wpdb->pimwick_gift_card_activity}` WHERE pimwick_gift_card_activity_id = %d", $id ) );
@@ -118,36 +118,7 @@ class PW_Gift_Card_Activity {
             wp_die( $wpdb->last_error );
         }
     }
-
-    public static function plugin_activate() {
-        global $wpdb;
-
-        if ( ! current_user_can( 'activate_plugins' ) ) {
-            return;
-        }
-
-        $wpdb->query( "
-            CREATE TABLE IF NOT EXISTS `{$wpdb->pimwick_gift_card_activity}` (
-                `pimwick_gift_card_activity_id` INT NOT NULL AUTO_INCREMENT,
-                `pimwick_gift_card_id` INT NOT NULL,
-                `user_id` BIGINT(20) UNSIGNED NULL DEFAULT NULL,
-                `activity_date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-                `action` VARCHAR(60) NOT NULL,
-                `amount` DECIMAL(15,6) NULL DEFAULT NULL,
-                `note` TEXT NULL DEFAULT NULL,
-                `reference_activity_id` INT NULL DEFAULT NULL,
-                PRIMARY KEY (`pimwick_gift_card_activity_id`),
-                INDEX `ix_pimwick_gift_card_id` (`pimwick_gift_card_id`),
-                CONSTRAINT `fk_gift_card_id` FOREIGN KEY (`pimwick_gift_card_id`) REFERENCES `{$wpdb->prefix}pimwick_gift_card`(`pimwick_gift_card_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-            );
-        " );
-        if ( $wpdb->last_error != '' ) {
-            wp_die( $wpdb->last_error );
-        }
-    }
 }
-
-register_activation_hook( PWGC_PLUGIN_FILE, array( 'PW_Gift_Card_Activity', 'plugin_activate' ) );
 
 endif;
 
